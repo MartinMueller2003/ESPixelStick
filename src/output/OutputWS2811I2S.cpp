@@ -30,13 +30,13 @@ static uint32_t SetDefaultDataValueBaseCount = 0;
 #endif // def WS2811_I2S_DEBUG_COUNTERS
 
 //----------------------------------------------------------------------------
-static void IRAM_ATTR StartNewFrameBase (void * arg)
+static bool IRAM_ATTR StartNewFrameBase (void * arg)
 {
     #ifdef WS2811_I2S_DEBUG_COUNTERS
     StartNewFrameBaseCount++;
     #endif // def WS2811_I2S_DEBUG_COUNTERS
     
-    reinterpret_cast<c_OutputWS2811I2S*> (arg)->ISR_StartNewDataFrame ();
+    return reinterpret_cast<c_OutputWS2811I2S*> (arg)->ISR_StartNewDataFrame ();
 } // StartNewFrameBase
 
 //----------------------------------------------------------------------------
@@ -244,7 +244,7 @@ void c_OutputWS2811I2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
 } // GetStatus
 
 //----------------------------------------------------------------------------
-void IRAM_ATTR c_OutputWS2811I2S::ISR_StartNewDataFrame ()
+bool IRAM_ATTR c_OutputWS2811I2S::ISR_StartNewDataFrame ()
 {
     // DEBUG_START;
 
@@ -256,6 +256,7 @@ void IRAM_ATTR c_OutputWS2811I2S::ISR_StartNewDataFrame ()
     FrameResetRemainingSliceCount  = FrameResetSliceCount;
     OutputWS2811I2S_FSM_State = c_OutputWS2811I2S::OutputWS2811I2S_FSM_States::_OutputWS2811I2S_FSM_State_FrameReset;
 
+    return true;
     // DEBUG_END;
 } // StartNewDataFrame
 
@@ -430,7 +431,7 @@ void c_OutputWS2811I2S::PauseOutput (bool State)
     // DEBUG_START;
 
     c_OutputWS2811::PauseOutput (State);
-    I2Sdriver->SetOutputState (OutputPortDefinition.PortId, !State);
+    I2Sdriver->EnableOutput (OutputPortDefinition.PortId, !State);
 
     // DEBUG_V (String ("PortId: ") + String (OutputPortDefinition.PortId));
     // DEBUG_V (String (" New State: ") + String (State));

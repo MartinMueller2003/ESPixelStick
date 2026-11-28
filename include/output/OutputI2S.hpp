@@ -23,7 +23,7 @@
 #include "i2s_parallel.hpp"
 #include "driver/gpio.h"
 
-// #define USE_I2S_DEBUG_COUNTERS
+#define USE_I2S_DEBUG_COUNTERS
 
 class c_OutputI2S
 {
@@ -40,11 +40,20 @@ public:
         gpio_num_t  DataPin;
         void        *arg;
         bool        (*GetNextIntensityBitSlices) (void * arg, I2S_Item_t * data, uint32_t & numSlices, I2S_Item_t DefaultIntensitySliceData) = nullptr;
-        void        (*StartNewFrame) (void*arg) = nullptr;
+        bool        (*StartNewFrame) (void*arg) = nullptr;
         void        (*SetDefaultDataValue) (void*arg, I2S_Item_t DefaultIntensitySliceData) = nullptr;
-        volatile bool IsEnabled;
         bool        IdleLevelIsHigh;
-        volatile bool IsRunning; // set true when processing data in the ISR
+        volatile bool IsRunning;    // set true when processing data in the ISR
+        volatile bool IsEnabled;    // true means the ISR can call the driver entry points
+        volatile bool HasDataToSend;// true means the driver has reported that it has data to send.
+        #ifdef USE_I2S_DEBUG_COUNTERS
+        uint32_t    ISR_MoveToNextPortI;
+        uint32_t    ISR_MoveToNextPortII;
+        uint32_t    ISR_MoveToNextPortIII;
+        uint32_t    ISR_MoveToNextPortIV;
+        uint32_t    ISR_MoveToNextPortV;
+        uint32_t    ISR_MoveToNextPortHasDataToSend;
+        #endif // def USE_I2S_DEBUG_COUNTERS
     };
 
     // must be a multiple of 32 bits (aka 4 bytes)
@@ -77,7 +86,7 @@ private:
     OutputI2SChannelConfig_t OutputI2SSlotConfigs[I2S_MAX_NUM_PORTS];
     OutputI2SChannelConfig_t * pCurrentPort = OutputI2SSlotConfigs;
 
-    void ISR_MoveToNextPort();
+    bool ISR_MoveToNextPort();
 
     // must be more than zero
     #define I2S_NumSendBuffers 4
@@ -96,7 +105,7 @@ public:
     void        GetStatus           (ArduinoJson::JsonObject& jsonStatus);
     void        GetDriverName       (String &value)  { value = F("I2S"); }
     uint32_t    GetNumTimeSlicesForTargetTimeNS    (uint32_t BitTimeInNanoSec);
-    void        SetOutputState      (uint32_t I2SChannelId, bool NewState);
+    void        EnableOutput      (uint32_t I2SChannelId, bool NewState);
     void        SetGpio             (uint32_t I2SChannelId, gpio_num_t NewGpio);
     void        ISR_Handler         (void * _TransmitDmaBuffer);
 
@@ -104,17 +113,20 @@ public:
    // debug counters
     struct I2SDebugCounters_t
     {
-        uint32_t DataTaskcounter = 0;
-        uint32_t IntensityBitsSent = 0;
-        uint32_t IntensityBitsSentLastFrame = 0;
-        uint32_t I2SEntriesTransfered = 0;
-        uint32_t I2SXmtFills = 0;
-        uint32_t ISRpaused = 0;
-        uint32_t WriteToBuffer = 0;
-        uint32_t ISR_handler_count = 0;
-        uint32_t ISR_FillBuffer = 0;
-        uint32_t BufferOwnerFlagError = 0;
-        uint32_t ISR_NullBufferPointer = 0;
+        uint32_t ISR_handlerI;
+        uint32_t ISR_handlerII;
+        uint32_t ISR_handlerIII;
+        uint32_t ISR_handlerIV;
+        uint32_t ISR_handlerV;
+        uint32_t ISR_handlerVI;
+        uint32_t ISR_handlerVII;
+        uint32_t BufferOwnerFlagError;
+        uint32_t ISR_MoveToNextPortI;
+        uint32_t ISR_MoveToNextPortII;
+        uint32_t ISR_MoveToNextPortIII;
+        uint32_t ISR_MoveToNextPortIV;
+        uint32_t ISR_MoveToNextPortV;
+        uint32_t ISR_MoveToNextPortVI;
     };
     I2SDebugCounters_t I2SDebugCounters;
 

@@ -44,7 +44,7 @@ public:
     void    SetOutputBufferSize (uint32_t NumChannelsAvailable);
     void    PauseOutput (bool State);
     bool    ISR_GetNextDataSlicesToSend (c_OutputI2S::I2S_Item_t * DataToSend, uint32_t & numSlices, c_OutputI2S::I2S_Item_t DefaultIntensitySliceData);
-    void    ISR_StartNewDataFrame ();
+    bool    ISR_StartNewDataFrame ();
     void    SetDefaultDataValue (c_OutputI2S::I2S_Item_t DefaultIntensitySliceData);
 
 private:
@@ -53,13 +53,8 @@ private:
 
     c_OutputI2S     *I2Sdriver;
 
-    c_OutputI2S::I2S_Item_t    DataBitMask;
-    c_OutputI2S::I2S_Item_t    DataBit;
-
-    c_OutputI2S::I2S_Item_t    OneBit;
-    c_OutputI2S::I2S_Item_t    ZeroBit;
-
     uint32_t        DataPattern;
+    uint32_t        TestPattern;
     uint32_t        DataPatternMask;
 
     uint32_t        BreakSliceCount;
@@ -68,8 +63,17 @@ private:
     uint32_t        CurrentMabSliceCount;
     uint32_t        BitSliceCount;
     uint32_t        CurrentBitSliceCount;
+    uint32_t        NumSlicesPerByte;
+    uint32_t        NumSlicesInCurrentByte;
 
-    // #define SERIAL_I2S_DEBUG_COUNTERS
+    c_OutputI2S::I2S_Item_t    DataBitMask;
+    c_OutputI2S::I2S_Item_t    DataBit;
+
+    c_OutputI2S::I2S_Item_t    OneBit;
+    c_OutputI2S::I2S_Item_t    ZeroBit;
+    c_OutputI2S::I2S_Item_t    CurrentBitValue;
+
+    #define SERIAL_I2S_DEBUG_COUNTERS
     #ifdef SERIAL_I2S_DEBUG_COUNTERS
     #define INC_SERIAL_I2S_DEBUG_COUNTERS(c) (++SerialI2SDebugCounters.c)
     struct
