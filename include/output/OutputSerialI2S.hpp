@@ -54,7 +54,6 @@ private:
     c_OutputI2S     *I2Sdriver;
 
     uint32_t        DataPattern;
-    uint32_t        TestPattern;
     uint32_t        DataPatternMask;
 
     uint32_t        BreakSliceCount;
@@ -73,14 +72,14 @@ private:
     c_OutputI2S::I2S_Item_t    ZeroBit;
     c_OutputI2S::I2S_Item_t    CurrentBitValue;
 
-    #define SERIAL_I2S_DEBUG_COUNTERS
+    // #define SERIAL_I2S_DEBUG_COUNTERS
     #ifdef SERIAL_I2S_DEBUG_COUNTERS
     #define INC_SERIAL_I2S_DEBUG_COUNTERS(c) (++SerialI2SDebugCounters.c)
     struct
     {
         uint32_t GetNextDataSlicesToSend;
-        uint32_t BreakBits;
-        uint32_t MabBits;
+        uint32_t BreakSlices;
+        uint32_t MabSlices;
         uint32_t GetNextDataSlicesToSendI;
         uint32_t GetNextDataSlicesToSendII;
         uint32_t GetNextDataSlicesToSendIII;
@@ -90,6 +89,7 @@ private:
         uint32_t SetUpNextDataToSend;
         uint32_t SetUpNextDataToSendI;
         uint32_t SetUpNextDataToSendII;
+        uint32_t SetUpNextDataToSendIII;
     } SerialI2SDebugCounters;
     #else
     #define INC_SERIAL_I2S_DEBUG_COUNTERS(c)
