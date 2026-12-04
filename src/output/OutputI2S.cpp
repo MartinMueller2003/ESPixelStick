@@ -37,6 +37,7 @@ static void IRAM_ATTR IRQ_Handler (void * arg, void * buffer)
 void IRAM_ATTR c_OutputI2S::ISR_Handler (void * _TransmitDmaBuffer)
 {
     I2S_DEBUG_INC_COUNTER (ISR_handlerI);
+    I2S_DEBUG_INC_PORT_COUNTER (ISR_handlerI);
 
     TransmitDmaBuffer_t * TransmitDmaBuffer = (TransmitDmaBuffer_t*)_TransmitDmaBuffer;
 
@@ -51,44 +52,40 @@ void IRAM_ATTR c_OutputI2S::ISR_Handler (void * _TransmitDmaBuffer)
     #endif // def USE_I2S_DEBUG_COUNTERS
 
     I2S_DEBUG_INC_COUNTER (ISR_handlerII);
+    I2S_DEBUG_INC_PORT_COUNTER (ISR_handlerII);
 
     // reset the buffer management fields
     TransmitDmaBuffer->header.length = TransmitDmaBuffer->header.size;
     TransmitDmaBuffer->header.offset = 0; // Always start at the begining of the buffer
     
     uint32_t numSlices = TransmitDmaBuffer->header.size;
+    memset(TransmitDmaBuffer->data, DefaultIntensitySliceData, sizeof(TransmitDmaBuffer->data));
 
     // does the current port still have data to send?
     if (false == pCurrentPort->HasDataToSend)
     {
         I2S_DEBUG_INC_COUNTER (ISR_handlerIII);
+        I2S_DEBUG_INC_PORT_COUNTER (ISR_handlerIII);
         pCurrentPort->HasDataToSend = ISR_MoveToNextPort ();
     }
     I2S_DEBUG_INC_COUNTER (ISR_handlerIV);
+    I2S_DEBUG_INC_PORT_COUNTER (ISR_handlerIV);
 
     if (true == pCurrentPort->HasDataToSend)
     {
         I2S_DEBUG_INC_COUNTER (ISR_handlerV);
+        I2S_DEBUG_INC_PORT_COUNTER (ISR_handlerV);
 
         // fill in the data
         pCurrentPort->IsRunning = true;
         pCurrentPort->HasDataToSend = pCurrentPort->GetNextIntensityBitSlices (pCurrentPort->arg, (I2S_Item_t *) (TransmitDmaBuffer->header.buf), numSlices, DefaultIntensitySliceData);
         pCurrentPort->IsRunning = false;
-
     }
     I2S_DEBUG_INC_COUNTER (ISR_handlerVI);
+    I2S_DEBUG_INC_PORT_COUNTER (ISR_handlerVI);
 
     // set the number of slices actually used
-    TransmitDmaBuffer->header.length = TransmitDmaBuffer->header.size - numSlices;
-
-    if(0 == TransmitDmaBuffer->header.length)
-    {
-        I2S_DEBUG_INC_COUNTER (ISR_handlerVII);
-        // hw may not handle an empty buffer very well
-        // fill the buffer with defaults
-        TransmitDmaBuffer->header.length = TransmitDmaBuffer->header.size;
-        memset(TransmitDmaBuffer->data, DefaultIntensitySliceData, sizeof(TransmitDmaBuffer->data));
-    }
+    // TransmitDmaBuffer->header.length = TransmitDmaBuffer->header.size;
 
     // hand the buffer back to the dma engine
     TransmitDmaBuffer->header.eof = true; // cause an end of buffer interrupt
@@ -101,30 +98,35 @@ bool IRAM_ATTR c_OutputI2S::ISR_MoveToNextPort ()
 {
     bool FoundDataToSend = false;
 
-    pCurrentPort = &OutputI2SSlotConfigs[0];
-    #ifdef USE_I2S_DEBUG_COUNTERS
-    pCurrentPort->ISR_MoveToNextPortI++;
-    #endif // def USE_I2S_DEBUG_COUNTERS
+    I2S_DEBUG_INC_PORT_COUNTER (ISR_MoveToNextPortI);
     I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortI);
 
+    // --------------------------------------------------------------------------------------------------------
+    // Test code to always use port 0
+    pCurrentPort = &OutputI2SSlotConfigs[0];
+ 
     if(pCurrentPort->arg != nullptr)
     {
+        I2S_DEBUG_INC_PORT_COUNTER (ISR_MoveToNextPortII);
         I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortII);
+
         // output this port
         pCurrentPort->IsRunning = true;
         // frame can refuse to send data
         FoundDataToSend = pCurrentPort->StartNewFrame (pCurrentPort->arg);
         pCurrentPort->IsRunning = false;
     }
-    return FoundDataToSend;
 
+    return FoundDataToSend;
+    // end test code
+    // --------------------------------------------------------------------------------------------------------
 
     for (int PortId = 0; PortId < I2S_MAX_NUM_PORTS; ++PortId)
     {
-        #ifdef USE_I2S_DEBUG_COUNTERS
-        pCurrentPort->ISR_MoveToNextPortII++;
-        #endif // def USE_I2S_DEBUG_COUNTERS
-        I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortII);
+        I2S_DEBUG_INC_PORT_COUNTER (ISR_MoveToNextPortIII);
+        I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortIII);
+
+        pCurrentPort = &OutputI2SSlotConfigs[I2S_MAX_NUM_PORTS];
 
         // next port
         // handle wrap around
@@ -133,24 +135,21 @@ bool IRAM_ATTR c_OutputI2S::ISR_MoveToNextPort ()
             pCurrentPort = &OutputI2SSlotConfigs[0];
         }
 
-        #ifdef USE_I2S_DEBUG_COUNTERS
-        pCurrentPort->ISR_MoveToNextPortIII++;
-        #endif // def USE_I2S_DEBUG_COUNTERS
-        I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortIII);
+        I2S_DEBUG_INC_PORT_COUNTER (ISR_MoveToNextPortIV);
+        I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortIV);
 
         if(pCurrentPort->arg != nullptr && false == pCurrentPort->IsEnabled)
         {
-            I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortVI);
+            I2S_DEBUG_INC_PORT_COUNTER (ISR_MoveToNextPortV);
+            I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortV);
             pCurrentPort->IsEnabled = true;
         }
 
         // did we find a port to output?
         if (true == pCurrentPort->IsEnabled)
         {
-            #ifdef USE_I2S_DEBUG_COUNTERS
-            pCurrentPort->ISR_MoveToNextPortIV++;
-            #endif // def USE_I2S_DEBUG_COUNTERS
-            I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortIV);
+            I2S_DEBUG_INC_PORT_COUNTER (ISR_MoveToNextPortVI);
+            I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortVI);
 
             // output this port
             pCurrentPort->IsRunning = true;
@@ -161,15 +160,17 @@ bool IRAM_ATTR c_OutputI2S::ISR_MoveToNextPort ()
             #ifdef USE_I2S_DEBUG_COUNTERS
             pCurrentPort->ISR_MoveToNextPortHasDataToSend = FoundDataToSend;
             #endif // def USE_I2S_DEBUG_COUNTERS
-
-            break;
+            if(FoundDataToSend)
+            {
+                I2S_DEBUG_INC_PORT_COUNTER (ISR_MoveToNextPortVII);
+                I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortVII);
+                break;
+            }
         }
         // try the next port
 
-        #ifdef USE_I2S_DEBUG_COUNTERS
-        pCurrentPort->ISR_MoveToNextPortV++;
-        #endif // def USE_I2S_DEBUG_COUNTERS
-        I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortV);
+        I2S_DEBUG_INC_PORT_COUNTER (ISR_MoveToNextPortVIII);
+        I2S_DEBUG_INC_COUNTER (ISR_MoveToNextPortVIII);
     } // for (int PortId = 0; PortId < I2S_MAX_NUM_PORTS; ++PortId)
 
     return FoundDataToSend;
@@ -214,7 +215,7 @@ c_OutputI2S::c_OutputI2S ()
         CurrentDmaBuffer.header.eof = true; // cause an end of buffer interrupt
         CurrentDmaBuffer.header.buf = (uint8_t*)&CurrentDmaBuffer.data[0];
         CurrentDmaBuffer.header.qe.stqe_next = & (TransmitDmaBuffers[BufferId + 1].header);
-        CurrentDmaBuffer.header.owner = I2sParallelDmaBufferOwnerDMA;
+        CurrentDmaBuffer.header.owner = I2sParallelDmaBufferOwnerCPU;
 
         // clear the data space
         memset (CurrentDmaBuffer.data, 0x00, sizeof(CurrentDmaBuffer.data));
@@ -300,6 +301,8 @@ void c_OutputI2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
     debugStatus["ISR_MoveToNextPortIV"]     = I2S_DEBUG_COUNTER (ISR_MoveToNextPortIV);
     debugStatus["ISR_MoveToNextPortV"]      = I2S_DEBUG_COUNTER (ISR_MoveToNextPortV);
     debugStatus["ISR_MoveToNextPortVI"]     = I2S_DEBUG_COUNTER (ISR_MoveToNextPortVI);
+    debugStatus["ISR_MoveToNextPortVI"]     = I2S_DEBUG_COUNTER (ISR_MoveToNextPortVII);
+    debugStatus["ISR_MoveToNextPortVI"]     = I2S_DEBUG_COUNTER (ISR_MoveToNextPortVIII);
 
     JsonArray ChannelStatusArray = debugStatus["ChannelData"].to<JsonArray> ();
 
@@ -319,14 +322,33 @@ void c_OutputI2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
         ChannelStatus["IsEnabled"]                          = CurrentChannel.IsEnabled;
         ChannelStatus["HasDataToSend"]                      = CurrentChannel.HasDataToSend;
 
+        ChannelStatus["ISR_handlerI"]                       = CurrentChannel.ISR_handlerI;
+        ChannelStatus["ISR_handlerII"]                      = CurrentChannel.ISR_handlerII;
+        ChannelStatus["ISR_handlerIII"]                     = CurrentChannel.ISR_handlerIII;
+        ChannelStatus["ISR_handlerIV"]                      = CurrentChannel.ISR_handlerIV;
+        ChannelStatus["ISR_handlerV"]                       = CurrentChannel.ISR_handlerV;
+        ChannelStatus["ISR_handlerVI"]                      = CurrentChannel.ISR_handlerVI;
+        ChannelStatus["ISR_handlerVII"]                     = CurrentChannel.ISR_handlerVII;
         ChannelStatus["ISR_MoveToNextPortI"]                = CurrentChannel.ISR_MoveToNextPortI;
         ChannelStatus["ISR_MoveToNextPortII"]               = CurrentChannel.ISR_MoveToNextPortII;
         ChannelStatus["ISR_MoveToNextPortIII"]              = CurrentChannel.ISR_MoveToNextPortIII;
         ChannelStatus["ISR_MoveToNextPortIV"]               = CurrentChannel.ISR_MoveToNextPortIV;
         ChannelStatus["ISR_MoveToNextPortV"]                = CurrentChannel.ISR_MoveToNextPortV;
+        ChannelStatus["ISR_MoveToNextPortVI"]               = CurrentChannel.ISR_MoveToNextPortVI;
+        ChannelStatus["ISR_MoveToNextPortVII"]              = CurrentChannel.ISR_MoveToNextPortVII;
+        ChannelStatus["ISR_MoveToNextPortVIII"]             = CurrentChannel.ISR_MoveToNextPortVIII;
         ChannelStatus["ISR_MoveToNextPortHasDataToSend"]    = CurrentChannel.ISR_MoveToNextPortHasDataToSend;
-
     }
+
+    JsonArray BufferStatusArray = debugStatus["BufferData"].to<JsonArray> ();
+    for (auto CurrentBuffer : TransmitDmaBuffers)
+    {
+        JsonObject BufferStatus = BufferStatusArray.add<JsonObject> ();
+
+        BufferStatus["ID"]              = CurrentBuffer.id;
+        BufferStatus["UsageCounter"]    = CurrentBuffer.UsageCounter;
+    }
+
     #endif // def USE_I2S_DEBUG_COUNTERS
     // // DEBUG_END;
 } // GetStatus
