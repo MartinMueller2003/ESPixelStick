@@ -23,7 +23,7 @@
 #include "i2s_parallel.hpp"
 #include "driver/gpio.h"
 
-#define USE_I2S_DEBUG_COUNTERS
+// #define USE_I2S_DEBUG_COUNTERS
 
 class c_OutputI2S
 {
@@ -47,12 +47,22 @@ public:
         volatile bool IsEnabled;    // true means the ISR can call the driver entry points
         volatile bool HasDataToSend;// true means the driver has reported that it has data to send.
         #ifdef USE_I2S_DEBUG_COUNTERS
-        uint32_t    ISR_MoveToNextPortI;
-        uint32_t    ISR_MoveToNextPortII;
-        uint32_t    ISR_MoveToNextPortIII;
-        uint32_t    ISR_MoveToNextPortIV;
-        uint32_t    ISR_MoveToNextPortV;
-        uint32_t    ISR_MoveToNextPortHasDataToSend;
+        uint32_t ISR_handlerI;
+        uint32_t ISR_handlerII;
+        uint32_t ISR_handlerIII;
+        uint32_t ISR_handlerIV;
+        uint32_t ISR_handlerV;
+        uint32_t ISR_handlerVI;
+        uint32_t ISR_handlerVII;
+        uint32_t ISR_MoveToNextPortI;
+        uint32_t ISR_MoveToNextPortII;
+        uint32_t ISR_MoveToNextPortIII;
+        uint32_t ISR_MoveToNextPortIV;
+        uint32_t ISR_MoveToNextPortV;
+        uint32_t ISR_MoveToNextPortVI;
+        uint32_t ISR_MoveToNextPortVII;
+        uint32_t ISR_MoveToNextPortVIII;
+        uint32_t ISR_MoveToNextPortHasDataToSend;
         #endif // def USE_I2S_DEBUG_COUNTERS
     };
 
@@ -127,16 +137,24 @@ public:
         uint32_t ISR_MoveToNextPortIV;
         uint32_t ISR_MoveToNextPortV;
         uint32_t ISR_MoveToNextPortVI;
+        uint32_t ISR_MoveToNextPortVII;
+        uint32_t ISR_MoveToNextPortVIII;
     };
     I2SDebugCounters_t I2SDebugCounters;
 
 #define I2S_DEBUG_INC_COUNTER(p) (++I2SDebugCounters.p)
 #define I2S_DEBUG_COUNTER(p)  (I2SDebugCounters.p)
 
+#define I2S_DEBUG_INC_PORT_COUNTER(p) (pCurrentPort->p++)
+#define I2S_DEBUG_PORT_COUNTER(p)  (I2S_DEBUG_PORT_COUNTER->p)
+
 #else
 
 #define I2S_DEBUG_INC_COUNTER(p)
 #define I2S_DEBUG_COUNTER(p)
+
+#define I2S_DEBUG_INC_PORT_COUNTER(p)
+#define I2S_DEBUG_PORT_COUNTER(p)
 
 #endif // def USE_I2S_DEBUG_COUNTERS
 
