@@ -421,7 +421,7 @@ void c_OutputI2S::RegisterSlotDevice (OutputI2SChannelConfig_t config, I2S_Item_
 //----------------------------------------------------------------------------
 void c_OutputI2S::RemoveSlotDevice (uint32_t I2SChannelId)
 {
-    DEBUG_START;
+    // DEBUG_START;
 
     do // once
     {
@@ -456,7 +456,7 @@ void c_OutputI2S::RemoveSlotDevice (uint32_t I2SChannelId)
 
     } while (false);
 
-    DEBUG_END;
+    // DEBUG_END;
 } // RemoveSlotDevice
 
 //----------------------------------------------------------------------------
@@ -502,9 +502,9 @@ void c_OutputI2S::EnableOutput (uint32_t I2SChannelId, bool NewState)
 {
     // DEBUG_START;
 
-    DEBUG_V (String ("I2SChannelId: ") + String (I2SChannelId));
-    DEBUG_V (String ("    NewState: ") + String (NewState));
-    DEBUG_V (String ("    OldState: ") + String (OutputI2SSlotConfigs[I2SChannelId].IsEnabled));
+    // DEBUG_V (String ("I2SChannelId: ") + String (I2SChannelId));
+    // DEBUG_V (String ("    NewState: ") + String (NewState));
+    // DEBUG_V (String ("    OldState: ") + String (OutputI2SSlotConfigs[I2SChannelId].IsEnabled));
     if (OutputI2SSlotConfigs[I2SChannelId].IsEnabled != NewState)
     {
         OutputI2SSlotConfigs[I2SChannelId].IsEnabled = NewState;

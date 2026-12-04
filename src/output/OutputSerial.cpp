@@ -471,7 +471,7 @@ bool IRAM_ATTR c_OutputSerial::ISR_GetNextIntensityToSend (uint32_t &DataToSend)
         {
             SERIAL_DEBUG_COUNTER(DmxSendData++);
             DataToSend = *NextIntensityToSend++;
-            DataToSend = ++dmxByteCount;
+
             if (0 == --intensity_count)
             {
                 SerialFrameState = SerialFrameState_t::SerialIdle;
