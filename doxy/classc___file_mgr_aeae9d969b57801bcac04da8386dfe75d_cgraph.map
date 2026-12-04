@@ -1,5 +1,25 @@
 <map id="c_FileMgr::Poll" name="c_FileMgr::Poll">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,112,31"/>
-<area shape="rect" id="Node000002" href="$main_8cpp.html#ace03924f16faf7e0c24590ede39ae2f2" title=" " alt="" coords="160,5,239,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,16,144,16,144,21,112,21"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,112,82"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html#ace03924f16faf7e0c24590ede39ae2f2" title=" " alt="" coords="677,5,757,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,62,661,20,662,25,112,67"/>
+<area shape="rect" id="Node000003" href="$classc___file_mgr.html#a2015f8d9d4001bd907560f60a98a4a36" title="run a requested rebuild once its delay has passed, or at once when Now" alt="" coords="160,76,354,117"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="113,74,144,78,144,84,112,79"/>
+<area shape="rect" id="Node000004" href="$classc___file_mgr.html#a8b9e4f29a70fd6c831f07349a9c32ab0" title=" " alt="" coords="402,104,566,130"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="354,103,387,106,386,111,354,108"/>
+<area shape="poly" id="edge9_Node000004_Node000002" title=" " alt="" coords="503,101,552,71,613,40,661,25,663,30,615,45,554,75,506,106"/>
+<area shape="rect" id="Node000005" href="$classc___file_mgr.html#aba69a5c788220655c30b1acdded70fbb" title=" " alt="" coords="623,55,811,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="548,101,637,82,639,87,549,106"/>
+<area shape="rect" id="Node000007" href="$classc___file_mgr.html#a1baff36dda7c5f8949cdac8945e4ee93" title=" " alt="" coords="614,104,820,130"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="567,114,599,114,599,120,567,120"/>
+<area shape="rect" id="Node000009" href="$classc___file_mgr.html#a56a37e82a8da77e0ab8fb293779111ca" title=" " alt="" coords="652,153,782,179"/>
+<area shape="poly" id="edge10_Node000004_Node000009" title=" " alt="" coords="549,128,639,147,637,152,548,133"/>
+<area shape="rect" id="Node000010" href="$classc___file_mgr.html#a9d269a5325ae97f480a9c8e7671c862e" title=" " alt="" coords="623,203,811,228"/>
+<area shape="poly" id="edge11_Node000004_Node000010" title=" " alt="" coords="506,128,554,158,615,189,633,195,631,200,613,194,552,163,503,132"/>
+<area shape="rect" id="Node000011" href="$classc___file_mgr.html#a7a43a2cccd3db13e5a6678a2cc087096" title=" " alt="" coords="644,252,790,278"/>
+<area shape="poly" id="edge12_Node000004_Node000011" title=" " alt="" coords="497,128,544,182,578,213,616,239,631,245,628,250,613,243,575,217,540,186,493,132"/>
+<area shape="rect" id="Node000006" href="$classc___file_mgr.html#a44931172f6751a91e801c191d9e60fe7" title=" " alt="" coords="868,43,1036,68"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="811,60,852,58,852,63,811,65"/>
+<area shape="rect" id="Node000008" href="$classc___file_mgr.html#a91d8ba978954c06f5448afb5c75f34b4" title=" " alt="" coords="868,116,1036,142"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="820,119,853,121,852,126,820,125"/>
+<area shape="poly" id="edge8_Node000008_Node000008" title=" " alt="" coords="913,117,905,107,910,98,926,91,952,89,980,92,995,99,993,104,979,97,952,95,927,97,913,101,911,107,917,114"/>
 </map>
