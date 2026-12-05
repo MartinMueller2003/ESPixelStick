@@ -23,7 +23,7 @@
 #include "i2s_parallel.hpp"
 #include "driver/gpio.h"
 
-#define USE_I2S_DEBUG_COUNTERS
+// #define USE_I2S_DEBUG_COUNTERS
 
 class c_OutputI2S
 {
