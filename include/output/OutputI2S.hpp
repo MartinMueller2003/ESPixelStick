@@ -23,10 +23,33 @@
 #include "i2s_parallel.hpp"
 #include "driver/gpio.h"
 
-// #define USE_I2S_DEBUG_COUNTERS
+#define USE_I2S_DEBUG_COUNTERS
 
 class c_OutputI2S
 {
+private:
+#ifdef USE_I2S_DEBUG_COUNTERS
+struct I2SDebugCounters_t
+{
+    uint32_t ISR_handlerI;
+    uint32_t ISR_handlerII;
+    uint32_t ISR_handlerIII;
+    uint32_t ISR_handlerIV;
+    uint32_t ISR_handlerV;
+    uint32_t ISR_handlerVI;
+    uint32_t ISR_MoveToNextPortI;
+    uint32_t ISR_MoveToNextPortII;
+    uint32_t ISR_MoveToNextPortIII;
+    uint32_t ISR_MoveToNextPortIV;
+    uint32_t ISR_MoveToNextPortV;
+    uint32_t ISR_MoveToNextPortVI;
+    uint32_t ISR_MoveToNextPortVII;
+    uint32_t ISR_MoveToNextPortVIII;
+    uint32_t ISR_MoveToNextPortHasDataToSend;
+};
+#endif // def USE_I2S_DEBUG_COUNTERS
+
+
 public:
     // a slot is one bit in the output item
     #define I2S_NUM_SLOTA i2s_bits_per_chan_t::I2S_BITS_PER_CHAN_8BIT
@@ -47,22 +70,7 @@ public:
         volatile bool IsEnabled;    // true means the ISR can call the driver entry points
         volatile bool HasDataToSend;// true means the driver has reported that it has data to send.
         #ifdef USE_I2S_DEBUG_COUNTERS
-        uint32_t ISR_handlerI;
-        uint32_t ISR_handlerII;
-        uint32_t ISR_handlerIII;
-        uint32_t ISR_handlerIV;
-        uint32_t ISR_handlerV;
-        uint32_t ISR_handlerVI;
-        uint32_t ISR_handlerVII;
-        uint32_t ISR_MoveToNextPortI;
-        uint32_t ISR_MoveToNextPortII;
-        uint32_t ISR_MoveToNextPortIII;
-        uint32_t ISR_MoveToNextPortIV;
-        uint32_t ISR_MoveToNextPortV;
-        uint32_t ISR_MoveToNextPortVI;
-        uint32_t ISR_MoveToNextPortVII;
-        uint32_t ISR_MoveToNextPortVIII;
-        uint32_t ISR_MoveToNextPortHasDataToSend;
+        I2SDebugCounters_t I2SDebugCounters;
         #endif // def USE_I2S_DEBUG_COUNTERS
     };
 
@@ -120,41 +128,18 @@ public:
     void        ISR_Handler         (void * _TransmitDmaBuffer);
 
 #ifdef USE_I2S_DEBUG_COUNTERS
-   // debug counters
-    struct I2SDebugCounters_t
-    {
-        uint32_t ISR_handlerI;
-        uint32_t ISR_handlerII;
-        uint32_t ISR_handlerIII;
-        uint32_t ISR_handlerIV;
-        uint32_t ISR_handlerV;
-        uint32_t ISR_handlerVI;
-        uint32_t ISR_handlerVII;
-        uint32_t BufferOwnerFlagError;
-        uint32_t ISR_MoveToNextPortI;
-        uint32_t ISR_MoveToNextPortII;
-        uint32_t ISR_MoveToNextPortIII;
-        uint32_t ISR_MoveToNextPortIV;
-        uint32_t ISR_MoveToNextPortV;
-        uint32_t ISR_MoveToNextPortVI;
-        uint32_t ISR_MoveToNextPortVII;
-        uint32_t ISR_MoveToNextPortVIII;
-    };
+
     I2SDebugCounters_t I2SDebugCounters;
 
-#define I2S_DEBUG_INC_COUNTER(p) (++I2SDebugCounters.p)
-#define I2S_DEBUG_COUNTER(p)  (I2SDebugCounters.p)
-
-#define I2S_DEBUG_INC_PORT_COUNTER(p) (pCurrentPort->p++)
-#define I2S_DEBUG_PORT_COUNTER(p)  (I2S_DEBUG_PORT_COUNTER->p)
+    #define I2S_DEBUG_INC_COUNTER(p) { (++I2SDebugCounters.p); ++pCurrentPort->I2SDebugCounters.p; }
+    #define I2S_DEBUG_COUNTER(p)  (I2SDebugCounters.p)
+    #define I2S_DEBUG_PORT_COUNTER(p)  (pCurrentPort->I2SDebugCounters.p)
 
 #else
 
-#define I2S_DEBUG_INC_COUNTER(p)
-#define I2S_DEBUG_COUNTER(p)
-
-#define I2S_DEBUG_INC_PORT_COUNTER(p)
-#define I2S_DEBUG_PORT_COUNTER(p)
+    #define I2S_DEBUG_INC_COUNTER(p)
+    #define I2S_DEBUG_COUNTER(p)
+    #define I2S_DEBUG_PORT_COUNTER(p)
 
 #endif // def USE_I2S_DEBUG_COUNTERS
 
