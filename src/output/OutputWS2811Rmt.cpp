@@ -131,7 +131,7 @@ void c_OutputWS2811Rmt::GetStatus (ArduinoJson::JsonObject& jsonStatus)
     jsonStatus[F("FrameStartDelta")] = now - GetFrameStartTimeInMicroSec();
 #endif // def USE_RMT_DEBUG_COUNTERS
     #ifdef WS2811_RMT_DEBUG_COUNTERS
-    JsonObject JsonCounters = jsonStatus["JsonCounters"].to<JsonObject>();
+    JsonObject JsonCounters = jsonStatus["OutputWS2811Rmt"].to<JsonObject>();
     JsonWrite(JsonCounters, "GetNextBit",    RmtDebugCounters.GetNextBit);
     JsonWrite(JsonCounters, "FrameStarts",   RmtDebugCounters.FrameStarts);
     JsonWrite(JsonCounters, "FrameEnds",     RmtDebugCounters.FrameEnds);

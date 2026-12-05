@@ -199,7 +199,7 @@ void c_OutputSerialI2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
     c_OutputSerial::GetStatus (jsonStatus);
 
     #ifdef SERIAL_I2S_DEBUG_COUNTERS
-    JsonObject JsonCounters = jsonStatus["JsonCounters"].to<JsonObject> ();
+    JsonObject JsonCounters = jsonStatus["OutputSerialI2S"].to<JsonObject> ();
 
     JsonWrite (JsonCounters, "StartNewFrameBaseCount",       StartNewFrameBaseCount);
     JsonWrite (JsonCounters, "GetDataSlicesToSendBaseCount", GetDataSlicesToSendBaseCount);

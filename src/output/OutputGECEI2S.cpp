@@ -196,7 +196,7 @@ void c_OutputGECEI2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
     I2Sdriver->GetStatus (jsonStatus);
 
     #ifdef GECE_I2S_DEBUG_COUNTERS
-    JsonObject JsonCounters = jsonStatus["JsonCounters"].to<JsonObject> ();
+    JsonObject JsonCounters = jsonStatus["OutputGECEI2S"].to<JsonObject> ();
 
     JsonWrite (JsonCounters, "StartNewFrameBaseCount",       StartNewFrameBaseCount);
     JsonWrite (JsonCounters, "GetDataSlicesToSendBaseCount", GetDataSlicesToSendBaseCount);
