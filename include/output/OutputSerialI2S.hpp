@@ -36,7 +36,6 @@ public:
     virtual ~c_OutputSerialI2S ();
 
     // functions to be provided by the derived class
-    // functions to be provided by the derived class
     void    Begin ();                                        ///< set up the operating environment based on the current config (or defaults)
     bool    SetConfig (ArduinoJson::JsonObject& jsonConfig); ///< Set a new config in the driver
     uint32_t Poll () {return 0;}                             ///< Call from loop (),  renders output data
