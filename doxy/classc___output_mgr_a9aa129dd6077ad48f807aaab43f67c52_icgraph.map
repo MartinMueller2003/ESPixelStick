@@ -1,118 +1,119 @@
 <map id="c_OutputMgr::GetBufferUsedSize" name="c_OutputMgr::GetBufferUsedSize">
-<area shape="rect" id="Node000001" title="Get the size (in intensities) of the buffer into which the E1.31 handler will stuff data." alt="" coords="3032,657,3246,682"/>
-<area shape="rect" id="Node000002" href="$classc___output_mgr.html#a7471954d6a26b6894c4066a424d8aec8" title=" " alt="" coords="2818,346,2984,372"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3116,646,2910,374,2915,371,3120,642"/>
-<area shape="rect" id="Node000012" href="$classc___web_mgr.html#a2c6189891b0496dae7d89ea7cdb24aee" title=" " alt="" coords="1538,448,1645,473"/>
-<area shape="poly" id="edge64_Node000001_Node000012" title=" " alt="" coords="3016,661,2847,649,2659,643,2116,643,2007,637,1924,618,1842,588,1741,545,1668,510,1611,476,1614,471,1671,505,1743,541,1844,583,1925,613,2008,631,2116,638,2659,638,2848,643,3017,655"/>
-<area shape="rect" id="Node000066" href="$classfsm___play_effect__state___playing_effect.html#a0bd06217392513ebcc5d436896e73550" title=" " alt="" coords="2829,677,2973,718"/>
-<area shape="poly" id="edge65_Node000001_Node000066" title=" " alt="" coords="3017,687,2974,692,2973,687,3016,681"/>
-<area shape="rect" id="Node000067" href="$classfsm___play_file__state___playing_file.html#a78f01a0f55770883e74f07e65769f8a2" title=" " alt="" coords="2835,743,2967,783"/>
-<area shape="poly" id="edge66_Node000001_Node000067" title=" " alt="" coords="3091,691,2956,745,2954,740,3089,686"/>
-<area shape="rect" id="Node000003" href="$classc___output_mgr.html#a90fb3f0faa9e11adcade9b0aee1525f3" title="set up the operating environment based on the current config (or defaults)" alt="" coords="2590,156,2726,181"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2883,334,2837,270,2805,235,2769,205,2722,184,2725,179,2771,201,2808,231,2841,266,2887,331"/>
-<area shape="rect" id="Node000011" href="$classc___web_mgr.html#a529c105b3389d78208078fd9c6847367" title=" " alt="" coords="2026,557,2210,582"/>
-<area shape="poly" id="edge13_Node000002_Node000011" title=" " alt="" coords="2894,388,2879,430,2854,480,2818,529,2796,550,2771,567,2726,583,2665,593,2593,599,2514,600,2350,593,2210,582,2210,577,2351,588,2514,594,2593,593,2665,588,2725,578,2769,562,2793,545,2814,525,2849,477,2874,428,2889,386"/>
-<area shape="rect" id="Node000049" href="$classc___file_mgr.html#a7fc07abded89ba2dc2fb88aa6e230da8" title=" " alt="" coords="2290,325,2475,350"/>
-<area shape="poly" id="edge38_Node000002_Node000049" title=" " alt="" coords="2865,341,2821,318,2769,300,2707,289,2658,287,2609,291,2546,300,2522,307,2498,315,2449,327,2448,322,2497,310,2521,302,2545,295,2608,286,2658,281,2708,284,2771,295,2823,313,2868,336"/>
-<area shape="rect" id="Node000050" href="$classc___f_p_p_discovery.html#a23c80db87a22d64ac4d4ea91c9ffccde" title=" " alt="" coords="2021,425,2214,450"/>
-<area shape="poly" id="edge59_Node000002_Node000050" title=" " alt="" coords="2862,382,2819,400,2771,415,2696,429,2620,439,2468,449,2328,451,2215,447,2215,442,2328,445,2468,444,2619,433,2695,423,2769,410,2817,395,2860,377"/>
-<area shape="rect" id="Node000052" href="$classc___file_mgr.html#ae06236ac237fd18aad98b1d477033c80" title=" " alt="" coords="2566,309,2750,350"/>
-<area shape="poly" id="edge43_Node000002_Node000052" title=" " alt="" coords="2802,350,2750,343,2751,338,2803,344"/>
-<area shape="rect" id="Node000053" href="$classc___input_alexa.html#adf1dcecdbc97eb955ad2ca3954678c80" title=" " alt="" coords="2573,374,2742,400"/>
-<area shape="poly" id="edge45_Node000002_Node000053" title=" " alt="" coords="2803,373,2743,380,2742,375,2802,368"/>
-<area shape="rect" id="Node000055" href="$classc___input_mgr.html#a1823b8316d8574f82bdb06ed1412f161" title="&lt; Called from loop(), renders Input data" alt="" coords="2588,106,2728,132"/>
-<area shape="poly" id="edge47_Node000002_Node000055" title=" " alt="" coords="2889,332,2873,290,2847,239,2813,188,2792,165,2768,145,2749,135,2728,128,2729,122,2751,130,2772,141,2796,161,2817,184,2852,236,2878,288,2894,330"/>
-<area shape="rect" id="Node000058" href="$classc___f_p_p_discovery.html#a427a0facd1716a38fe6bf5afa87fd49c" title=" " alt="" coords="2280,260,2485,301"/>
-<area shape="poly" id="edge51_Node000002_Node000058" title=" " alt="" coords="2873,338,2827,303,2799,287,2769,275,2697,260,2623,255,2551,257,2486,264,2486,259,2550,252,2623,249,2698,255,2771,270,2801,282,2830,298,2876,333"/>
-<area shape="rect" id="Node000063" href="$classc___input_f_p_p_remote.html#a1ee15e1c30584550418fd15599f8de61" title="Set a new config in the driver." alt="" coords="2559,526,2756,552"/>
-<area shape="poly" id="edge60_Node000002_Node000063" title=" " alt="" coords="2886,387,2840,448,2808,481,2771,509,2730,528,2728,523,2769,505,2804,477,2836,445,2882,383"/>
-<area shape="rect" id="Node000064" href="$classc___f_p_p_discovery.html#a937ae444c660fb6cea7a0a3dbf84da7b" title=" " alt="" coords="2267,475,2498,515"/>
-<area shape="poly" id="edge61_Node000002_Node000064" title=" " alt="" coords="2879,385,2832,424,2802,443,2771,459,2703,480,2631,493,2562,500,2498,502,2498,497,2562,495,2631,488,2701,475,2769,454,2800,439,2829,420,2875,381"/>
-<area shape="rect" id="Node000065" href="$classc___input_common.html#aa12aa6b031d2b37ed2009b56f8bf6bc4" title=" " alt="" coords="2546,57,2770,82"/>
-<area shape="poly" id="edge63_Node000002_Node000065" title=" " alt="" coords="2892,332,2879,280,2855,216,2819,150,2795,121,2768,96,2751,85,2754,81,2772,92,2799,117,2823,148,2860,214,2884,279,2897,330"/>
-<area shape="rect" id="Node000004" href="$classc___output_mgr.html#a660afde38f78610d503499bf8b7adcd6" title=" " alt="" coords="2301,145,2464,186"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2575,179,2464,177,2464,172,2575,173"/>
-<area shape="rect" id="Node000010" href="$main_8cpp.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino Setup." alt="" coords="1049,241,1102,266"/>
-<area shape="poly" id="edge12_Node000003_Node000010" title=" " alt="" coords="2580,187,2498,200,2318,218,2178,226,1856,228,1590,228,1446,231,1304,239,1103,254,1103,249,1304,233,1445,226,1590,223,1856,223,2178,221,2318,213,2497,195,2580,182"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="2480,155,2590,157,2590,162,2480,161"/>
-<area shape="rect" id="Node000005" href="$classc___output_mgr.html#adc248025f3eafeac3261994673ce96d0" title=" " alt="" coords="2016,112,2219,137"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="2285,153,2204,140,2205,135,2286,148"/>
-<area shape="rect" id="Node000009" href="$classc___output_mgr.html#a33b3e6588cc7639555d7e91b59378540" title=" " alt="" coords="1766,141,1944,182"/>
-<area shape="poly" id="edge11_Node000004_Node000009" title=" " alt="" coords="2285,168,1945,165,1945,160,2285,162"/>
-<area shape="rect" id="Node000006" href="$classc___output_mgr.html#a18f0345656b0c2795b7c925f6d797761" title="Read the current configuration data from nvram." alt="" coords="1771,88,1938,113"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="2000,116,1939,111,1939,105,2001,111"/>
-<area shape="poly" id="edge10_Node000005_Node000009" title=" " alt="" coords="2008,143,1945,152,1944,146,2007,137"/>
-<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="1954,97,2016,96,2118,94,2219,96,2359,109,2498,131,2546,142,2595,152,2594,158,2545,147,2497,136,2359,114,2219,102,2118,99,2016,102,1954,102"/>
-<area shape="rect" id="Node000007" href="$classc___output_mgr.html#afb3a7a9024cae09c4f6c8613a47e4925" title="Call from loop(), renders output data." alt="" coords="1529,88,1654,113"/>
-<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="1756,103,1654,103,1654,98,1756,98"/>
-<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="1638,76,1622,69,1591,66,1564,68,1549,73,1545,78,1553,85,1549,89,1540,79,1545,69,1563,63,1592,61,1624,64,1640,71"/>
-<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="2037,556,1645,474,1646,469,2038,551"/>
-<area shape="rect" id="Node000013" href="$classc___web_mgr.html#a078d26bad50a9051344ff07ad8e746d8" title="set up the operating environment based on the current config (or defaults)" alt="" coords="1270,378,1392,404"/>
-<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="1525,446,1382,407,1383,402,1527,440"/>
-<area shape="rect" id="Node000014" href="$classc___web_mgr.html#aa3c98d4d503811ca4071b3e3ba84fa0f" title=" " alt="" coords="1221,444,1441,469"/>
-<area shape="poly" id="edge17_Node000012_Node000014" title=" " alt="" coords="1523,462,1441,461,1442,455,1523,457"/>
-<area shape="poly" id="edge16_Node000013_Node000010" title=" " alt="" coords="1291,373,1101,269,1103,265,1293,368"/>
-<area shape="rect" id="Node000015" href="$classc___network_mgr.html#af2b9dc93956b88607802667e89c76f75" title=" " alt="" coords="979,337,1173,378"/>
-<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="1278,440,1220,419,1126,381,1128,376,1222,414,1279,435"/>
-<area shape="rect" id="Node000016" href="$classc___network_mgr.html#aa9d587432312a58a8d98b5b0a75796fb" title=" " alt="" coords="725,308,905,349"/>
-<area shape="poly" id="edge19_Node000015_Node000016" title=" " alt="" coords="962,348,905,341,906,336,963,342"/>
-<area shape="rect" id="Node000017" href="$classc___network_mgr.html#a21de268df9b77ee26f74ae4712537c21" title=" " alt="" coords="699,373,931,398"/>
-<area shape="poly" id="edge20_Node000015_Node000017" title=" " alt="" coords="963,372,931,376,931,371,963,367"/>
-<area shape="rect" id="Node000018" href="$classfsm___wi_fi__state___connected_to_a_p.html#ab31da7c2aca52cf01dfe971d663073d5" title=" " alt="" coords="468,104,650,145"/>
-<area shape="poly" id="edge21_Node000017_Node000018" title=" " alt="" coords="704,367,698,362,676,338,667,313,661,287,649,256,610,196,575,147,579,144,615,193,654,254,666,285,672,312,681,335,701,358,707,363"/>
-<area shape="rect" id="Node000022" href="$classfsm___wi_fi__state___connected_to_sta.html#a97b6baf24ad1c608f6ff7cac18b56034" title=" " alt="" coords="468,267,650,307"/>
-<area shape="poly" id="edge25_Node000017_Node000022" title=" " alt="" coords="716,370,698,363,683,353,673,343,650,323,625,310,627,305,653,318,677,339,686,349,701,358,718,365"/>
-<area shape="rect" id="Node000025" href="$classfsm___wi_fi__state___connection_failed.html#a721084d33603f03e8be94782e050c08a" title=" " alt="" coords="467,332,651,373"/>
-<area shape="poly" id="edge28_Node000017_Node000025" title=" " alt="" coords="696,373,651,367,652,362,697,368"/>
-<area shape="rect" id="Node000041" href="$classfsm___wi_fi__state___disabled.html#af598b29015fcdfe6f03d50aac9d1d9ea" title=" " alt="" coords="474,397,644,438"/>
-<area shape="poly" id="edge35_Node000017_Node000041" title=" " alt="" coords="693,404,645,410,644,404,692,398"/>
-<area shape="rect" id="Node000043" href="$classfsm___wi_fi__state___roaming.html#ab2f258bef5024eb16f8bc669297298bc" title=" " alt="" coords="474,463,644,503"/>
-<area shape="poly" id="edge36_Node000017_Node000043" title=" " alt="" coords="767,407,652,452,619,465,617,460,650,447,765,402"/>
-<area shape="rect" id="Node000047" href="$classc___wi_fi_driver.html#a73ac32c8db2b76fe03893dde2a2ad134" title=" " alt="" coords="494,528,624,553"/>
-<area shape="poly" id="edge37_Node000017_Node000047" title=" " alt="" coords="792,412,732,465,693,493,653,517,623,529,621,524,650,513,691,489,729,461,788,408"/>
-<area shape="rect" id="Node000019" href="$classfsm___wi_fi__state___connecting_using_config.html#ad687833f55433c760ef15c7c99b1f513" title=" " alt="" coords="235,5,419,46"/>
-<area shape="poly" id="edge22_Node000018_Node000019" title=" " alt="" coords="501,99,418,61,387,49,389,44,420,57,503,94"/>
-<area shape="rect" id="Node000020" href="$classfsm___wi_fi__state___connecting_using_defaults.html#a0d02d6629a626b32ef1ab1f91b82badf" title=" " alt="" coords="235,71,419,111"/>
-<area shape="poly" id="edge23_Node000018_Node000020" title=" " alt="" coords="453,112,419,107,420,102,454,107"/>
-<area shape="rect" id="Node000021" href="$classfsm___wi_fi__state___roaming.html#a4b3359f0a931b565d92513b5c628dc7a" title=" " alt="" coords="242,136,412,177"/>
-<area shape="poly" id="edge24_Node000018_Node000021" title=" " alt="" coords="454,142,413,147,412,142,453,136"/>
-<area shape="rect" id="Node000023" href="$classfsm___wi_fi__state___connecting_as_a_p.html#a7ef8d7da8114f886dcad4e1b4c95af3b" title=" " alt="" coords="235,201,419,242"/>
-<area shape="poly" id="edge26_Node000022_Node000023" title=" " alt="" coords="469,265,401,245,403,240,471,259"/>
-<area shape="rect" id="Node000024" href="$classfsm___wi_fi__state___connecting_as_a_p.html#abfa70db6d7a2dedf0c0fe1f87f679f63" title=" " alt="" coords="235,267,419,307"/>
-<area shape="poly" id="edge27_Node000022_Node000024" title=" " alt="" coords="453,290,420,290,420,284,453,284"/>
-<area shape="poly" id="edge34_Node000025_Node000024" title=" " alt="" coords="469,330,401,311,403,305,471,325"/>
-<area shape="rect" id="Node000026" href="$classc___wi_fi_driver.html#a282b20cd06da439d8fcf1890b2e75361" title=" " alt="" coords="257,397,397,422"/>
-<area shape="poly" id="edge29_Node000025_Node000026" title=" " alt="" coords="460,379,383,399,381,394,459,374"/>
-<area shape="rect" id="Node000032" href="$classfsm___wi_fi__state___connecting_as_a_p.html#a48bc936460962e4d9e163a67d7f4a49c" title=" " alt="" coords="235,497,419,538"/>
-<area shape="poly" id="edge30_Node000025_Node000032" title=" " alt="" coords="474,383,469,388,452,410,445,433,438,457,421,481,395,499,392,494,417,477,434,454,440,431,447,408,465,384,471,379"/>
-<area shape="rect" id="Node000036" href="$classfsm___wi_fi__state___connected_to_sta.html#aa53957a3d45167be9dc596cfffc3f4be" title=" " alt="" coords="5,469,187,510"/>
-<area shape="poly" id="edge33_Node000025_Node000036" title=" " alt="" coords="478,382,469,388,454,400,446,413,436,426,420,437,363,461,302,478,242,487,187,492,187,487,241,482,301,472,361,456,418,433,432,422,441,410,450,397,465,384,475,378"/>
-<area shape="rect" id="Node000039" href="$classfsm___wi_fi__state___connected_to_a_p.html#a991ed1f90951f5540f7accbb89bb048b" title=" " alt="" coords="236,332,418,373"/>
-<area shape="poly" id="edge32_Node000025_Node000039" title=" " alt="" coords="451,355,418,355,418,350,451,350"/>
-<area shape="poly" id="edge31_Node000032_Node000036" title=" " alt="" coords="219,507,187,503,187,498,219,502"/>
-<area shape="poly" id="edge39_Node000049_Node000050" title=" " alt="" coords="2290,357,2268,364,2198,395,2142,427,2139,422,2195,391,2266,359,2289,352"/>
-<area shape="poly" id="edge40_Node000050_Node000012" title=" " alt="" coords="2006,445,1645,461,1645,455,2006,440"/>
-<area shape="rect" id="Node000051" href="$classc___f_p_p_discovery.html#a13f8ae4f868abed68dbd07ec7b27930e" title=" " alt="" coords="1754,400,1956,425"/>
-<area shape="poly" id="edge41_Node000050_Node000051" title=" " alt="" coords="2005,430,1956,425,1956,419,2006,424"/>
-<area shape="poly" id="edge42_Node000051_Node000012" title=" " alt="" coords="1766,431,1645,453,1644,448,1765,426"/>
-<area shape="poly" id="edge44_Node000052_Node000049" title=" " alt="" coords="2550,335,2475,338,2475,332,2550,330"/>
-<area shape="rect" id="Node000054" href="$classc___input_alexa.html#a8e260d42f46f4fa70cbca61ea001dda6" title="set up the operating environment based on the current config (or defaults)" alt="" coords="2315,374,2450,400"/>
-<area shape="poly" id="edge46_Node000053_Node000054" title=" " alt="" coords="2558,390,2450,390,2450,384,2558,384"/>
-<area shape="rect" id="Node000056" href="$_input_mgr_8cpp.html#acaee0a3ecdf748027dec320e1f7bb64e" title=" " alt="" coords="2322,10,2443,36"/>
-<area shape="poly" id="edge48_Node000055_Node000056" title=" " alt="" coords="2572,108,2544,97,2529,87,2520,77,2510,67,2496,57,2443,37,2444,32,2499,53,2514,63,2523,73,2533,83,2547,93,2574,103"/>
-<area shape="rect" id="Node000057" href="$classc___input_mgr.html#a06a5f6adfd1e87d4d30a7fa0f78ecc33" title="&lt; Start the module" alt="" coords="1529,13,1654,38"/>
-<area shape="poly" id="edge49_Node000056_Node000057" title=" " alt="" coords="2306,26,1655,28,1655,23,2306,21"/>
-<area shape="poly" id="edge50_Node000057_Node000010" title=" " alt="" coords="1514,46,1490,54,1373,102,1261,156,1101,243,1099,238,1259,151,1371,97,1488,48,1513,41"/>
-<area shape="rect" id="Node000059" href="$classc___f_p_p_discovery.html#a8e394e07d5b2a650e5255dbfa4ab1880" title=" " alt="" coords="1742,287,1968,327"/>
-<area shape="poly" id="edge52_Node000058_Node000059" title=" " alt="" coords="2264,289,1969,304,1969,299,2264,284"/>
-<area shape="rect" id="Node000062" href="$classc___f_p_p_discovery.html#a3065915ef4f69f24c24d99c79315f63c" title=" " alt="" coords="2017,316,2218,357"/>
-<area shape="poly" id="edge57_Node000058_Node000062" title=" " alt="" coords="2269,307,2218,318,2217,313,2268,302"/>
-<area shape="rect" id="Node000060" href="$classc___f_p_p_discovery.html#aae669a13978a85a6a3381ce13ec2ba29" title=" " alt="" coords="1489,287,1694,327"/>
-<area shape="poly" id="edge53_Node000059_Node000060" title=" " alt="" coords="1726,310,1694,310,1694,304,1726,304"/>
-<area shape="poly" id="edge54_Node000060_Node000015" title=" " alt="" coords="1474,321,1174,351,1173,345,1474,316"/>
-<area shape="rect" id="Node000061" href="$classc___f_p_p_discovery.html#a09dd955e78cdd72066e022c493a59d96" title=" " alt="" coords="1254,265,1409,290"/>
-<area shape="poly" id="edge55_Node000060_Node000061" title=" " alt="" coords="1473,296,1409,289,1409,284,1474,291"/>
-<area shape="poly" id="edge56_Node000061_Node000010" title=" " alt="" coords="1238,272,1103,259,1103,253,1239,266"/>
-<area shape="poly" id="edge58_Node000062_Node000059" title=" " alt="" coords="2001,326,1968,322,1969,317,2002,321"/>
-<area shape="poly" id="edge62_Node000064_Node000050" title=" " alt="" coords="2270,473,2180,454,2181,449,2271,468"/>
+<area shape="rect" id="Node000001" title="Get the size (in intensities) of the buffer into which the E1.31 handler will stuff data." alt="" coords="3296,656,3509,682"/>
+<area shape="rect" id="Node000002" href="$classc___output_mgr.html#a7471954d6a26b6894c4066a424d8aec8" title=" " alt="" coords="3081,371,3248,397"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3378,646,3175,399,3179,395,3382,642"/>
+<area shape="rect" id="Node000012" href="$classc___web_mgr.html#a2c6189891b0496dae7d89ea7cdb24aee" title=" " alt="" coords="1309,300,1415,326"/>
+<area shape="poly" id="edge65_Node000001_Node000012" title=" " alt="" coords="3280,660,3111,648,2922,643,1885,643,1858,631,1806,602,1656,508,1382,329,1385,324,1659,504,1809,597,1861,627,1887,637,2923,637,3111,643,3280,655"/>
+<area shape="rect" id="Node000068" href="$classfsm___play_effect__state___playing_effect.html#a0bd06217392513ebcc5d436896e73550" title=" " alt="" coords="3092,677,3237,718"/>
+<area shape="poly" id="edge66_Node000001_Node000068" title=" " alt="" coords="3280,686,3237,691,3237,686,3280,681"/>
+<area shape="rect" id="Node000069" href="$classfsm___play_file__state___playing_file.html#a78f01a0f55770883e74f07e65769f8a2" title=" " alt="" coords="3098,742,3231,783"/>
+<area shape="poly" id="edge67_Node000001_Node000069" title=" " alt="" coords="3354,691,3220,744,3218,739,3352,686"/>
+<area shape="rect" id="Node000003" href="$classc___output_mgr.html#a90fb3f0faa9e11adcade9b0aee1525f3" title="set up the operating environment based on the current config (or defaults)" alt="" coords="2854,174,2989,200"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="3143,360,3096,302,3065,271,3032,242,2995,219,2958,202,2960,198,2997,215,3035,238,3069,267,3100,299,3147,357"/>
+<area shape="rect" id="Node000011" href="$classc___web_mgr.html#a529c105b3389d78208078fd9c6847367" title=" " alt="" coords="1533,250,1718,276"/>
+<area shape="poly" id="edge13_Node000002_Node000011" title=" " alt="" coords="3127,366,3083,343,3032,323,2932,292,2852,273,2771,264,2666,261,2137,261,1718,264,1718,259,2137,256,2666,256,2771,258,2853,268,2933,286,3034,317,3085,338,3129,361"/>
+<area shape="rect" id="Node000049" href="$classc___file_mgr.html#ae06236ac237fd18aad98b1d477033c80" title=" " alt="" coords="2312,461,2497,502"/>
+<area shape="poly" id="edge35_Node000002_Node000049" title=" " alt="" coords="3066,399,2497,472,2497,467,3065,394"/>
+<area shape="rect" id="Node000053" href="$classc___input_alexa.html#adf1dcecdbc97eb955ad2ca3954678c80" title=" " alt="" coords="2836,332,3006,358"/>
+<area shape="poly" id="edge41_Node000002_Node000053" title=" " alt="" coords="3065,371,3006,361,3007,356,3066,366"/>
+<area shape="rect" id="Node000055" href="$classc___input_mgr.html#a1823b8316d8574f82bdb06ed1412f161" title="&lt; Called from loop(), renders Input data" alt="" coords="2851,32,2991,58"/>
+<area shape="poly" id="edge43_Node000002_Node000055" title=" " alt="" coords="3153,357,3137,307,3112,243,3077,176,3031,114,2994,83,2954,61,2956,56,2997,78,3035,110,3081,173,3117,241,3142,305,3158,355"/>
+<area shape="rect" id="Node000058" href="$classc___f_p_p_discovery.html#a427a0facd1716a38fe6bf5afa87fd49c" title=" " alt="" coords="2036,677,2241,718"/>
+<area shape="poly" id="edge47_Node000002_Node000058" title=" " alt="" coords="3154,412,3136,448,3110,489,3076,530,3035,564,2990,580,2913,597,2695,632,2449,665,2242,689,2242,684,2449,659,2695,627,2912,592,2988,575,3032,559,3072,526,3106,486,3131,445,3149,410"/>
+<area shape="rect" id="Node000063" href="$classc___file_mgr.html#aa02826a4e47d59eaef46a3b6781eaff6" title=" " alt="" coords="2832,458,3010,499"/>
+<area shape="poly" id="edge55_Node000002_Node000063" title=" " alt="" coords="3121,406,3034,442,2986,460,2984,455,3032,438,3119,401"/>
+<area shape="rect" id="Node000066" href="$classc___input_f_p_p_remote.html#a1ee15e1c30584550418fd15599f8de61" title="Set a new config in the driver." alt="" coords="2822,523,3020,549"/>
+<area shape="poly" id="edge63_Node000002_Node000066" title=" " alt="" coords="3147,411,3100,463,3069,490,3035,513,3006,525,3004,520,3032,508,3066,486,3096,459,3143,407"/>
+<area shape="rect" id="Node000067" href="$classc___input_common.html#aa12aa6b031d2b37ed2009b56f8bf6bc4" title=" " alt="" coords="2809,124,3033,150"/>
+<area shape="poly" id="edge64_Node000002_Node000067" title=" " alt="" coords="3153,357,3137,314,3112,261,3077,208,3056,184,3032,164,3013,153,3016,148,3035,159,3059,180,3081,204,3116,258,3142,312,3158,355"/>
+<area shape="rect" id="Node000004" href="$classc___output_mgr.html#a660afde38f78610d503499bf8b7adcd6" title=" " alt="" coords="2583,80,2746,120"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2837,186,2808,177,2784,166,2760,153,2693,123,2695,118,2762,148,2786,161,2810,172,2839,181"/>
+<area shape="rect" id="Node000010" href="$main_8cpp.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino Setup." alt="" coords="820,223,873,249"/>
+<area shape="poly" id="edge12_Node000003_Node000010" title=" " alt="" coords="2838,195,2641,205,2406,211,1361,211,1216,214,1075,221,874,236,873,231,1075,216,1216,208,1361,205,2406,205,2641,200,2838,190"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="2761,124,2762,124,2786,137,2810,148,2894,171,2892,176,2808,153,2784,142,2760,129,2759,129"/>
+<area shape="rect" id="Node000005" href="$classc___output_mgr.html#adc248025f3eafeac3261994673ce96d0" title=" " alt="" coords="2303,94,2506,120"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="2567,105,2507,107,2507,101,2567,100"/>
+<area shape="rect" id="Node000009" href="$classc___output_mgr.html#a33b3e6588cc7639555d7e91b59378540" title=" " alt="" coords="2050,52,2228,92"/>
+<area shape="poly" id="edge11_Node000004_Node000009" title=" " alt="" coords="2567,89,2519,84,2365,76,2228,74,2228,69,2366,71,2520,79,2567,83"/>
+<area shape="rect" id="Node000006" href="$classc___output_mgr.html#a18f0345656b0c2795b7c925f6d797761" title="Read the current configuration data from nvram." alt="" coords="2055,135,2222,161"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="2303,125,2223,138,2222,132,2302,120"/>
+<area shape="poly" id="edge10_Node000005_Node000009" title=" " alt="" coords="2287,94,2228,86,2229,81,2288,89"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="2238,150,2853,181,2853,186,2237,155"/>
+<area shape="rect" id="Node000007" href="$classc___output_mgr.html#afb3a7a9024cae09c4f6c8613a47e4925" title="Call from loop(), renders output data." alt="" coords="1825,135,1950,161"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="2039,151,1950,151,1950,145,2039,145"/>
+<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="1932,123,1917,116,1887,114,1861,116,1846,121,1843,126,1850,133,1846,137,1838,127,1843,117,1859,111,1887,109,1919,111,1934,118"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="1541,282,1416,306,1415,301,1540,276"/>
+<area shape="rect" id="Node000013" href="$classc___web_mgr.html#a078d26bad50a9051344ff07ad8e746d8" title="set up the operating environment based on the current config (or defaults)" alt="" coords="1041,247,1163,273"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="1293,302,1163,275,1164,270,1294,297"/>
+<area shape="rect" id="Node000014" href="$classc___web_mgr.html#aa3c98d4d503811ca4071b3e3ba84fa0f" title=" " alt="" coords="992,300,1212,326"/>
+<area shape="poly" id="edge17_Node000012_Node000014" title=" " alt="" coords="1293,316,1212,316,1212,311,1293,311"/>
+<area shape="poly" id="edge16_Node000013_Node000010" title=" " alt="" coords="1026,256,873,241,874,236,1026,250"/>
+<area shape="rect" id="Node000015" href="$classc___network_mgr.html#af2b9dc93956b88607802667e89c76f75" title=" " alt="" coords="749,318,944,359"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="976,328,945,332,944,326,976,323"/>
+<area shape="rect" id="Node000016" href="$classc___network_mgr.html#aa9d587432312a58a8d98b5b0a75796fb" title=" " alt="" coords="496,289,676,330"/>
+<area shape="poly" id="edge19_Node000015_Node000016" title=" " alt="" coords="733,329,676,322,676,317,734,323"/>
+<area shape="rect" id="Node000017" href="$classc___network_mgr.html#a21de268df9b77ee26f74ae4712537c21" title=" " alt="" coords="470,354,701,380"/>
+<area shape="poly" id="edge20_Node000015_Node000017" title=" " alt="" coords="734,353,702,357,701,352,733,348"/>
+<area shape="rect" id="Node000018" href="$classfsm___wi_fi__state___connected_to_a_p.html#ab31da7c2aca52cf01dfe971d663073d5" title=" " alt="" coords="239,121,420,162"/>
+<area shape="poly" id="edge21_Node000017_Node000018" title=" " alt="" coords="475,348,468,343,447,318,439,293,434,267,420,237,387,197,353,164,357,160,391,193,424,235,439,265,444,292,452,316,472,339,478,344"/>
+<area shape="rect" id="Node000022" href="$classfsm___wi_fi__state___connected_to_sta.html#a97b6baf24ad1c608f6ff7cac18b56034" title=" " alt="" coords="239,248,420,288"/>
+<area shape="poly" id="edge25_Node000017_Node000022" title=" " alt="" coords="486,351,469,344,454,334,444,324,421,304,395,291,398,286,423,299,448,320,457,330,471,339,488,346"/>
+<area shape="rect" id="Node000025" href="$classfsm___wi_fi__state___connection_failed.html#a721084d33603f03e8be94782e050c08a" title=" " alt="" coords="238,313,422,354"/>
+<area shape="poly" id="edge28_Node000017_Node000025" title=" " alt="" coords="467,354,422,348,423,343,467,349"/>
+<area shape="rect" id="Node000041" href="$classfsm___wi_fi__state___disabled.html#af598b29015fcdfe6f03d50aac9d1d9ea" title=" " alt="" coords="245,378,414,419"/>
+<area shape="poly" id="edge32_Node000017_Node000041" title=" " alt="" coords="463,385,415,391,415,385,463,379"/>
+<area shape="rect" id="Node000043" href="$classfsm___wi_fi__state___roaming.html#ab2f258bef5024eb16f8bc669297298bc" title=" " alt="" coords="245,444,415,484"/>
+<area shape="poly" id="edge33_Node000017_Node000043" title=" " alt="" coords="538,388,423,433,390,446,388,441,421,428,536,383"/>
+<area shape="rect" id="Node000047" href="$classc___wi_fi_driver.html#a73ac32c8db2b76fe03893dde2a2ad134" title=" " alt="" coords="265,508,395,534"/>
+<area shape="poly" id="edge34_Node000017_Node000047" title=" " alt="" coords="563,393,503,446,464,474,423,498,394,510,392,505,421,494,461,470,499,442,559,389"/>
+<area shape="rect" id="Node000019" href="$classfsm___wi_fi__state___connecting_using_config.html#ad687833f55433c760ef15c7c99b1f513" title=" " alt="" coords="5,154,190,195"/>
+<area shape="poly" id="edge22_Node000018_Node000019" title=" " alt="" coords="224,159,191,164,190,159,224,154"/>
+<area shape="rect" id="Node000020" href="$classfsm___wi_fi__state___connecting_using_defaults.html#a0d02d6629a626b32ef1ab1f91b82badf" title=" " alt="" coords="5,24,190,64"/>
+<area shape="poly" id="edge23_Node000018_Node000020" title=" " alt="" coords="271,116,189,80,157,67,159,62,191,75,273,112"/>
+<area shape="rect" id="Node000021" href="$classfsm___wi_fi__state___roaming.html#a4b3359f0a931b565d92513b5c628dc7a" title=" " alt="" coords="12,89,183,130"/>
+<area shape="poly" id="edge24_Node000018_Node000021" title=" " alt="" coords="224,129,183,124,184,118,225,124"/>
+<area shape="rect" id="Node000023" href="$classfsm___wi_fi__state___connecting_as_a_p.html#a7ef8d7da8114f886dcad4e1b4c95af3b" title=" " alt="" coords="5,220,190,260"/>
+<area shape="poly" id="edge26_Node000022_Node000023" title=" " alt="" coords="224,258,190,254,191,249,224,253"/>
+<area shape="rect" id="Node000024" href="$classfsm___wi_fi__state___connecting_as_a_p.html#abfa70db6d7a2dedf0c0fe1f87f679f63" title=" " alt="" coords="5,285,190,326"/>
+<area shape="poly" id="edge27_Node000022_Node000024" title=" " alt="" coords="225,288,191,293,190,288,224,282"/>
+<area shape="poly" id="edge31_Node000025_Node000024" title=" " alt="" coords="222,323,190,319,191,314,222,318"/>
+<area shape="rect" id="Node000026" href="$classc___wi_fi_driver.html#a282b20cd06da439d8fcf1890b2e75361" title=" " alt="" coords="27,350,168,376"/>
+<area shape="poly" id="edge29_Node000025_Node000026" title=" " alt="" coords="223,350,168,356,168,351,222,344"/>
+<area shape="rect" id="Node000032" href="$classfsm___wi_fi__state___connecting_as_a_p.html#a48bc936460962e4d9e163a67d7f4a49c" title=" " alt="" coords="5,400,190,440"/>
+<area shape="poly" id="edge30_Node000025_Node000032" title=" " alt="" coords="256,362,239,369,191,390,161,402,159,397,189,386,237,364,255,357"/>
+<area shape="rect" id="Node000050" href="$classc___file_mgr.html#a7fc07abded89ba2dc2fb88aa6e230da8" title=" " alt="" coords="2046,439,2231,465"/>
+<area shape="poly" id="edge36_Node000049_Node000050" title=" " alt="" coords="2297,472,2231,465,2231,460,2297,467"/>
+<area shape="rect" id="Node000051" href="$classc___f_p_p_discovery.html#a23c80db87a22d64ac4d4ea91c9ffccde" title=" " alt="" coords="1791,351,1984,377"/>
+<area shape="poly" id="edge37_Node000050_Node000051" title=" " alt="" coords="2085,436,1926,380,1928,375,2087,431"/>
+<area shape="poly" id="edge38_Node000051_Node000012" title=" " alt="" coords="1775,362,1649,354,1512,341,1415,326,1416,321,1513,336,1649,349,1775,357"/>
+<area shape="rect" id="Node000052" href="$classc___f_p_p_discovery.html#a13f8ae4f868abed68dbd07ec7b27930e" title=" " alt="" coords="1525,300,1726,326"/>
+<area shape="poly" id="edge39_Node000051_Node000052" title=" " alt="" coords="1802,350,1695,329,1696,324,1803,345"/>
+<area shape="poly" id="edge40_Node000052_Node000012" title=" " alt="" coords="1510,316,1416,316,1416,311,1510,311"/>
+<area shape="rect" id="Node000054" href="$classc___input_alexa.html#a8e260d42f46f4fa70cbca61ea001dda6" title="set up the operating environment based on the current config (or defaults)" alt="" coords="2597,308,2732,334"/>
+<area shape="poly" id="edge42_Node000053_Node000054" title=" " alt="" coords="2820,339,2732,330,2733,325,2821,333"/>
+<area shape="rect" id="Node000056" href="$_input_mgr_8cpp.html#acaee0a3ecdf748027dec320e1f7bb64e" title=" " alt="" coords="2604,11,2725,37"/>
+<area shape="poly" id="edge44_Node000055_Node000056" title=" " alt="" coords="2835,41,2725,32,2726,26,2836,36"/>
+<area shape="rect" id="Node000057" href="$classc___input_mgr.html#a06a5f6adfd1e87d4d30a7fa0f78ecc33" title="&lt; Start the module" alt="" coords="1300,68,1425,94"/>
+<area shape="poly" id="edge45_Node000056_Node000057" title=" " alt="" coords="2588,22,2386,13,2140,8,1886,8,1754,15,1624,31,1509,51,1420,70,1419,65,1508,46,1623,26,1754,9,1886,3,2140,3,2386,8,2588,17"/>
+<area shape="poly" id="edge46_Node000057_Node000010" title=" " alt="" coords="1300,101,992,192,875,230,873,225,991,187,1298,96"/>
+<area shape="rect" id="Node000059" href="$classc___f_p_p_discovery.html#a8e394e07d5b2a650e5255dbfa4ab1880" title=" " alt="" coords="1512,677,1739,718"/>
+<area shape="poly" id="edge48_Node000058_Node000059" title=" " alt="" coords="2021,700,1739,700,1739,695,2021,695"/>
+<area shape="rect" id="Node000062" href="$classc___f_p_p_discovery.html#a3065915ef4f69f24c24d99c79315f63c" title=" " alt="" coords="1787,730,1988,771"/>
+<area shape="poly" id="edge53_Node000058_Node000062" title=" " alt="" coords="2025,724,1987,732,1986,727,2024,719"/>
+<area shape="rect" id="Node000060" href="$classc___f_p_p_discovery.html#aae669a13978a85a6a3381ce13ec2ba29" title=" " alt="" coords="1260,393,1464,434"/>
+<area shape="poly" id="edge49_Node000059_Node000060" title=" " alt="" coords="1527,672,1511,661,1483,635,1458,605,1416,542,1386,481,1368,435,1373,433,1391,479,1421,539,1462,602,1487,631,1514,657,1530,667"/>
+<area shape="poly" id="edge50_Node000060_Node000015" title=" " alt="" coords="1244,416,1122,409,991,391,942,378,897,362,899,357,944,373,992,385,1122,403,1245,410"/>
+<area shape="rect" id="Node000061" href="$classc___f_p_p_discovery.html#a09dd955e78cdd72066e022c493a59d96" title=" " alt="" coords="1024,350,1180,376"/>
+<area shape="poly" id="edge51_Node000060_Node000061" title=" " alt="" coords="1244,393,1171,379,1172,374,1245,388"/>
+<area shape="poly" id="edge52_Node000061_Node000010" title=" " alt="" coords="1008,348,990,341,935,304,864,251,867,247,938,299,993,336,1010,343"/>
+<area shape="poly" id="edge54_Node000062_Node000059" title=" " alt="" coords="1771,730,1728,721,1729,716,1772,724"/>
+<area shape="poly" id="edge62_Node000063_Node000050" title=" " alt="" coords="2817,503,2707,519,2575,531,2431,532,2359,527,2289,516,2219,494,2163,468,2165,463,2221,489,2290,511,2360,521,2431,527,2574,526,2707,514,2816,497"/>
+<area shape="rect" id="Node000064" href="$classc___file_mgr.html#ad2545a2e9a8e22194d4bf3e712528645" title=" " alt="" coords="2568,358,2761,384"/>
+<area shape="poly" id="edge56_Node000063_Node000064" title=" " alt="" coords="2856,454,2696,387,2698,382,2858,450"/>
+<area shape="poly" id="edge58_Node000064_Node000049" title=" " alt="" coords="2598,392,2569,405,2545,425,2521,445,2482,463,2479,458,2518,440,2542,421,2566,400,2596,387"/>
+<area shape="poly" id="edge57_Node000064_Node000050" title=" " alt="" coords="2584,390,2520,401,2231,443,2231,438,2519,396,2583,384"/>
+<area shape="poly" id="edge59_Node000064_Node000051" title=" " alt="" coords="2594,356,2519,337,2446,330,2371,327,2222,330,2086,340,1977,353,1977,348,2086,335,2222,325,2371,322,2446,325,2520,332,2596,351"/>
+<area shape="rect" id="Node000065" href="$classc___f_p_p_discovery.html#a937ae444c660fb6cea7a0a3dbf84da7b" title=" " alt="" coords="2289,346,2520,387"/>
+<area shape="poly" id="edge60_Node000064_Node000065" title=" " alt="" coords="2552,372,2520,371,2520,366,2552,366"/>
+<area shape="poly" id="edge61_Node000065_Node000051" title=" " alt="" coords="2274,369,1984,367,1984,362,2274,363"/>
 </map>

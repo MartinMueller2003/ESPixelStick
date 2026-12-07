@@ -15,6 +15,7 @@ var classc___input_f_p_p_remote =
     [ "GetStatus", "classc___input_f_p_p_remote.html#abe329db482622289087e14d0a9b40e24", null ],
     [ "GetSyncOffsetMS", "classc___input_f_p_p_remote.html#a6a886de7757f92e890fe1b64c8bfc660", null ],
     [ "IsIdle", "classc___input_f_p_p_remote.html#a4b1edbe2cb9e8465f729058ee582d1a2", null ],
+    [ "IsPlayingFile", "classc___input_f_p_p_remote.html#a013d695e25df93d042b038af4c79d06c", null ],
     [ "load", "classc___input_f_p_p_remote.html#afe278523b4d22a6b5909d02c7d226576", null ],
     [ "PlayingFile", "classc___input_f_p_p_remote.html#a7cba6247fa182067f09371d891c53adb", null ],
     [ "PlayingRemoteFile", "classc___input_f_p_p_remote.html#ac3caebaeae0b77be9680516b54edaa5b", null ],

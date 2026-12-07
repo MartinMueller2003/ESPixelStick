@@ -1,5 +1,10 @@
 var NAVTREEINDEX4 =
 {
+"_g_p_i_o___defs___e_s_p32___lo_lin___d32___p_r_o_8hpp.html#a463bb7058b8a5724a1b0ac3a700edb45":[1,0,0,3,13,17],
+"_g_p_i_o___defs___e_s_p32___lo_lin___d32___p_r_o_8hpp.html#a4cc131f118cd012226ab3667cd2cbb6b":[1,0,0,3,13,11],
+"_g_p_i_o___defs___e_s_p32___lo_lin___d32___p_r_o_8hpp.html#a52141ff03bfb24abc29ac1916a6a9b06":[1,0,0,3,13,15],
+"_g_p_i_o___defs___e_s_p32___lo_lin___d32___p_r_o_8hpp.html#a6566dcd940899ee7eafce954ae14e683":[1,0,0,3,13,12],
+"_g_p_i_o___defs___e_s_p32___lo_lin___d32___p_r_o_8hpp.html#a7b3ca01a31109575d4bd2bf82e692d0b":[1,0,0,3,13,2],
 "_g_p_i_o___defs___e_s_p32___lo_lin___d32___p_r_o_8hpp.html#a7b8e7343d5a9d62e3814873ef3b2b68c":[1,0,0,3,13,20],
 "_g_p_i_o___defs___e_s_p32___lo_lin___d32___p_r_o_8hpp.html#a8b387d3500431742534560dca1024387":[1,0,0,3,13,13],
 "_g_p_i_o___defs___e_s_p32___lo_lin___d32___p_r_o_8hpp.html#a95aca9d392082f15e082f063a6927e10":[1,0,0,3,13,6],
@@ -244,10 +249,5 @@ var NAVTREEINDEX4 =
 "_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#aba5621a9fd6fd7ddca8fd3249560f239":[1,0,0,3,21,32],
 "_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#aca6c98b14a61849654e93ee35fd1d1ab":[1,0,0,3,21,18],
 "_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#ad71d400bf3d1b998be16ce4c822a22ec":[1,0,0,3,21,23],
-"_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#adaf0753131bfc7ffd9f67c5061606ed1":[1,0,0,3,21,33],
-"_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#addcbe236b0fb85814beced384e8d77f4":[1,0,0,3,21,7],
-"_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#aea53898829210ed1fbac67d4aa855a6e":[1,0,0,3,21,30],
-"_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#aeaea1905632a9d6e4909b54c29fb6d56":[1,0,0,3,21,3],
-"_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#aebe2eeabee8a8434bc5edf81a88f90e4":[1,0,0,3,21,15],
-"_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#aeed05cdd33507563bb8551bc006bc0f1":[1,0,0,3,21,4]
+"_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#adaf0753131bfc7ffd9f67c5061606ed1":[1,0,0,3,21,33]
 };

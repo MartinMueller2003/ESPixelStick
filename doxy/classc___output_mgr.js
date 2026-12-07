@@ -14,6 +14,7 @@ var classc___output_mgr =
     [ "DeleteConfig", "classc___output_mgr.html#a697acb245b061406959eacd968eb74d7", null ],
     [ "FindJsonChannelConfig", "classc___output_mgr.html#add5b2de649aeccda7da16178f82aa42f", null ],
     [ "GetBufferSize", "classc___output_mgr.html#abc896c708fce43b559a42ba4e67c9976", null ],
+    [ "GetBufferTailSize", "classc___output_mgr.html#ab2beb49faa15d30094bb0ab423f12474", null ],
     [ "GetBufferUsedSize", "classc___output_mgr.html#a9aa129dd6077ad48f807aaab43f67c52", null ],
     [ "GetConfig", "classc___output_mgr.html#a520a6f7c6d810b254b71f3712d6f9710", null ],
     [ "GetConfig", "classc___output_mgr.html#a19d05a4eb3324331a50f31797639654f", null ],
@@ -21,6 +22,7 @@ var classc___output_mgr =
     [ "GetNumPorts", "classc___output_mgr.html#a861cf67886d1b3eccab0efc061e89963", null ],
     [ "GetStatus", "classc___output_mgr.html#a56f81964a988693f278fd65cf43277c6", null ],
     [ "InstantiateNewOutputChannel", "classc___output_mgr.html#a660afde38f78610d503499bf8b7adcd6", null ],
+    [ "IsBufferTailReserved", "classc___output_mgr.html#af51d320d8e9eb92961d6ccc830ef769e", null ],
     [ "ISR_GetBufferAddress", "classc___output_mgr.html#a99b4520a367303ccd0372d5f9ccf30c1", null ],
     [ "LoadConfig", "classc___output_mgr.html#a18f0345656b0c2795b7c925f6d797761", null ],
     [ "PauseOutputs", "classc___output_mgr.html#aa5fa47aab179e25649aa61acd159586d", null ],
@@ -28,6 +30,8 @@ var classc___output_mgr =
     [ "ProcessJsonConfig", "classc___output_mgr.html#a33b3e6588cc7639555d7e91b59378540", null ],
     [ "ReadChannelData", "classc___output_mgr.html#adfe7ce8655d768089bb821c55afb1ad0", null ],
     [ "RelayUpdate", "classc___output_mgr.html#af6e6b50618e4d5cf50375ec684aa2a6b", null ],
+    [ "ReleaseBufferTail", "classc___output_mgr.html#ac05d98da8cf6496c74a335d0ec2d0cde", null ],
+    [ "ReserveBufferTail", "classc___output_mgr.html#a5ad030a73f0d76c7e093d102d5ea5614", null ],
     [ "ScheduleLoadConfig", "classc___output_mgr.html#ac9742371ff3eae19bc7f0ece84ea6c79", null ],
     [ "SetConfig", "classc___output_mgr.html#aee5d29f91c6457ce753d855ba471f315", null ],
     [ "SetConfig", "classc___output_mgr.html#a63b3162a5ec5fe39859401b4b817b892", null ],
@@ -46,5 +50,6 @@ var classc___output_mgr =
     [ "NumOutputPorts", "classc___output_mgr.html#a58a51be534451fb96d35c3281bf68ff0", null ],
     [ "OutputIsPaused", "classc___output_mgr.html#affde0fc6a806f815ee874e5cb3d24a03", null ],
     [ "pOutputBuffer", "classc___output_mgr.html#a068bba05c9c35db7db26d5516c904f9e", null ],
+    [ "ReservedTailSize", "classc___output_mgr.html#abccf7a94c9b06fea6bcda3890edbe56c", null ],
     [ "UsedBufferSize", "classc___output_mgr.html#a5484318ee435976c6ab5b9b2c32e53da", null ]
 ];

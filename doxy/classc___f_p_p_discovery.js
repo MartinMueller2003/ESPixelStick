@@ -38,6 +38,7 @@ var classc___f_p_p_discovery =
     [ "StartPlaying", "classc___f_p_p_discovery.html#a43c069118ce152afe8425d7db1b157a1", null ],
     [ "StopPlaying", "classc___f_p_p_discovery.html#afe5417d09724c27eb2e1ca5ea09906af", null ],
     [ "UploadConnectionClosed", "classc___f_p_p_discovery.html#a937ae444c660fb6cea7a0a3dbf84da7b", null ],
+    [ "UploadEnded", "classc___f_p_p_discovery.html#a083ba8f2dbfaad8f8551bc5405b5b13d", null ],
     [ "BlankOnStop", "classc___f_p_p_discovery.html#ae914fc22cddc9550a2f2b45d4a01958a", null ],
     [ "ConfiguredFileToPlay", "classc___f_p_p_discovery.html#a0c1fe67e236c00643f28af013dd717cb", null ],
     [ "FppRemoteIp", "classc___f_p_p_discovery.html#a1194ce246f35cffcbb1b9329aa1dbe2e", null ],

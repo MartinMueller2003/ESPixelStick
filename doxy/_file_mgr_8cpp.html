@@ -192,6 +192,12 @@ Include dependency graph for FileMgr.cpp:</div>
 Macros</h2></td></tr>
 <tr class="memitem:a0584f45d96c62d7d203d272b99af6fa1" id="r_a0584f45d96c62d7d203d272b99af6fa1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0584f45d96c62d7d203d272b99af6fa1">SD_CONFIG</a>&#160;&#160;&#160;SdSpiConfig(SD_CS_PIN, SHARED_SPI, SD_SCK_MHZ(16))</td></tr>
 <tr class="separator:a0584f45d96c62d7d203d272b99af6fa1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf9dd9e47159cc23a7d3c7baf05029ac" id="r_adf9dd9e47159cc23a7d3c7baf05029ac"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf9dd9e47159cc23a7d3c7baf05029ac">UPLOAD_KEEP_PLAYING_MIN_BYTES</a>&#160;&#160;&#160;(2 * <a class="el" href="_file_mgr_8hpp.html#a451aeffb68f3ecfb82eae03c88e9e48c">SD_BLOCK_SIZE</a>)</td></tr>
+<tr class="separator:adf9dd9e47159cc23a7d3c7baf05029ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeafd8fdcb32568f35417b097e7286b22" id="r_aeafd8fdcb32568f35417b097e7286b22"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeafd8fdcb32568f35417b097e7286b22">UPLOAD_TAIL_MAX_BYTES</a>&#160;&#160;&#160;<a class="el" href="_file_mgr_8hpp.html#aed84cc54e24bfaea1c811d103d150d78">MAX_SD_BUFFER_SIZE</a></td></tr>
+<tr class="separator:aeafd8fdcb32568f35417b097e7286b22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0873a009c4ab28ed21cd8b8b9202006f" id="r_a0873a009c4ab28ed21cd8b8b9202006f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0873a009c4ab28ed21cd8b8b9202006f">UPLOAD_KEEP_PLAYING_MIN_HEAP</a>&#160;&#160;&#160;(9 * 1024)</td></tr>
+<tr class="separator:a0873a009c4ab28ed21cd8b8b9202006f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -210,6 +216,10 @@ Variables</h2></td></tr>
 <tr class="separator:a73f17af6dfb6e75fe5c406de3ed57016"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5e5ad6e6a96f989b5846aa23136ba151" id="r_a5e5ad6e6a96f989b5846aa23136ba151"><td class="memItemLeft" align="right" valign="top">static const uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e5ad6e6a96f989b5846aa23136ba151">UploadSyncIntervalBytes</a> = 64 * 1024</td></tr>
 <tr class="separator:a5e5ad6e6a96f989b5846aa23136ba151"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d005d44e53149a1c4710a7cf255942e" id="r_a0d005d44e53149a1c4710a7cf255942e"><td class="memItemLeft" align="right" valign="top">static const uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d005d44e53149a1c4710a7cf255942e">UploadKeepPlayingMinBytes</a> = <a class="el" href="#adf9dd9e47159cc23a7d3c7baf05029ac">UPLOAD_KEEP_PLAYING_MIN_BYTES</a></td></tr>
+<tr class="separator:a0d005d44e53149a1c4710a7cf255942e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7bf27f8cd73af89a72a0ae031bbedba" id="r_aa7bf27f8cd73af89a72a0ae031bbedba"><td class="memItemLeft" align="right" valign="top">static const uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7bf27f8cd73af89a72a0ae031bbedba">UploadKeepPlayingMinHeap</a> = <a class="el" href="#a0873a009c4ab28ed21cd8b8b9202006f">UPLOAD_KEEP_PLAYING_MIN_HEAP</a></td></tr>
+<tr class="separator:aa7bf27f8cd73af89a72a0ae031bbedba"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a30bcd8170c0e3eadfec3d60c98b46770" id="r_a30bcd8170c0e3eadfec3d60c98b46770"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classc___file_mgr.html">c_FileMgr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30bcd8170c0e3eadfec3d60c98b46770">FileMgr</a></td></tr>
 <tr class="separator:a30bcd8170c0e3eadfec3d60c98b46770"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -222,6 +232,48 @@ Variables</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">#define SD_CONFIG&#160;&#160;&#160;SdSpiConfig(SD_CS_PIN, SHARED_SPI, SD_SCK_MHZ(16))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adf9dd9e47159cc23a7d3c7baf05029ac" name="adf9dd9e47159cc23a7d3c7baf05029ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf9dd9e47159cc23a7d3c7baf05029ac">&#9670;&#160;</a></span>UPLOAD_KEEP_PLAYING_MIN_BYTES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define UPLOAD_KEEP_PLAYING_MIN_BYTES&#160;&#160;&#160;(2 * <a class="el" href="_file_mgr_8hpp.html#a451aeffb68f3ecfb82eae03c88e9e48c">SD_BLOCK_SIZE</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0873a009c4ab28ed21cd8b8b9202006f" name="a0873a009c4ab28ed21cd8b8b9202006f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0873a009c4ab28ed21cd8b8b9202006f">&#9670;&#160;</a></span>UPLOAD_KEEP_PLAYING_MIN_HEAP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define UPLOAD_KEEP_PLAYING_MIN_HEAP&#160;&#160;&#160;(9 * 1024)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aeafd8fdcb32568f35417b097e7286b22" name="aeafd8fdcb32568f35417b097e7286b22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeafd8fdcb32568f35417b097e7286b22">&#9670;&#160;</a></span>UPLOAD_TAIL_MAX_BYTES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define UPLOAD_TAIL_MAX_BYTES&#160;&#160;&#160;<a class="el" href="_file_mgr_8hpp.html#aed84cc54e24bfaea1c811d103d150d78">MAX_SD_BUFFER_SIZE</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -318,6 +370,50 @@ Here is the caller graph for this function:</div>
           <td class="memname">SdFs sd</td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0d005d44e53149a1c4710a7cf255942e" name="a0d005d44e53149a1c4710a7cf255942e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d005d44e53149a1c4710a7cf255942e">&#9670;&#160;</a></span>UploadKeepPlayingMinBytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const uint32_t UploadKeepPlayingMinBytes = <a class="el" href="#adf9dd9e47159cc23a7d3c7baf05029ac">UPLOAD_KEEP_PLAYING_MIN_BYTES</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa7bf27f8cd73af89a72a0ae031bbedba" name="aa7bf27f8cd73af89a72a0ae031bbedba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7bf27f8cd73af89a72a0ae031bbedba">&#9670;&#160;</a></span>UploadKeepPlayingMinHeap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const uint32_t UploadKeepPlayingMinHeap = <a class="el" href="#a0873a009c4ab28ed21cd8b8b9202006f">UPLOAD_KEEP_PLAYING_MIN_HEAP</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
