@@ -29,13 +29,13 @@ static uint32_t SetDefaultDataValueBaseCount = 0;
 #endif // def USE_TLS3001I2S_COUNTERS
 
 //----------------------------------------------------------------------------
-static void IRAM_ATTR StartNewFrameBase (void * arg)
+static bool IRAM_ATTR StartNewFrameBase (void * arg)
 {
     #ifdef USE_TLS3001I2S_COUNTERS
     StartNewFrameBaseCount++;
     #endif // def USE_TLS3001I2S_COUNTERS
     
-    reinterpret_cast<c_OutputTLS3001I2S*> (arg)->ISR_StartNewDataFrame ();
+    return reinterpret_cast<c_OutputTLS3001I2S*> (arg)->ISR_StartNewDataFrame ();
 } // StartNewFrameBase
 
 //----------------------------------------------------------------------------
@@ -303,7 +303,7 @@ void c_OutputTLS3001I2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
 } // GetStatus
 
 //----------------------------------------------------------------------------
-void IRAM_ATTR c_OutputTLS3001I2S::ISR_StartNewDataFrame ()
+bool IRAM_ATTR c_OutputTLS3001I2S::ISR_StartNewDataFrame ()
 {
     // DEBUG_START;
     // DEBUG_V (String ("frame started on ") + String (OutputPortDefinition.gpios.data));
@@ -320,6 +320,7 @@ void IRAM_ATTR c_OutputTLS3001I2S::ISR_StartNewDataFrame ()
         fsm_I2S_state_SendDataStart_imp.Init ();
     }
 
+    return true;
     // DEBUG_END;
 } // StartNewDataFrame
 
@@ -366,7 +367,7 @@ void c_OutputTLS3001I2S::PauseOutput (bool State)
     {
         fsm_I2S_state_SendDataIdle_imp.Init ();
     }
-    I2Sdriver->SetOutputState (OutputPortDefinition.PortId, !State);
+    I2Sdriver->EnableOutput (OutputPortDefinition.PortId, !State);
 
     // DEBUG_END;
 } // PauseOutput

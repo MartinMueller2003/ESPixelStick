@@ -28,13 +28,13 @@ static uint32_t SetDefaultDataValueBaseCount = 0;
 #endif // def GECE_I2S_DEBUG_COUNTERS
 
 //----------------------------------------------------------------------------
-static void IRAM_ATTR StartNewFrameBase (void * arg) 
+static bool IRAM_ATTR StartNewFrameBase (void * arg) 
 {
     #ifdef GECE_I2S_DEBUG_COUNTERS
     StartNewFrameBaseCount++;
     #endif // def GECE_I2S_DEBUG_COUNTERS
 
-    reinterpret_cast<c_OutputGECEI2S*> (arg) ->ISR_StartNewDataFrame ();
+    return reinterpret_cast<c_OutputGECEI2S*> (arg) ->ISR_StartNewDataFrame ();
 } // StartNewFrameBase
 
 //----------------------------------------------------------------------------
@@ -235,12 +235,13 @@ void c_OutputGECEI2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
 } // GetStatus
 
 //----------------------------------------------------------------------------
-void IRAM_ATTR c_OutputGECEI2S::ISR_StartNewDataFrame () 
+bool IRAM_ATTR c_OutputGECEI2S::ISR_StartNewDataFrame () 
 {
     INC_GECE_I2S_DEBUG_COUNTERS (StartNewDataFrame);
 
     c_OutputGECE::ISR_StartNewFrame ();
     ISR_SetUpNextDataToSend ();
+    return true;
 
 } // StartNewDataFrame
 
@@ -471,7 +472,7 @@ void c_OutputGECEI2S::PauseOutput (bool State)
     c_OutputGECE::PauseOutput (State);
     // DEBUG_V (String ("I2Sdriver: 0x") + String (uint32_t (I2Sdriver) , HEX) );
 
-    I2Sdriver->SetOutputState (OutputPortDefinition.PortId, !State);
+    I2Sdriver->EnableOutput (OutputPortDefinition.PortId, !State);
 
     // DEBUG_END;
 } // PauseOutput

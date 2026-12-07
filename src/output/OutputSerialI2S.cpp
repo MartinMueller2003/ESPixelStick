@@ -29,13 +29,13 @@ static uint32_t SetDefaultDataValueBaseCount = 0;
 #endif // def SERIAL_I2S_DEBUG_COUNTERS
 
 //----------------------------------------------------------------------------
-static void IRAM_ATTR StartNewFrameBase (void * arg)
+static bool IRAM_ATTR StartNewFrameBase (void * arg)
 {
     #ifdef SERIAL_I2S_DEBUG_COUNTERS
     StartNewFrameBaseCount++;
     #endif // def SERIAL_I2S_DEBUG_COUNTERS
     
-    reinterpret_cast<c_OutputSerialI2S*> (arg)->ISR_StartNewDataFrame ();
+    return reinterpret_cast<c_OutputSerialI2S*> (arg)->ISR_StartNewDataFrame ();
 } // StartNewFrameBase
 
 //----------------------------------------------------------------------------
@@ -136,12 +136,15 @@ void c_OutputSerialI2S::CalculateFrameBitSlices ()
     // DEBUG_V (String (" CurrentBaudrate: ") + String (CurrentBaudrate));
     // DEBUG_V (String ("       BitTimeNS: ") + String (BitTimeNS));
 
-    // DEBUG_V (String ("BitTimeNS: ") + String (BitTimeNS));
-    // DEBUG_V (String ("I2S_TickLengthNS: ") + String (I2S_TickLengthNS));
-
     BreakSliceCount = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (DMX_BREAK_US * NanoSecondsInAMicroSecond);
     MabSliceCount   = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (DMX_MAB_US * NanoSecondsInAMicroSecond);
     BitSliceCount   = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (BitTimeNS);
+    NumSlicesPerByte = 11 * BitSliceCount;
+
+    // DEBUG_V (String (" BreakSliceCount: ") + String (BreakSliceCount));
+    // DEBUG_V (String ("   MabSliceCount: ") + String (MabSliceCount));
+    // DEBUG_V (String ("   BitSliceCount: ") + String (BitSliceCount));
+    // DEBUG_V (String ("NumSlicesPerByte: ") + String (NumSlicesPerByte));
 
     // DEBUG_END;
 
@@ -157,6 +160,7 @@ bool c_OutputSerialI2S::SetConfig (ArduinoJson::JsonObject& jsonConfig)
 
     // update the output GPIO
     I2Sdriver->SetGpio (OutputPortDefinition.PortId, OutputPortDefinition.gpios.data);
+    I2Sdriver->EnableOutput (OutputPortDefinition.PortId, true);
 
     // DEBUG_END;
     return response;
@@ -205,14 +209,15 @@ void c_OutputSerialI2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
     JsonWrite (JsonCounters, "StartNewDataFrameI",           SerialI2SDebugCounters.StartNewDataFrameI);
     JsonWrite (JsonCounters, "StartNewDataFrameII",          SerialI2SDebugCounters.StartNewDataFrameII);
     JsonWrite (JsonCounters, "GetNextDataSlicesToSend",      SerialI2SDebugCounters.GetNextDataSlicesToSend);
-    JsonWrite (JsonCounters, "BreakBits",                    SerialI2SDebugCounters.BreakBits);
-    JsonWrite (JsonCounters, "MabBits",                      SerialI2SDebugCounters.MabBits);
+    JsonWrite (JsonCounters, "BreakSlices",                    SerialI2SDebugCounters.BreakSlices);
+    JsonWrite (JsonCounters, "MabSlices",                      SerialI2SDebugCounters.MabSlices);
     JsonWrite (JsonCounters, "GetNextDataSlicesToSendI",     SerialI2SDebugCounters.GetNextDataSlicesToSendI);
     JsonWrite (JsonCounters, "GetNextDataSlicesToSendII",    SerialI2SDebugCounters.GetNextDataSlicesToSendII);
     JsonWrite (JsonCounters, "GetNextDataSlicesToSendIII",   SerialI2SDebugCounters.GetNextDataSlicesToSendIII);
     JsonWrite (JsonCounters, "SetUpNextDataToSend",          SerialI2SDebugCounters.SetUpNextDataToSend);
     JsonWrite (JsonCounters, "SetUpNextDataToSendI",         SerialI2SDebugCounters.SetUpNextDataToSendI);
     JsonWrite (JsonCounters, "SetUpNextDataToSendII",        SerialI2SDebugCounters.SetUpNextDataToSendII);
+    JsonWrite (JsonCounters, "SetUpNextDataToSendIII",       SerialI2SDebugCounters.SetUpNextDataToSendIII);
 
     #endif // def SERIAL_I2S_DEBUG_COUNTERS
 
@@ -220,7 +225,7 @@ void c_OutputSerialI2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
 } // GetStatus
 
 //----------------------------------------------------------------------------
-void IRAM_ATTR c_OutputSerialI2S::ISR_StartNewDataFrame ()
+bool IRAM_ATTR c_OutputSerialI2S::ISR_StartNewDataFrame ()
 {
     // DEBUG_START;
     // DEBUG_V (String ("frame started on ") + String (OutputPortDefinition.gpios.data));
@@ -246,6 +251,7 @@ void IRAM_ATTR c_OutputSerialI2S::ISR_StartNewDataFrame ()
     ISR_SetUpNextDataToSend ();
 
     // DEBUG_END;
+    return true;
 } // StartNewDataFrame
 
 //----------------------------------------------------------------------------
@@ -268,55 +274,75 @@ bool IRAM_ATTR c_OutputSerialI2S::ISR_GetNextDataSlicesToSend (c_OutputI2S::I2S_
 
     bool MoreDataToSend = true;
 
-    #if defined (SUPPORT_OutputProtocol_DMX)
-    while (CurrentBreakSliceCount && numSlices)
+    do // once
     {
-        INC_SERIAL_I2S_DEBUG_COUNTERS (BreakBits);
-        * ( (c_OutputI2S::I2S_Item_t*) ( ( (uint32_t) (pDataToSend)) ^ 0x2)) = ZeroBit;
-        --CurrentBreakSliceCount;
-        numSlices -= sizeof (ZeroBit);
-        pDataToSend += sizeof (ZeroBit);
-
-    } // while (CurrentBreakSliceCount && numSlices)
-
-    while (CurrentMabSliceCount && numSlices)
-    {
-        INC_SERIAL_I2S_DEBUG_COUNTERS (MabBits);
-
-        * ( (c_OutputI2S::I2S_Item_t*) ( ( (uint32_t) (pDataToSend)) ^ 0x2)) = OneBit;
-        --CurrentMabSliceCount;
-        numSlices -= sizeof (OneBit);
-        pDataToSend += sizeof (OneBit);
-
-    } // while (CurrentMabSliceCount && numSlices)
-    #endif // defined (SUPPORT_OutputProtocol_DMX)
-
-    // send data bytes.
-    while (numSlices && MoreDataToSend && CurrentBitSliceCount)
-    {
-        INC_SERIAL_I2S_DEBUG_COUNTERS (GetNextDataSlicesToSendI);
-
-        * ( (c_OutputI2S::I2S_Item_t*) ( ( (uint32_t) (pDataToSend)) ^ 0x2)) = (DataPattern & DataPatternMask) ? OneBit : ZeroBit;
-        numSlices -= sizeof (OneBit);
-        pDataToSend += sizeof (OneBit);
-        --CurrentBitSliceCount;
-
-        // have more slices in the current data bit to send?
-        if (0 == CurrentBitSliceCount)
+        if(IsPaused())
         {
-            INC_SERIAL_I2S_DEBUG_COUNTERS (GetNextDataSlicesToSendII);
-
-            // move to the next bit of data
-            DataPatternMask = (DataPatternMask << 1) & 0b11111111111;
-            CurrentBitSliceCount = BitSliceCount;
-
-            if (0 == DataPatternMask)
-            {
-                INC_SERIAL_I2S_DEBUG_COUNTERS (GetNextDataSlicesToSendIII);
-                MoreDataToSend = ISR_SetUpNextDataToSend ();
-            }
+            MoreDataToSend = false;
+            break;
         }
-    } // while (numSlices && MoreDataToSend && CurrentBitSliceCount)
+
+        #if defined (SUPPORT_OutputProtocol_DMX)
+        while (CurrentBreakSliceCount && numSlices)
+        {
+            INC_SERIAL_I2S_DEBUG_COUNTERS (BreakSlices);
+            * ( (c_OutputI2S::I2S_Item_t*) ( ( (uint32_t) (pDataToSend)) ^ 0x2)) = ZeroBit;
+            --CurrentBreakSliceCount;
+            --numSlices;
+            ++pDataToSend;
+    
+        } // while (CurrentBreakSliceCount && numSlices)
+    
+        while (CurrentMabSliceCount && numSlices)
+        {
+            INC_SERIAL_I2S_DEBUG_COUNTERS (MabSlices);
+    
+            * ( (c_OutputI2S::I2S_Item_t*) ( ( (uint32_t) (pDataToSend)) ^ 0x2)) = OneBit;
+            --CurrentMabSliceCount;
+            --numSlices;
+            ++pDataToSend;
+        } // while (CurrentMabSliceCount && numSlices)
+        #endif // defined (SUPPORT_OutputProtocol_DMX)
+    
+        // Make sure the entire byte fits in the current buffer
+        while (numSlices >= NumSlicesPerByte && MoreDataToSend)
+        {
+            NumSlicesInCurrentByte = NumSlicesPerByte;
+            numSlices -= NumSlicesPerByte;
+
+            // send the current byte
+            while (NumSlicesInCurrentByte)
+            {
+                INC_SERIAL_I2S_DEBUG_COUNTERS (GetNextDataSlicesToSendI);
+    
+                * ( (c_OutputI2S::I2S_Item_t*) ( ( (uint32_t) (pDataToSend)) ^ 0x2)) = CurrentBitValue;
+                ++pDataToSend;
+                --NumSlicesInCurrentByte;
+                --CurrentBitSliceCount;
+        
+                // have more slices in the current data bit to send?
+                if (0 == CurrentBitSliceCount)
+                {
+                    INC_SERIAL_I2S_DEBUG_COUNTERS (GetNextDataSlicesToSendII);
+        
+                    // move to the next bit of data
+                    DataPatternMask = (DataPatternMask << 1) & 0b11111111111;
+                    CurrentBitSliceCount = BitSliceCount;
+                    CurrentBitValue = (DataPattern & DataPatternMask) ? OneBit : ZeroBit;
+        
+                    if (0 == DataPatternMask)
+                    {
+                        INC_SERIAL_I2S_DEBUG_COUNTERS (GetNextDataSlicesToSendIII);
+                        MoreDataToSend = ISR_SetUpNextDataToSend ();
+
+                        // move to the outer loop
+                        break;
+                    } // end of this byte
+                } // if (0 == CurrentBitSliceCount)
+            } // while (NumSlicesPerByte)
+        } // while (numSlices > NumSlicesPerByte && MoreDataToSend)
+    
+    } while (false);
 
     return MoreDataToSend;
 } // ISR_GetNextBitToSend
@@ -330,23 +356,31 @@ bool IRAM_ATTR c_OutputSerialI2S::ISR_SetUpNextDataToSend ()
 
     do // once
     {
-        // do we need to set up the next data byte to send?
+        if (IsPaused ())
+        {
+            INC_SERIAL_I2S_DEBUG_COUNTERS (SetUpNextDataToSendI);
+            MoreDataToSend = false;
+            DataPatternMask = 0;
+            CurrentBitSliceCount = 0;
+            break;
+        }
 
         // is there another data byte to send?
         if (false == c_OutputSerial::ISR_MoreDataToSend ())
         {
-            // Frame is complete, set up for the next frame
-            INC_SERIAL_I2S_DEBUG_COUNTERS (SetUpNextDataToSendI);
+            // Frame is complete
+            INC_SERIAL_I2S_DEBUG_COUNTERS (SetUpNextDataToSendII);
 
             MoreDataToSend = false;
             DataPatternMask = 0;
+            CurrentBitSliceCount = 0;
             break;
         }
     
         // there is more data to send in the current frame
-        INC_SERIAL_I2S_DEBUG_COUNTERS (SetUpNextDataToSendII);
+        INC_SERIAL_I2S_DEBUG_COUNTERS (SetUpNextDataToSendIII);
 
-        // set up to output the next data byte
+        // Get the next data byte
         DataPattern = 0;
         c_OutputSerial::ISR_GetNextIntensityToSend (DataPattern);
 
@@ -354,6 +388,7 @@ bool IRAM_ATTR c_OutputSerialI2S::ISR_SetUpNextDataToSend ()
         DataPattern = ((DataPattern << 1) & ~0x01) | 0b11000000000; // add start and stop bits to the data byte
         DataPatternMask = 0x1; // send 11 bits: 1 Start + 8 data + 2 stop bits
         CurrentBitSliceCount = BitSliceCount;
+        CurrentBitValue = (DataPattern & DataPatternMask) ? OneBit : ZeroBit;
     
     } while (false); // do once
 
@@ -369,7 +404,6 @@ void c_OutputSerialI2S::PauseOutput (bool State)
     // DEBUG_V (String (" New State: ") + String (State));
     // DEBUG_V (String (" Old State: ") + String (IsPaused ()));
     c_OutputSerial::PauseOutput (State);
-    I2Sdriver->SetOutputState (OutputPortDefinition.PortId, !State);
 
     // DEBUG_END;
 } // PauseOutput

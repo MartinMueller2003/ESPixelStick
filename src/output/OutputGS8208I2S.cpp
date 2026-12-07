@@ -30,13 +30,13 @@ static uint32_t SetDefaultDataValueBaseCount = 0;
 #endif // def GS8208_I2S_DEBUG_COUNTERS
 
 //----------------------------------------------------------------------------
-static void IRAM_ATTR StartNewFrameBase (void * arg)
+static bool IRAM_ATTR StartNewFrameBase (void * arg)
 {
     #ifdef GS8208_I2S_DEBUG_COUNTERS
     StartNewFrameBaseCount++;
     #endif // def GS8208_I2S_DEBUG_COUNTERS
     
-    reinterpret_cast<c_OutputGS8208I2S*> (arg)->ISR_StartNewDataFrame ();
+    return reinterpret_cast<c_OutputGS8208I2S*> (arg)->ISR_StartNewDataFrame ();
 } // StartNewFrameBase
 
 //----------------------------------------------------------------------------
@@ -255,7 +255,7 @@ void c_OutputGS8208I2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
 } // GetStatus
 
 //----------------------------------------------------------------------------
-void IRAM_ATTR c_OutputGS8208I2S::ISR_StartNewDataFrame ()
+bool IRAM_ATTR c_OutputGS8208I2S::ISR_StartNewDataFrame ()
 {
     // DEBUG_START;
 
@@ -266,8 +266,9 @@ void IRAM_ATTR c_OutputGS8208I2S::ISR_StartNewDataFrame ()
 
     FrameResetRemainingSliceCount  = FrameResetSliceCount;
     OutputGS8208I2S_FSM_State = c_OutputGS8208I2S::OutputGS8208I2S_FSM_States::_OutputGS8208I2S_FSM_State_FrameReset;
-
+    
     // DEBUG_END;
+    return true;
 } // StartNewDataFrame
 
 //----------------------------------------------------------------------------
@@ -449,7 +450,7 @@ void c_OutputGS8208I2S::PauseOutput (bool State)
         OutputGS8208I2S_FSM_State = OutputGS8208I2S_FSM_States::_OutputGS8208I2S_FSM_State_Idle;
     }
     c_OutputGS8208::PauseOutput (State);
-    I2Sdriver->SetOutputState (OutputPortDefinition.PortId, !State);
+    I2Sdriver->EnableOutput (OutputPortDefinition.PortId, !State);
 
     // DEBUG_END;
 } // PauseOutput

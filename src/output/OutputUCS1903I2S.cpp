@@ -30,13 +30,13 @@ static uint32_t SetDefaultDataValueBaseCount = 0;
 #endif // def UCS1903_I2S_DEBUG_COUNTERS
 
 //----------------------------------------------------------------------------
-static void IRAM_ATTR StartNewFrameBase (void * arg)
+static bool IRAM_ATTR StartNewFrameBase (void * arg)
 {
     #ifdef UCS1903_I2S_DEBUG_COUNTERS
     StartNewFrameBaseCount++;
     #endif // def UCS1903_I2S_DEBUG_COUNTERS
     
-    reinterpret_cast<c_OutputUCS1903I2S*> (arg)->ISR_StartNewDataFrame ();
+    return reinterpret_cast<c_OutputUCS1903I2S*> (arg)->ISR_StartNewDataFrame ();
 } // StartNewFrameBase
 
 //----------------------------------------------------------------------------
@@ -260,7 +260,7 @@ void c_OutputUCS1903I2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
 } // GetStatus
 
 //----------------------------------------------------------------------------
-void IRAM_ATTR c_OutputUCS1903I2S::ISR_StartNewDataFrame ()
+bool IRAM_ATTR c_OutputUCS1903I2S::ISR_StartNewDataFrame ()
 {
     // DEBUG_START;
 
@@ -272,6 +272,7 @@ void IRAM_ATTR c_OutputUCS1903I2S::ISR_StartNewDataFrame ()
     FrameResetRemainingSliceCount  = FrameResetSliceCount;
     OutputUCS1903I2S_FSM_State = c_OutputUCS1903I2S::OutputUCS1903I2S_FSM_States::_OutputUCS1903I2S_FSM_State_FrameReset;
 
+    return true;
     // DEBUG_END;
 } // StartNewDataFrame
 
@@ -462,7 +463,7 @@ void c_OutputUCS1903I2S::PauseOutput (bool State)
         OutputUCS1903I2S_FSM_State = OutputUCS1903I2S_FSM_States::_OutputUCS1903I2S_FSM_State_Idle;
     }
     c_OutputUCS1903::PauseOutput (State);
-    I2Sdriver->SetOutputState (OutputPortDefinition.PortId, !State);
+    I2Sdriver->EnableOutput (OutputPortDefinition.PortId, !State);
 
     // DEBUG_END;
 } // PauseOutput
