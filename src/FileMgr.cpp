@@ -1521,7 +1521,11 @@ bool c_FileMgr::OpenSdFile (const String & _FileName, FileMode Mode, FileId & Fi
         if (FileMode::FileRead == Mode)
         {
             // DEBUG_V (String("Read mode"));
-            if (false == ESP_SD.exists (FileName))
+            // under the card lock: on the ESP32 an upload may be writing from another task right now
+            LockSd();
+            bool FileExists = ESP_SD.exists (FileName);
+            UnLockSd();
+            if (false == FileExists)
             {
                 logcon (String (F ("ERROR: Cannot find '")) + FileName + F ("' for reading. File does not exist."));
                 BOOT_TRACE ((String (F ("open: not found ")) + FileName).c_str ());
