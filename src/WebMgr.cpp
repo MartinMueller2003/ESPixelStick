@@ -1056,7 +1056,7 @@ void c_WebMgr::FirmwareUpload (AsyncWebServerRequest* request,
 
         if (final)
         {
-            request->send (200, CN_applicationSLASHjson, F("{\"status\":\"Update Finished\""));
+            request->send (200, CN_applicationSLASHjson, F("{\"status\":\"Update Finished\"}"));
             efupdate.end ();
             String Reason = (F ("EFU Upload Finished. Rebooting"));
             RequestReboot(Reason, 100000);
