@@ -57,22 +57,23 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_ap_credentials_8cpp.html",
-"_const_names_8cpp.html#aea4c66b96cc703d03036ec2b13b21195",
-"_const_names_8hpp.html#ad4f651a73f578488e7910f1374f54b46",
-"_g_p_i_o___defs___e_s_p32___d1___m_i_n_i_8hpp.html#a0aa30f0dcce5fa891cff33303c5481ff",
-"_g_p_i_o___defs___e_s_p32___lo_lin___d32___p_r_o_8hpp.html#a463bb7058b8a5724a1b0ac3a700edb45",
-"_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#addcbe236b0fb85814beced384e8d77f4",
-"_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___u_n_o___e_t_h_8hpp.html#a091d433e7f4c22e818fd3b6a8addf576",
-"_g_p_i_o___defs___e_s_p32___tetra2go_8hpp.html#adaf0753131bfc7ffd9f67c5061606ed1",
-"_g_p_i_o___defs___e_s_p8266___generic_8hpp.html",
-"_output_servo_p_c_a9685_8hpp_source.html",
-"classc___f_p_p_discovery.html#aa0d7b1de91a88bb19eff26752fdf072b",
-"classc___input_e131.html#a245537b7fe532208f81ed3e3a070d190",
-"classc___input_f_p_p_remote_play_list.html#a943fcaa3a12b00f4f3c40bef591ef254",
-"classc___output_mgr.html#af51d320d8e9eb92961d6ccc830ef769e",
-"classfsm___play_effect__state___playing_effect.html#a210bdeb0c9d366e58a72500dcd9ece1f",
-"fseq_8h.html#aa0f0acd37a1403c67b86fb03c23898f1",
-"struct_f_s_e_q_raw_header.html#abe1f6e1eede32a4be2ca8fdde79989ac"
+"_const_names_8cpp.html#ae74160797fdc6cd7854d72bbbc44f213",
+"_const_names_8hpp.html#ad088a71a39a0e6830097f582ddfa91ea",
+"_g_p_i_o___defs___e_s_p32___c_a_m_8hpp.html#aebe2eeabee8a8434bc5edf81a88f90e4",
+"_g_p_i_o___defs___e_s_p32___k_a__4_8hpp.html#ad71d400bf3d1b998be16ce4c822a22ec",
+"_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___dig-_octa__v4_8hpp.html#a319d1c078a4ace47775ecd6615a796a7",
+"_g_p_i_o___defs___e_s_p32___q_u_i_n_l_e_d___u_n_o___a_e___plus_8hpp.html#ad71d400bf3d1b998be16ce4c822a22ec",
+"_g_p_i_o___defs___e_s_p32___t_w_i_l_i_g_h_t_l_o_r_d___e_t_h_8hpp.html#a8b387d3500431742534560dca1024387",
+"_g_p_i_o___defs___e_s_p32_s3__seed___x_i_a_o_8hpp.html#a95aca9d392082f15e082f063a6927e10",
+"_output_mgr_8cpp.html#a39a3484a28f1d03dc209a39f890f291e",
+"classc___external_input.html#a2ce77c3ef246b898f9978856660f14e5",
+"classc___input_common.html#a91676b3553f3a5b06361d43c2a81d45e",
+"classc___input_f_p_p_remote_play_file.html#ad93abbecffe56b5390d5c83af58c9a19",
+"classc___output_common.html#af88d72fe2b0c58ae732eebb84e581a8e",
+"classc___wi_fi_driver.html#ad82092974f77835461500a429373166b",
+"classfsm___wi_fi__state___disabled.html#a2b4509de67db3ec771944cb173ac6105",
+"main_8cpp.html#ab73fab3bfc2da224ec67cc789fe7616a",
+"union_e_f_update_1_1efurecord__t.html#a3fda9334edee4d66e2ea892801afee32"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

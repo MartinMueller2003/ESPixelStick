@@ -244,6 +244,7 @@ var _const_names_8hpp =
     [ "CN_wifi", "_const_names_8hpp.html#a20c57fd3144f7f8a38db06fd3afeb3f8", null ],
     [ "CN_WiFiDrv", "_const_names_8hpp.html#a65dd8392aae42ccebbc0546a8d7b55ea", null ],
     [ "CN_WS2801", "_const_names_8hpp.html#a61517597bb909610250ca238783b462a", null ],
+    [ "CN_WS2805", "_const_names_8hpp.html#a7a6a3fb85d189aea9b4727b16ba50381", null ],
     [ "CN_WS2811", "_const_names_8hpp.html#aefbb8accccfecd263e5ba9a2d5d7bdcf", null ],
     [ "CN_XP", "_const_names_8hpp.html#a4fa40d587c962b4aef8724b1327c25e7", null ],
     [ "CN_zig_size", "_const_names_8hpp.html#ae02a077c7e5c206d5b9cf702197b005a", null ],
