@@ -12,8 +12,17 @@ uint32_t normalizedFileHandle(uint32_t handle, uint32_t invalidHandle)
 bool isCompressedName(const char* name)
 {
     const std::string value(name ? name : "");
-    return value.size() >= 4
-        && value.compare(value.size() - 4, 4, ".zip") == 0;
+    if (value.size() >= 4
+        && value.compare(value.size() - 4, 4, ".zip") == 0)
+    {
+        return true;
+    }
+    if (value.size() >= 7
+        && value.compare(value.size() - 7, 7, ".gz.zip") == 0)
+    {
+        return true;
+    }
+    return false;
 }
 
 uint32_t uploadTailDecision(uint32_t tailSize)
@@ -36,6 +45,7 @@ void testFileHandleValidation()
 void testCompressionDetection()
 {
     TEST_ASSERT_TRUE(isCompressedName("archive.zip"));
+    TEST_ASSERT_TRUE(isCompressedName("archive.gz.zip"));
     TEST_ASSERT_FALSE(isCompressedName("archive.fseq"));
 }
 

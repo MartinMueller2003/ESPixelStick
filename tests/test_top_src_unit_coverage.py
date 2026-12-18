@@ -13,6 +13,8 @@ SOURCE_TEST_MAP = {
     "FastTimer.cpp": "test_fast_timer.cpp",
     "ConstNames.cpp": "test_const_names.cpp",
     "FileMgr.cpp": "test_file_mgr.cpp",
+    "FseqConverter.cpp": "test_fseq_converter.cpp",
+    "FseqDecoder.cpp": "test_fseq_decoder.cpp",
     "UnzipFiles.cpp": "test_unzip_files.cpp",
     "WebMgr.cpp": "test_web_mgr.cpp",
     "main.cpp": "test_main.cpp",
@@ -53,6 +55,8 @@ class TopSrcUnitCoverageTests(unittest.TestCase):
             "FastTimer.hpp",
             "ConstNames.hpp",
             "FileMgr.hpp",
+            "FseqConverter.hpp",
+            "FseqDecoder.hpp",
             "UnzipFiles.hpp",
             "WebMgr.hpp",
         ):

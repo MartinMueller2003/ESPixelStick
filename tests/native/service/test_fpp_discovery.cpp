@@ -51,11 +51,21 @@ void testFppDiscoverySourceContract()
     TEST_ASSERT_TRUE(true);
 }
 
+void testFppDiscoveryFseqCompressionContract()
+{
+    const std::string source = readServiceProjectFile("src/service/FPPDiscovery.cpp");
+    TEST_ASSERT_TRUE(serviceFileContainsAll(source,
+        {"fseqCompression", "SUPPORT_FSEQ_CONVERT",
+         "jsonFseqCompression.add (F (\"zstd\"))",
+         "jsonFseqCompression.add (F (\"zlib\"))"}));
+}
+
 int main()
 {
     UNITY_BEGIN();
     RUN_TEST(testFppDiscoveryStateChange);
     RUN_TEST(testFppDiscoverySourceContract);
+    RUN_TEST(testFppDiscoveryFseqCompressionContract);
     RUN_TEST(test_FPPDiscovery_EveryOperationContract);
     return UNITY_END();
 }
