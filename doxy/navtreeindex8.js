@@ -1,5 +1,7 @@
 var NAVTREEINDEX8 =
 {
+"_g_p_i_o___defs___e_s_p32_s3___f_h4_r2_8hpp.html#aca6c98b14a61849654e93ee35fd1d1ab":[1,0,0,3,44,8],
+"_g_p_i_o___defs___e_s_p32_s3___f_h4_r2_8hpp.html#ad71d400bf3d1b998be16ce4c822a22ec":[1,0,0,3,44,12],
 "_g_p_i_o___defs___e_s_p32_s3___f_h4_r2_8hpp.html#ad828b40b5ce0c37516acd57858300a64":[1,0,0,3,44,2],
 "_g_p_i_o___defs___e_s_p32_s3___f_h4_r2_8hpp.html#adaf0753131bfc7ffd9f67c5061606ed1":[1,0,0,3,44,24],
 "_g_p_i_o___defs___e_s_p32_s3___f_h4_r2_8hpp.html#aea53898829210ed1fbac67d4aa855a6e":[1,0,0,3,44,20],
@@ -247,7 +249,5 @@ var NAVTREEINDEX8 =
 "_output_g_e_c_e_rmt_8hpp_source.html":[1,0,0,2,7],
 "_output_g_e_c_e_uart_8cpp.html":[1,0,1,2,7],
 "_output_g_e_c_e_uart_8hpp.html":[1,0,0,2,8],
-"_output_g_e_c_e_uart_8hpp_source.html":[1,0,0,2,8],
-"_output_g_s8208_8cpp.html":[1,0,1,2,10],
-"_output_g_s8208_8hpp.html":[1,0,0,2,11]
+"_output_g_e_c_e_uart_8hpp_source.html":[1,0,0,2,8]
 };

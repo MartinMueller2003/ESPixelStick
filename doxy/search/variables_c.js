@@ -10,9 +10,11 @@ var searchData=
   ['num_5fpackets_7',['num_packets',['../classc___input_artnet.html#a84c073defa359fe12b3d177b1c667eef',1,'c_InputArtnet::num_packets'],['../structc___input_artnet_1_1_universe__t.html#a18a61538c798e8f87ea1adbac604e8a3',1,'c_InputArtnet::Universe_t::num_packets']]],
   ['numberofoutputprotocols_8',['NumberOfOutputProtocols',['../classc___output_mgr.html#a0525cd93f5bab5c9dd574ff429f3fd71',1,'c_OutputMgr']]],
   ['numcompressedblocks_9',['numCompressedBlocks',['../struct_f_s_e_q_raw_header.html#aa3664e62cf473dabf12bc89f821021cc',1,'FSEQRawHeader::numCompressedBlocks'],['../struct_f_s_e_q_parsed_header.html#a35c1dca15c0e5e902735982315e02206',1,'FSEQParsedHeader::numCompressedBlocks'],['../fseq_8h.html#ac6b2575642b07f6ccbd91cc3aafe31ff',1,'numCompressedBlocks:&#160;fseq.h']]],
-  ['numintensitybytesperpixel_10',['NumIntensityBytesPerPixel',['../classc___output_pixel.html#af8785e24529c85a2d82918f4b9e3c895',1,'c_OutputPixel']]],
-  ['numoutputports_11',['NumOutputPorts',['../classc___output_mgr.html#a58a51be534451fb96d35c3281bf68ff0',1,'c_OutputMgr']]],
-  ['numpixelsingroup_12',['NumPixelsInGroup',['../structc___input_effect_engine_1_1_marquee_group__t.html#a2b4dfa210a2b28ba1bc0548624556286',1,'c_InputEffectEngine::MarqueeGroup_t']]],
-  ['numpollssincesync_13',['NumPollsSinceSync',['../structc___input_f_p_p_remote_play_item_1_1_file_control__t.html#a9791f313006fcb00e7737b3e113b13a5',1,'c_InputFPPRemotePlayItem::FileControl_t']]],
-  ['numsparseranges_14',['numSparseRanges',['../struct_f_s_e_q_raw_header.html#aa6dace473482943c077b3079bdb53ec4',1,'FSEQRawHeader::numSparseRanges'],['../struct_f_s_e_q_parsed_header.html#a048cd88b554c82a7e9070ac6263016a4',1,'FSEQParsedHeader::numSparseRanges'],['../fseq_8h.html#a96e54e69946f348e1bff7e3e04203321',1,'numSparseRanges:&#160;fseq.h']]]
+  ['numfilestoconvert_10',['NumFilesToConvert',['../classc___file_mgr.html#a1cf138cdd5be162dba9dae1f6493aeac',1,'c_FileMgr']]],
+  ['numfileswithoutroom_11',['NumFilesWithoutRoom',['../classc___file_mgr.html#a15ad69fa35f3b0b67baffefa8f58a7e1',1,'c_FileMgr']]],
+  ['numintensitybytesperpixel_12',['NumIntensityBytesPerPixel',['../classc___output_pixel.html#af8785e24529c85a2d82918f4b9e3c895',1,'c_OutputPixel']]],
+  ['numoutputports_13',['NumOutputPorts',['../classc___output_mgr.html#a58a51be534451fb96d35c3281bf68ff0',1,'c_OutputMgr']]],
+  ['numpixelsingroup_14',['NumPixelsInGroup',['../structc___input_effect_engine_1_1_marquee_group__t.html#a2b4dfa210a2b28ba1bc0548624556286',1,'c_InputEffectEngine::MarqueeGroup_t']]],
+  ['numpollssincesync_15',['NumPollsSinceSync',['../structc___input_f_p_p_remote_play_item_1_1_file_control__t.html#a9791f313006fcb00e7737b3e113b13a5',1,'c_InputFPPRemotePlayItem::FileControl_t']]],
+  ['numsparseranges_16',['numSparseRanges',['../struct_f_s_e_q_raw_header.html#aa6dace473482943c077b3079bdb53ec4',1,'FSEQRawHeader::numSparseRanges'],['../struct_f_s_e_q_parsed_header.html#a048cd88b554c82a7e9070ac6263016a4',1,'FSEQParsedHeader::numSparseRanges'],['../fseq_8h.html#a96e54e69946f348e1bff7e3e04203321',1,'numSparseRanges:&#160;fseq.h']]]
 ];

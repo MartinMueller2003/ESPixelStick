@@ -205,6 +205,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a1298895cefe2fca37cc9f0dd92341610"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac50551f90f209dbaa2b476a20b524b71" id="r_ac50551f90f209dbaa2b476a20b524b71"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac50551f90f209dbaa2b476a20b524b71">RestartBlankTimer</a> (<a class="el" href="#ae9616c847456a5027ce3185523fc1360">e_InputChannelIds</a> Selector)</td></tr>
 <tr class="separator:ac50551f90f209dbaa2b476a20b524b71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64262d2764aa6c9ace17d64ab56d28f5" id="r_a64262d2764aa6c9ace17d64ab56d28f5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64262d2764aa6c9ace17d64ab56d28f5">InputDataIsArriving</a> (uint32_t WithinMs)</td></tr>
+<tr class="memdesc:a64262d2764aa6c9ace17d64ab56d28f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when an input has produced data within the last WithinMs. Unlike the blank timers this also works with a blank delay of 0.  <br /></td></tr>
+<tr class="separator:a64262d2764aa6c9ace17d64ab56d28f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:affbccb36556f158a6e2a73565af71bdf" id="r_affbccb36556f158a6e2a73565af71bdf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affbccb36556f158a6e2a73565af71bdf">BlankTimerHasExpired</a> (<a class="el" href="#ae9616c847456a5027ce3185523fc1360">e_InputChannelIds</a> Selector)</td></tr>
 <tr class="separator:affbccb36556f158a6e2a73565af71bdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8c71582b3ef01a7a7e2187377cf7b8ac" id="r_a8c71582b3ef01a7a7e2187377cf7b8ac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c71582b3ef01a7a7e2187377cf7b8ac">ProcessButtonActions</a> (<a class="el" href="classc___external_input.html#a4f30c6d7f324be6effcb32758afc7ef3">c_ExternalInput::InputValue_t</a> value)</td></tr>
@@ -260,6 +263,9 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a2e0f5358c1872fd4a11b79439cadc8e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a26f75c37b6cceb657d65e2d2fe8b8d58" id="r_a26f75c37b6cceb657d65e2d2fe8b8d58"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_fast_timer.html">FastTimer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26f75c37b6cceb657d65e2d2fe8b8d58">BlankEndTime</a> [<a class="el" href="#ae9616c847456a5027ce3185523fc1360ab3f6ec3b160aa3917138806e0c2c0973">InputChannelId_End</a>]</td></tr>
 <tr class="separator:a26f75c37b6cceb657d65e2d2fe8b8d58"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6904cd46aa99b65c0f4db7020705a86d" id="r_a6904cd46aa99b65c0f4db7020705a86d"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6904cd46aa99b65c0f4db7020705a86d">LastInputDataMs</a> = 0</td></tr>
+<tr class="memdesc:a6904cd46aa99b65c0f4db7020705a86d"><td class="mdescLeft">&#160;</td><td class="mdescRight">millis() | 1 of the last data an input produced, 0 when there was none yet  <br /></td></tr>
+<tr class="separator:a6904cd46aa99b65c0f4db7020705a86d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3be38776a8a8ac6eb6f6027373735ba9" id="r_a3be38776a8a8ac6eb6f6027373735ba9"><td class="memItemLeft" align="right" valign="top">Ticker&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3be38776a8a8ac6eb6f6027373735ba9">MsTicker</a></td></tr>
 <tr class="separator:a3be38776a8a8ac6eb6f6027373735ba9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac6ce42fbab2f848ff825fd77e39af2c8" id="r_ac6ce42fbab2f848ff825fd77e39af2c8"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6ce42fbab2f848ff825fd77e39af2c8">LastTickerTimeStampMS</a> = 0</td></tr>
@@ -427,10 +433,10 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="545,313,599,332,662,349,729,360,798,367,920,374,920,379,798,372,729,365,661,354,598,337,543,318"/>
 <area shape="rect" href="main_8cpp.html#a23252221d60de2259fe00859f716c72e" title=" " alt="" coords="697,415,808,440"/>
 <area shape="poly" title=" " alt="" coords="532,313,589,352,663,393,694,406,692,411,660,398,586,356,529,318"/>
-<area shape="rect" href="classc___input_mgr.html#ac50551f90f209dbaa2b476a20b524b71" title=" " alt="" coords="669,476,836,517"/>
-<area shape="poly" title=" " alt="" coords="524,314,580,377,619,415,663,451,689,467,686,471,660,455,616,419,576,380,520,317"/>
-<area shape="rect" href="classc___network_mgr.html#acebf4b5d9916edd55b889374a272a228" title=" " alt="" coords="664,566,841,606"/>
-<area shape="poly" title=" " alt="" coords="520,314,572,409,614,470,663,527,700,556,697,560,659,531,610,473,568,411,515,317"/>
+<area shape="rect" href="classc___network_mgr.html#acebf4b5d9916edd55b889374a272a228" title=" " alt="" coords="664,464,841,505"/>
+<area shape="poly" title=" " alt="" coords="523,314,578,378,618,417,663,451,670,455,668,460,660,455,615,421,574,382,519,317"/>
+<area shape="rect" href="class_fast_timer.html#a775ab52aa49e9a1f7092eefcbdbd673e" title="&lt; Start the module" alt="" coords="679,529,826,555"/>
+<area shape="poly" title=" " alt="" coords="519,315,538,354,568,408,610,466,635,492,663,515,672,520,669,525,660,519,632,496,606,469,564,411,533,357,515,317"/>
 <area shape="rect" href="classc___output_mgr.html#a9aa129dd6077ad48f807aaab43f67c52" title="Get the size (in intensities) of the buffer into which the E1.31 handler will stuff data." alt="" coords="892,163,1105,188"/>
 <area shape="poly" title=" " alt="" coords="816,212,919,190,920,195,817,217"/>
 <area shape="rect" href="classc___output_mgr.html#abe0292b6380f75279c4758c2b2e4e465" title=" " alt="" coords="895,236,1102,262"/>
@@ -443,10 +449,8 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="808,425,890,424,890,429,808,430"/>
 <area shape="rect" href="classc___input_mgr.html#a8a195063dcc63c1fd8de7c14ab3bf0a2" title=" " alt="" coords="909,463,1088,504"/>
 <area shape="poly" title=" " alt="" coords="808,437,895,457,893,462,807,443"/>
-<area shape="rect" href="class_fast_timer.html#a775ab52aa49e9a1f7092eefcbdbd673e" title="&lt; Start the module" alt="" coords="925,528,1072,554"/>
-<area shape="poly" title=" " alt="" coords="837,509,910,522,909,528,836,514"/>
-<area shape="rect" href="classc___wi_fi_driver.html#abf377cc9c3853961cf2112d1d1999b19" title=" " alt="" coords="916,578,1081,618"/>
-<area shape="poly" title=" " alt="" coords="841,588,900,591,900,596,841,593"/>
+<area shape="rect" href="classc___wi_fi_driver.html#abf377cc9c3853961cf2112d1d1999b19" title=" " alt="" coords="916,528,1081,569"/>
+<area shape="poly" title=" " alt="" coords="834,503,903,521,902,527,833,508"/>
 </map>
 </div>
 <div class="dynheader">
@@ -757,28 +761,30 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="classc___input_mgr_a468e07f1080b710b35059bc87b9b8729_cgraph.png" border="0" usemap="#aclassc___input_mgr_a468e07f1080b710b35059bc87b9b8729_cgraph" alt=""/></div>
 <map name="aclassc___input_mgr_a468e07f1080b710b35059bc87b9b8729_cgraph" id="aclassc___input_mgr_a468e07f1080b710b35059bc87b9b8729_cgraph">
-<area shape="rect" title=" " alt="" coords="5,147,171,172"/>
-<area shape="rect" href="classc___file_mgr.html#ade8a802526fefdce66be04cab5339668" title=" " alt="" coords="219,147,393,172"/>
-<area shape="poly" title=" " alt="" coords="171,157,203,157,203,162,171,162"/>
-<area shape="rect" href="classc___file_mgr.html#a8b9e4f29a70fd6c831f07349a9c32ab0" title=" " alt="" coords="441,147,605,172"/>
-<area shape="poly" title=" " alt="" coords="393,157,426,157,426,162,393,162"/>
-<area shape="rect" href="classc___file_mgr.html#aba69a5c788220655c30b1acdded70fbb" title=" " alt="" coords="662,17,850,43"/>
-<area shape="poly" title=" " alt="" coords="536,144,585,102,617,78,652,57,679,46,681,51,655,62,620,82,588,106,540,148"/>
-<area shape="rect" href="classc___file_mgr.html#a1baff36dda7c5f8949cdac8945e4ee93" title=" " alt="" coords="653,72,859,98"/>
-<area shape="poly" title=" " alt="" coords="554,144,652,106,676,99,678,105,654,111,556,149"/>
-<area shape="rect" href="main_8cpp.html#ace03924f16faf7e0c24590ede39ae2f2" title=" " alt="" coords="716,121,796,147"/>
-<area shape="poly" title=" " alt="" coords="605,148,701,137,701,143,606,153"/>
-<area shape="rect" href="classc___file_mgr.html#a56a37e82a8da77e0ab8fb293779111ca" title=" " alt="" coords="691,171,821,196"/>
-<area shape="poly" title=" " alt="" coords="606,165,676,173,675,178,605,171"/>
-<area shape="rect" href="classc___file_mgr.html#a9d269a5325ae97f480a9c8e7671c862e" title=" " alt="" coords="662,220,850,246"/>
-<area shape="poly" title=" " alt="" coords="557,170,654,206,678,213,677,218,653,211,555,175"/>
-<area shape="rect" href="classc___file_mgr.html#a7a43a2cccd3db13e5a6678a2cc087096" title=" " alt="" coords="683,269,829,295"/>
-<area shape="poly" title=" " alt="" coords="540,171,588,213,620,236,655,256,669,262,667,267,652,261,617,241,585,217,536,175"/>
+<area shape="rect" title=" " alt="" coords="5,191,171,216"/>
+<area shape="rect" href="classc___file_mgr.html#ade8a802526fefdce66be04cab5339668" title=" " alt="" coords="219,191,393,216"/>
+<area shape="poly" title=" " alt="" coords="171,201,203,201,203,206,171,206"/>
+<area shape="rect" href="classc___file_mgr.html#a8b9e4f29a70fd6c831f07349a9c32ab0" title=" " alt="" coords="441,191,605,216"/>
+<area shape="poly" title=" " alt="" coords="393,201,426,201,426,206,393,206"/>
+<area shape="rect" href="classc___file_mgr.html#aba69a5c788220655c30b1acdded70fbb" title=" " alt="" coords="662,55,850,80"/>
+<area shape="poly" title=" " alt="" coords="537,188,586,146,652,101,692,84,694,88,655,106,589,150,540,192"/>
+<area shape="rect" href="classc___file_mgr.html#a1baff36dda7c5f8949cdac8945e4ee93" title=" " alt="" coords="653,116,859,142"/>
+<area shape="poly" title=" " alt="" coords="554,188,652,150,676,143,678,149,654,155,556,193"/>
+<area shape="rect" href="main_8cpp.html#ace03924f16faf7e0c24590ede39ae2f2" title=" " alt="" coords="716,165,796,191"/>
+<area shape="poly" title=" " alt="" coords="605,192,701,181,701,187,606,197"/>
+<area shape="rect" href="classc___file_mgr.html#a56a37e82a8da77e0ab8fb293779111ca" title=" " alt="" coords="691,215,821,240"/>
+<area shape="poly" title=" " alt="" coords="606,209,676,217,675,222,605,215"/>
+<area shape="rect" href="classc___file_mgr.html#a9d269a5325ae97f480a9c8e7671c862e" title=" " alt="" coords="662,264,850,290"/>
+<area shape="poly" title=" " alt="" coords="557,214,654,250,678,257,677,262,653,255,555,219"/>
+<area shape="rect" href="classc___file_mgr.html#a7a43a2cccd3db13e5a6678a2cc087096" title=" " alt="" coords="683,313,829,339"/>
+<area shape="poly" title=" " alt="" coords="540,215,588,257,620,280,655,300,669,306,667,311,652,305,617,285,585,261,536,219"/>
 <area shape="rect" href="classc___file_mgr.html#a44931172f6751a91e801c191d9e60fe7" title=" " alt="" coords="907,5,1075,31"/>
-<area shape="poly" title=" " alt="" coords="850,23,891,21,891,26,850,28"/>
-<area shape="rect" href="classc___file_mgr.html#a91d8ba978954c06f5448afb5c75f34b4" title=" " alt="" coords="907,79,1074,104"/>
-<area shape="poly" title=" " alt="" coords="859,85,891,86,891,91,859,90"/>
-<area shape="poly" title=" " alt="" coords="952,80,944,70,949,60,965,54,991,52,1019,55,1034,61,1032,66,1018,60,991,57,966,59,952,64,950,69,956,77"/>
+<area shape="poly" title=" " alt="" coords="820,51,911,32,912,37,821,57"/>
+<area shape="rect" href="_file_mgr_8cpp.html#a15d25de3b0f060367d791befbe964017" title=" " alt="" coords="921,55,1061,80"/>
+<area shape="poly" title=" " alt="" coords="850,65,905,65,905,70,850,70"/>
+<area shape="rect" href="classc___file_mgr.html#a91d8ba978954c06f5448afb5c75f34b4" title=" " alt="" coords="907,128,1074,154"/>
+<area shape="poly" title=" " alt="" coords="859,131,892,133,891,138,859,137"/>
+<area shape="poly" title=" " alt="" coords="952,129,944,119,949,110,965,103,991,101,1019,104,1034,111,1032,116,1018,109,991,107,966,109,952,113,950,119,956,126"/>
 </map>
 </div>
 <div class="dynheader">
@@ -1163,6 +1169,139 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a64262d2764aa6c9ace17d64ab56d28f5" name="a64262d2764aa6c9ace17d64ab56d28f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64262d2764aa6c9ace17d64ab56d28f5">&#9670;&#160;</a></span>InputDataIsArriving()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool c_InputMgr::InputDataIsArriving </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>WithinMs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when an input has produced data within the last WithinMs. Unlike the blank timers this also works with a blank delay of 0. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classc___input_mgr_a64262d2764aa6c9ace17d64ab56d28f5_icgraph.png" border="0" usemap="#aclassc___input_mgr_a64262d2764aa6c9ace17d64ab56d28f5_icgraph" alt=""/></div>
+<map name="aclassc___input_mgr_a64262d2764aa6c9ace17d64ab56d28f5_icgraph" id="aclassc___input_mgr_a64262d2764aa6c9ace17d64ab56d28f5_icgraph">
+<area shape="rect" title="True when an input has produced data within the last WithinMs. Unlike the blank timers this also work..." alt="" coords="3237,898,3441,924"/>
+<area shape="rect" href="classc___file_mgr.html#ad1e0ee8cfea3fdc2918fb5e3b9b2785b" title=" " alt="" coords="3025,890,3189,931"/>
+<area shape="poly" title=" " alt="" coords="3222,913,3190,913,3190,908,3222,908"/>
+<area shape="rect" href="classc___file_mgr.html#a47d399db704cff3e5ef32ae8a615349a" title=" " alt="" coords="2809,871,2952,897"/>
+<area shape="poly" title=" " alt="" coords="3009,902,2953,895,2953,890,3010,897"/>
+<area shape="rect" href="classc___file_mgr.html#aba9c7ea4387404803499ca855507d73d" title=" " alt="" coords="2785,922,2977,948"/>
+<area shape="poly" title=" " alt="" coords="3010,924,2978,927,2977,922,3009,918"/>
+<area shape="rect" href="classc___web_mgr.html#acffc5a44584e814738cfa0034a899f7e" title=" " alt="" coords="2535,828,2737,854"/>
+<area shape="poly" title=" " alt="" coords="2793,872,2713,857,2714,852,2794,866"/>
+<area shape="rect" href="classc___web_mgr.html#a2c6189891b0496dae7d89ea7cdb24aee" title=" " alt="" coords="2381,787,2487,813"/>
+<area shape="poly" title=" " alt="" coords="2555,827,2487,813,2488,808,2556,822"/>
+<area shape="rect" href="classc___web_mgr.html#a078d26bad50a9051344ff07ad8e746d8" title="set up the operating environment based on the current config (or defaults)" alt="" coords="1906,362,2029,388"/>
+<area shape="poly" title=" " alt="" coords="2405,779,1982,390,1985,386,2409,775"/>
+<area shape="rect" href="classc___web_mgr.html#aa3c98d4d503811ca4071b3e3ba84fa0f" title=" " alt="" coords="2113,787,2333,813"/>
+<area shape="poly" title=" " alt="" coords="2366,803,2333,803,2333,797,2366,797"/>
+<area shape="rect" href="main_8cpp.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino Setup." alt="" coords="5,364,59,390"/>
+<area shape="poly" title=" " alt="" coords="1947,351,1878,262,1826,206,1765,148,1696,94,1620,50,1580,32,1538,19,1496,11,1452,8,317,8,284,11,254,21,225,35,199,54,153,103,116,161,86,223,63,281,39,365,34,363,58,279,81,220,111,159,149,100,196,50,222,30,252,16,283,6,317,3,1452,3,1496,6,1540,14,1582,27,1622,45,1699,90,1769,144,1830,202,1882,259,1951,348"/>
+<area shape="rect" href="classc___network_mgr.html#af2b9dc93956b88607802667e89c76f75" title=" " alt="" coords="1870,780,2065,820"/>
+<area shape="poly" title=" " alt="" coords="2097,803,2065,803,2065,797,2097,797"/>
+<area shape="rect" href="classc___network_mgr.html#aa9d587432312a58a8d98b5b0a75796fb" title=" " alt="" coords="640,861,820,902"/>
+<area shape="poly" title=" " alt="" coords="1879,827,1791,849,1684,870,1569,886,1452,892,1212,892,821,886,821,881,1212,887,1452,887,1568,880,1683,864,1790,843,1878,822"/>
+<area shape="rect" href="classc___network_mgr.html#a21de268df9b77ee26f74ae4712537c21" title=" " alt="" coords="1591,704,1822,730"/>
+<area shape="poly" title=" " alt="" coords="1886,777,1749,733,1751,728,1887,772"/>
+<area shape="rect" href="classfsm___wi_fi__state___connected_to_a_p.html#ab31da7c2aca52cf01dfe971d663073d5" title=" " alt="" coords="1360,141,1542,182"/>
+<area shape="poly" title=" " alt="" coords="1695,690,1638,519,1594,406,1541,293,1503,232,1467,184,1471,180,1507,229,1545,291,1598,404,1643,517,1700,689"/>
+<area shape="rect" href="classfsm___wi_fi__state___connected_to_sta.html#a97b6baf24ad1c608f6ff7cac18b56034" title=" " alt="" coords="1360,304,1542,344"/>
+<area shape="poly" title=" " alt="" coords="1686,693,1463,346,1468,343,1691,690"/>
+<area shape="rect" href="classfsm___wi_fi__state___connection_failed.html#a721084d33603f03e8be94782e050c08a" title=" " alt="" coords="1359,504,1543,544"/>
+<area shape="poly" title=" " alt="" coords="1674,697,1478,547,1481,543,1678,693"/>
+<area shape="rect" href="classfsm___wi_fi__state___disabled.html#af598b29015fcdfe6f03d50aac9d1d9ea" title=" " alt="" coords="1366,697,1536,738"/>
+<area shape="poly" title=" " alt="" coords="1575,720,1536,720,1536,715,1575,715"/>
+<area shape="rect" href="classfsm___wi_fi__state___roaming.html#ab2f258bef5024eb16f8bc669297298bc" title=" " alt="" coords="1366,812,1536,852"/>
+<area shape="poly" title=" " alt="" coords="1665,740,1544,796,1503,813,1501,809,1542,791,1663,735"/>
+<area shape="rect" href="classc___wi_fi_driver.html#a73ac32c8db2b76fe03893dde2a2ad134" title=" " alt="" coords="1148,762,1278,788"/>
+<area shape="poly" title=" " alt="" coords="1631,737,1543,752,1402,767,1279,775,1279,769,1401,761,1543,747,1631,731"/>
+<area shape="rect" href="classfsm___wi_fi__state___connecting_using_config.html#ad687833f55433c760ef15c7c99b1f513" title=" " alt="" coords="1121,173,1305,214"/>
+<area shape="poly" title=" " alt="" coords="1345,178,1306,184,1305,178,1344,173"/>
+<area shape="rect" href="classfsm___wi_fi__state___connecting_using_defaults.html#a0d02d6629a626b32ef1ab1f91b82badf" title=" " alt="" coords="1121,42,1305,83"/>
+<area shape="poly" title=" " alt="" coords="1394,136,1310,98,1277,86,1279,81,1312,94,1396,131"/>
+<area shape="rect" href="classfsm___wi_fi__state___roaming.html#a4b3359f0a931b565d92513b5c628dc7a" title=" " alt="" coords="1128,108,1298,148"/>
+<area shape="poly" title=" " alt="" coords="1344,149,1298,143,1299,137,1345,144"/>
+<area shape="rect" href="classfsm___wi_fi__state___connecting_as_a_p.html#a7ef8d7da8114f886dcad4e1b4c95af3b" title=" " alt="" coords="1121,238,1305,279"/>
+<area shape="poly" title=" " alt="" coords="1360,302,1289,282,1291,277,1361,297"/>
+<area shape="rect" href="classfsm___wi_fi__state___connecting_as_a_p.html#abfa70db6d7a2dedf0c0fe1f87f679f63" title=" " alt="" coords="1121,304,1305,344"/>
+<area shape="poly" title=" " alt="" coords="1345,327,1306,327,1306,321,1345,321"/>
+<area shape="poly" title=" " alt="" coords="1426,492,1377,428,1345,395,1309,365,1277,347,1280,343,1312,360,1348,391,1381,425,1430,489"/>
+<area shape="rect" href="classc___wi_fi_driver.html#a282b20cd06da439d8fcf1890b2e75361" title=" " alt="" coords="1143,663,1283,689"/>
+<area shape="poly" title=" " alt="" coords="1424,558,1375,607,1345,632,1312,653,1283,665,1281,660,1309,648,1342,628,1372,603,1421,554"/>
+<area shape="rect" href="classfsm___wi_fi__state___connecting_as_a_p.html#a48bc936460962e4d9e163a67d7f4a49c" title=" " alt="" coords="1121,418,1305,459"/>
+<area shape="poly" title=" " alt="" coords="1377,501,1271,462,1273,457,1379,495"/>
+<area shape="rect" href="classfsm___wi_fi__state___connected_to_sta.html#aa53957a3d45167be9dc596cfffc3f4be" title=" " alt="" coords="878,320,1059,360"/>
+<area shape="poly" title=" " alt="" coords="1420,494,1371,449,1341,427,1310,409,1264,394,1201,379,1059,355,1060,350,1202,374,1266,389,1312,404,1344,423,1374,445,1423,491"/>
+<area shape="rect" href="classfsm___wi_fi__state___connected_to_sta.html#a5d7d67f31b4bb74acea5d8018efdd77a" title=" " alt="" coords="878,516,1059,556"/>
+<area shape="poly" title=" " alt="" coords="1343,524,1311,524,1213,522,1115,524,1060,528,1060,523,1115,519,1213,517,1311,519,1343,519"/>
+<area shape="rect" href="classfsm___wi_fi__state___connected_to_a_p.html#a991ed1f90951f5540f7accbb89bb048b" title=" " alt="" coords="1122,533,1304,574"/>
+<area shape="poly" title=" " alt="" coords="1343,540,1304,545,1304,540,1343,535"/>
+<area shape="rect" href="classfsm___wi_fi__state___roaming.html#a3d3dcbc70a27ef074a2514e657162b58" title=" " alt="" coords="1128,598,1298,639"/>
+<area shape="poly" title=" " alt="" coords="1392,554,1312,588,1278,600,1276,595,1310,583,1390,549"/>
+<area shape="rect" href="classc___network_mgr.html#a734bce5d4408855944972ff28b13569a" title=" " alt="" coords="870,712,1067,738"/>
+<area shape="poly" title=" " alt="" coords="1131,695,1036,714,1035,709,1130,690"/>
+<area shape="poly" title=" " alt="" coords="882,747,871,752,834,777,800,806,749,862,745,859,796,803,830,773,869,747,879,742"/>
+<area shape="rect" href="classc___network_mgr.html#a50d97dec317ecb4cc9a308b5e0aadf2d" title=" " alt="" coords="646,736,814,762"/>
+<area shape="poly" title=" " alt="" coords="855,739,815,744,814,738,854,734"/>
+<area shape="rect" href="main_8cpp.html#a067b67c856af5452506085e83cdb2b01" title=" " alt="" coords="462,736,571,762"/>
+<area shape="poly" title=" " alt="" coords="630,752,571,752,571,747,630,747"/>
+<area shape="rect" href="main_8cpp.html#a23e7afe154bda4f1d2e44818ed09843e" title=" " alt="" coords="241,736,395,762"/>
+<area shape="poly" title=" " alt="" coords="446,752,396,752,396,747,446,747"/>
+<area shape="rect" href="main_8cpp.html#a3e32a397e7564d7bbd024686c107ccf1" title="Load configuration file." alt="" coords="107,736,193,762"/>
+<area shape="poly" title=" " alt="" coords="225,752,193,752,193,747,225,747"/>
+<area shape="poly" title=" " alt="" coords="137,722,35,392,40,390,142,721"/>
+<area shape="rect" href="main_8cpp.html#afe461d27b9c48d5921c00d521181f12f" title="Main Loop." alt="" coords="9,811,55,837"/>
+<area shape="poly" title=" " alt="" coords="117,773,56,813,53,808,114,769"/>
+<area shape="rect" href="classfsm___wi_fi__state___connecting_using_defaults.html#a312d128379e2c56f6f4d6619d64c1988" title=" " alt="" coords="876,385,1061,426"/>
+<area shape="poly" title=" " alt="" coords="1105,427,1061,421,1062,415,1106,421"/>
+<area shape="poly" title=" " alt="" coords="1141,414,1114,402,1066,376,1035,363,1037,358,1068,371,1117,398,1143,409"/>
+<area shape="poly" title=" " alt="" coords="1144,468,1116,480,1068,505,1036,518,1034,513,1066,500,1114,475,1142,463"/>
+<area shape="rect" href="classfsm___wi_fi__state___connecting_using_defaults.html#a1add8feff5b4e42832629d6993c09a96" title=" " alt="" coords="876,450,1061,491"/>
+<area shape="poly" title=" " alt="" coords="1106,455,1062,461,1061,456,1105,450"/>
+<area shape="rect" href="classfsm___wi_fi__state___connecting_using_config.html#ad48a3649d60e18e369a0a2c499fa3613" title=" " alt="" coords="638,385,822,426"/>
+<area shape="poly" title=" " alt="" coords="861,408,823,408,823,403,861,403"/>
+<area shape="rect" href="classfsm___wi_fi__state___boot.html#a8063e8f2dff740f938a920e287b68709" title=" " alt="" coords="443,385,590,426"/>
+<area shape="poly" title=" " alt="" coords="622,408,590,408,590,403,622,403"/>
+<area shape="rect" href="classc___wi_fi_driver.html#a2ba738a27bef8bb98603e808f233eb33" title=" " alt="" coords="1141,712,1285,738"/>
+<area shape="poly" title=" " alt="" coords="1351,723,1286,726,1285,720,1351,718"/>
+<area shape="poly" title=" " alt="" coords="1126,728,1068,728,1068,723,1126,723"/>
+<area shape="rect" href="classc___wi_fi_driver.html#a5333ef9b5d7aa1ca8f7c922aec859cfe" title=" " alt="" coords="1115,812,1311,852"/>
+<area shape="poly" title=" " alt="" coords="1350,835,1311,835,1311,829,1350,829"/>
+<area shape="rect" href="classc___wi_fi_driver.html#a45f9635bbd7c4978e9ed82995c1b96d1" title=" " alt="" coords="907,811,1030,837"/>
+<area shape="poly" title=" " alt="" coords="1100,831,1031,829,1031,823,1100,826"/>
+<area shape="rect" href="classc___network_mgr.html#a1a7aa80b325ff6d1610ba4ea775724bf" title="&lt; Called from loop()" alt="" coords="251,811,385,837"/>
+<area shape="poly" title=" " alt="" coords="891,827,386,827,386,821,891,821"/>
+<area shape="poly" title=" " alt="" coords="235,827,55,827,55,821,235,821"/>
+<area shape="poly" title=" " alt="" coords="1133,793,1031,814,1030,809,1132,788"/>
+<area shape="rect" href="classc___wi_fi_driver.html#ad3d3065d874d5ff8e97a60f08d9eebb5" title=" " alt="" coords="878,762,1059,788"/>
+<area shape="poly" title=" " alt="" coords="1133,777,1060,777,1060,772,1133,772"/>
+<area shape="poly" title=" " alt="" coords="862,766,814,761,815,756,863,761"/>
+<area shape="rect" href="classc___file_mgr.html#aeae9d969b57801bcac04da8386dfe75d" title=" " alt="" coords="2381,927,2487,953"/>
+<area shape="poly" title=" " alt="" coords="2769,939,2488,942,2488,937,2769,933"/>
+<area shape="poly" title=" " alt="" coords="2366,943,1969,943,317,943,276,939,235,931,159,903,95,869,50,840,53,835,98,864,161,898,237,926,277,934,317,937,1969,937,2366,937"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a20bc4c894b378f7f4e9acb19ec76b45f" name="a20bc4c894b378f7f4e9acb19ec76b45f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a20bc4c894b378f7f4e9acb19ec76b45f">&#9670;&#160;</a></span>InputTypeIsAllowedOnChannel()</h2>
 
@@ -1453,32 +1592,30 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="133,215,212,196,213,201,134,220"/>
 <area shape="rect" href="classc___external_input.html#a062079f046bcc63d7075e50142c8138e" title=" " alt="" coords="216,218,354,244"/>
 <area shape="poly" title=" " alt="" coords="146,228,200,228,200,234,146,234"/>
-<area shape="rect" href="main_8cpp.html#aee3a92a77acd81bd67090432b16e23a1" title=" " alt="" coords="468,269,593,294"/>
-<area shape="poly" title=" " alt="" coords="132,242,194,254,331,269,453,276,452,282,330,274,193,259,131,247"/>
+<area shape="rect" href="main_8cpp.html#aee3a92a77acd81bd67090432b16e23a1" title=" " alt="" coords="468,270,593,296"/>
+<area shape="poly" title=" " alt="" coords="132,242,194,254,331,269,453,277,452,282,330,274,193,259,131,247"/>
 <area shape="rect" href="main_8cpp.html#a23252221d60de2259fe00859f716c72e" title=" " alt="" coords="230,320,340,345"/>
 <area shape="poly" title=" " alt="" coords="98,242,142,269,195,298,227,311,225,316,193,303,139,274,95,247"/>
-<area shape="rect" href="classc___input_mgr.html#ac50551f90f209dbaa2b476a20b524b71" title=" " alt="" coords="201,381,368,422"/>
-<area shape="poly" title=" " alt="" coords="89,243,132,296,162,327,195,356,221,372,218,376,192,360,158,331,128,299,84,246"/>
-<area shape="rect" href="classc___network_mgr.html#acebf4b5d9916edd55b889374a272a228" title=" " alt="" coords="197,471,373,511"/>
-<area shape="poly" title=" " alt="" coords="84,243,124,328,156,382,196,432,231,460,227,464,192,436,152,385,119,330,79,245"/>
-<area shape="rect" href="classc___output_mgr.html#a9aa129dd6077ad48f807aaab43f67c52" title="Get the size (in intensities) of the buffer into which the E1.31 handler will stuff data." alt="" coords="424,14,637,40"/>
-<area shape="poly" title=" " alt="" coords="343,67,423,48,455,41,456,46,425,54,344,72"/>
-<area shape="rect" href="classc___output_mgr.html#abe0292b6380f75279c4758c2b2e4e465" title=" " alt="" coords="428,88,634,113"/>
-<area shape="poly" title=" " alt="" coords="369,86,412,89,412,95,368,92"/>
-<area shape="poly" title=" " alt="" coords="490,89,482,79,487,69,503,63,531,61,561,64,576,71,574,76,560,69,531,66,505,68,490,73,487,78,494,85"/>
-<area shape="rect" href="classc___file_mgr.html#a56a3ece591539d6b844ac99ecb2162bc" title=" " alt="" coords="448,154,614,180"/>
-<area shape="poly" title=" " alt="" coords="364,174,432,170,433,176,364,180"/>
-<area shape="rect" href="classfsm___external_input__state.html#aeac61ddb9323f8c9f7c9be1bd7af23e3" title=" " alt="" coords="450,204,611,245"/>
-<area shape="poly" title=" " alt="" coords="354,226,434,224,434,230,355,232"/>
-<area shape="poly" title=" " alt="" coords="340,318,452,295,453,300,341,324"/>
-<area shape="rect" href="classc___output_mgr.html#aa5fa47aab179e25649aa61acd159586d" title=" " alt="" coords="438,318,623,344"/>
-<area shape="poly" title=" " alt="" coords="340,329,423,329,423,334,340,335"/>
-<area shape="rect" href="classc___input_mgr.html#a8a195063dcc63c1fd8de7c14ab3bf0a2" title=" " alt="" coords="442,368,620,409"/>
-<area shape="poly" title=" " alt="" coords="341,342,427,362,426,367,340,347"/>
-<area shape="rect" href="class_fast_timer.html#a775ab52aa49e9a1f7092eefcbdbd673e" title="&lt; Start the module" alt="" coords="457,433,604,458"/>
-<area shape="poly" title=" " alt="" coords="369,414,442,427,441,432,368,419"/>
-<area shape="rect" href="classc___wi_fi_driver.html#abf377cc9c3853961cf2112d1d1999b19" title=" " alt="" coords="448,483,613,523"/>
-<area shape="poly" title=" " alt="" coords="374,493,432,496,432,501,373,498"/>
+<area shape="rect" href="classc___network_mgr.html#acebf4b5d9916edd55b889374a272a228" title=" " alt="" coords="197,369,373,410"/>
+<area shape="poly" title=" " alt="" coords="88,243,130,297,161,328,195,355,202,360,200,364,192,360,157,332,126,300,84,246"/>
+<area shape="rect" href="class_fast_timer.html#a775ab52aa49e9a1f7092eefcbdbd673e" title="&lt; Start the module" alt="" coords="211,434,358,460"/>
+<area shape="poly" title=" " alt="" coords="84,244,97,279,120,327,153,377,173,400,195,420,203,425,200,429,192,424,169,404,149,380,116,329,92,281,79,245"/>
+<area shape="rect" href="classc___output_mgr.html#a9aa129dd6077ad48f807aaab43f67c52" title="Get the size (in intensities) of the buffer into which the E1.31 handler will stuff data." alt="" coords="424,16,637,41"/>
+<area shape="poly" title=" " alt="" coords="345,67,454,42,456,48,346,72"/>
+<area shape="rect" href="classc___output_mgr.html#abe0292b6380f75279c4758c2b2e4e465" title=" " alt="" coords="428,89,634,114"/>
+<area shape="poly" title=" " alt="" coords="369,87,412,90,412,95,368,92"/>
+<area shape="poly" title=" " alt="" coords="490,90,482,80,487,70,503,64,531,62,561,65,576,72,574,77,560,70,531,67,505,70,490,74,487,80,494,87"/>
+<area shape="rect" href="classc___file_mgr.html#a56a3ece591539d6b844ac99ecb2162bc" title=" " alt="" coords="448,156,614,181"/>
+<area shape="poly" title=" " alt="" coords="364,175,432,171,433,176,364,180"/>
+<area shape="rect" href="classfsm___external_input__state.html#aeac61ddb9323f8c9f7c9be1bd7af23e3" title=" " alt="" coords="450,205,611,246"/>
+<area shape="poly" title=" " alt="" coords="354,227,434,225,434,230,355,232"/>
+<area shape="poly" title=" " alt="" coords="340,319,452,296,453,301,341,324"/>
+<area shape="rect" href="classc___output_mgr.html#aa5fa47aab179e25649aa61acd159586d" title=" " alt="" coords="438,320,623,345"/>
+<area shape="poly" title=" " alt="" coords="340,330,423,330,423,335,340,335"/>
+<area shape="rect" href="classc___input_mgr.html#a8a195063dcc63c1fd8de7c14ab3bf0a2" title=" " alt="" coords="442,369,620,410"/>
+<area shape="poly" title=" " alt="" coords="341,342,427,363,426,368,340,348"/>
+<area shape="rect" href="classc___wi_fi_driver.html#abf377cc9c3853961cf2112d1d1999b19" title=" " alt="" coords="448,435,613,475"/>
+<area shape="poly" title=" " alt="" coords="365,408,437,428,436,433,363,413"/>
 </map>
 </div>
 <div class="dynheader">
@@ -1687,21 +1824,19 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="classc___input_mgr_ac50551f90f209dbaa2b476a20b524b71_icgraph.png" border="0" usemap="#aclassc___input_mgr_ac50551f90f209dbaa2b476a20b524b71_icgraph" alt=""/></div>
 <map name="aclassc___input_mgr_ac50551f90f209dbaa2b476a20b524b71_icgraph" id="aclassc___input_mgr_ac50551f90f209dbaa2b476a20b524b71_icgraph">
-<area shape="rect" title=" " alt="" coords="1223,214,1390,254"/>
+<area shape="rect" title=" " alt="" coords="1223,182,1390,222"/>
 <area shape="rect" href="classc___input_artnet.html#acf91f737e9f231b01b6b53ceb1d0a6fa" title=" " alt="" coords="971,33,1153,59"/>
-<area shape="poly" title=" " alt="" coords="1285,202,1240,135,1209,102,1174,74,1149,62,1151,57,1176,69,1213,98,1244,132,1290,199"/>
+<area shape="poly" title=" " alt="" coords="1280,171,1234,120,1205,95,1174,74,1146,62,1148,57,1176,69,1208,91,1238,116,1284,168"/>
 <area shape="rect" href="classc___input_effect_engine.html#a054251f6f3f1c337c8742c05e5ad6563" title="Call from loop(), renders Input data." alt="" coords="994,83,1130,124"/>
-<area shape="poly" title=" " alt="" coords="1270,206,1226,171,1174,139,1129,122,1131,117,1176,134,1229,167,1273,202"/>
+<area shape="poly" title=" " alt="" coords="1253,177,1174,139,1130,124,1132,119,1176,134,1256,172"/>
 <area shape="rect" href="classfsm___play_file__state___playing_file.html#a78f01a0f55770883e74f07e65769f8a2" title=" " alt="" coords="996,148,1128,189"/>
-<area shape="poly" title=" " alt="" coords="1213,212,1128,189,1129,184,1214,207"/>
+<area shape="poly" title=" " alt="" coords="1207,191,1128,180,1129,175,1208,186"/>
 <area shape="rect" href="classc___input_effect_engine.html#a77cbebfae3207a36a760ed4e5b439c66" title="Call from loop(), renders Input data." alt="" coords="994,214,1130,254"/>
-<area shape="poly" title=" " alt="" coords="1208,237,1131,237,1131,232,1208,232"/>
-<area shape="rect" href="classc___input_mgr.html#a1823b8316d8574f82bdb06ed1412f161" title="&lt; Called from loop(), renders Input data" alt="" coords="992,279,1132,304"/>
-<area shape="poly" title=" " alt="" coords="1209,261,1176,269,1124,281,1123,275,1174,264,1207,256"/>
-<area shape="rect" href="classc___input_e131.html#a1c08f019d63f47580365c75069d0a2aa" title=" " alt="" coords="962,328,1162,369"/>
-<area shape="poly" title=" " alt="" coords="1267,266,1224,294,1176,319,1148,330,1146,325,1174,314,1222,289,1264,261"/>
-<area shape="rect" href="classc___input_d_d_p.html#ab388bf236e2754d602a38a0479775a36" title=" " alt="" coords="949,393,1175,419"/>
-<area shape="poly" title=" " alt="" coords="1287,269,1241,328,1211,358,1176,383,1149,395,1147,390,1174,379,1207,354,1237,324,1283,266"/>
+<area shape="poly" title=" " alt="" coords="1208,218,1131,228,1130,223,1207,212"/>
+<area shape="rect" href="classc___input_e131.html#a1c08f019d63f47580365c75069d0a2aa" title=" " alt="" coords="962,279,1162,320"/>
+<area shape="poly" title=" " alt="" coords="1255,232,1176,269,1140,281,1139,276,1174,264,1253,227"/>
+<area shape="rect" href="classc___input_d_d_p.html#ab388bf236e2754d602a38a0479775a36" title=" " alt="" coords="949,344,1175,370"/>
+<area shape="poly" title=" " alt="" coords="1283,236,1238,287,1208,313,1176,334,1147,346,1145,341,1174,329,1205,308,1234,283,1279,233"/>
 <area shape="rect" href="classc___input_artnet.html#a64e5300f0fc57fc4a667255119cbd510" title=" " alt="" coords="712,33,890,59"/>
 <area shape="poly" title=" " alt="" coords="955,49,890,49,890,44,955,44"/>
 <area shape="rect" href="classc___input_artnet.html#a42c0a5c8c246a240d91d2d0b7c5757a3" title=" " alt="" coords="468,26,653,66"/>
@@ -1712,26 +1847,20 @@ Here is the caller graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="453,62,421,66,420,61,452,57"/>
 <area shape="rect" href="classc___input_artnet.html#a9396efd7449198caf16fb4cbc055277e" title=" " alt="" coords="5,5,187,31"/>
 <area shape="poly" title=" " alt="" coords="243,21,187,21,187,16,243,16"/>
-<area shape="rect" href="classfsm___play_effect__state___playing_effect.html#a0bd06217392513ebcc5d436896e73550" title=" " alt="" coords="729,132,873,173"/>
-<area shape="poly" title=" " alt="" coords="978,213,948,203,900,187,866,176,868,171,902,182,949,198,980,208"/>
-<area shape="rect" href="classc___input_alexa.html#a2424f6e4c061e9437f45040d3ca5e42e" title="Call from loop(), renders Input data." alt="" coords="726,197,876,223"/>
-<area shape="poly" title=" " alt="" coords="978,229,876,220,877,214,978,224"/>
-<area shape="rect" href="classc___input_m_q_t_t.html#ab5dde0503d4a7eaf1efa0f254dc3fe5e" title="Call from loop(), renders Input data." alt="" coords="723,247,879,272"/>
-<area shape="poly" title=" " alt="" coords="978,245,879,255,879,249,978,240"/>
-<area shape="rect" href="_input_mgr_8cpp.html#acaee0a3ecdf748027dec320e1f7bb64e" title=" " alt="" coords="740,296,862,322"/>
-<area shape="poly" title=" " alt="" coords="976,300,862,307,862,302,976,294"/>
-<area shape="rect" href="classc___input_mgr.html#a06a5f6adfd1e87d4d30a7fa0f78ecc33" title="&lt; Start the module" alt="" coords="498,296,623,322"/>
-<area shape="poly" title=" " alt="" coords="725,312,624,312,624,306,725,306"/>
-<area shape="rect" href="main_8cpp.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino Setup." alt="" coords="301,296,354,322"/>
-<area shape="poly" title=" " alt="" coords="482,312,355,312,355,306,482,306"/>
-<area shape="rect" href="classc___input_d_d_p.html#a3ce4a8b28f73e04be6ae752efe285238" title="Call from loop(), renders Input data." alt="" coords="728,364,874,390"/>
-<area shape="poly" title=" " alt="" coords="933,394,874,388,875,382,934,389"/>
-<area shape="rect" href="classc___input_d_d_p.html#a868ebba6814897249aa62252c67a04a5" title=" " alt="" coords="701,414,901,454"/>
-<area shape="poly" title=" " alt="" coords="933,423,901,426,901,421,933,417"/>
-<area shape="rect" href="classc___input_d_d_p.html#a14a8adcaf46d6f695d96b988810a88f8" title=" " alt="" coords="472,414,649,454"/>
-<area shape="poly" title=" " alt="" coords="686,437,650,437,650,432,686,432"/>
-<area shape="rect" href="classc___input_d_d_p.html#aff1d43d659dccea70ca4204bd477508b" title="set up the operating environment based on the current config (or defaults)" alt="" coords="262,421,392,447"/>
-<area shape="poly" title=" " alt="" coords="457,437,393,437,393,432,457,432"/>
+<area shape="rect" href="classfsm___play_effect__state___playing_effect.html#a0bd06217392513ebcc5d436896e73550" title=" " alt="" coords="729,156,873,197"/>
+<area shape="poly" title=" " alt="" coords="978,219,873,195,874,190,979,213"/>
+<area shape="rect" href="classc___input_alexa.html#a2424f6e4c061e9437f45040d3ca5e42e" title="Call from loop(), renders Input data." alt="" coords="726,221,876,247"/>
+<area shape="poly" title=" " alt="" coords="978,237,877,237,877,232,978,232"/>
+<area shape="rect" href="classc___input_m_q_t_t.html#ab5dde0503d4a7eaf1efa0f254dc3fe5e" title="Call from loop(), renders Input data." alt="" coords="723,271,879,296"/>
+<area shape="poly" title=" " alt="" coords="979,252,873,273,872,267,978,247"/>
+<area shape="rect" href="classc___input_d_d_p.html#a3ce4a8b28f73e04be6ae752efe285238" title="Call from loop(), renders Input data." alt="" coords="728,332,874,358"/>
+<area shape="poly" title=" " alt="" coords="933,354,874,351,874,346,933,348"/>
+<area shape="rect" href="classc___input_d_d_p.html#a868ebba6814897249aa62252c67a04a5" title=" " alt="" coords="701,382,901,422"/>
+<area shape="poly" title=" " alt="" coords="969,376,902,387,901,382,968,370"/>
+<area shape="rect" href="classc___input_d_d_p.html#a14a8adcaf46d6f695d96b988810a88f8" title=" " alt="" coords="472,382,649,422"/>
+<area shape="poly" title=" " alt="" coords="686,405,650,405,650,400,686,400"/>
+<area shape="rect" href="classc___input_d_d_p.html#aff1d43d659dccea70ca4204bd477508b" title="set up the operating environment based on the current config (or defaults)" alt="" coords="262,389,392,415"/>
+<area shape="poly" title=" " alt="" coords="457,405,393,405,393,400,457,400"/>
 </map>
 </div>
 
@@ -1972,121 +2101,120 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="classc___input_mgr_a8a195063dcc63c1fd8de7c14ab3bf0a2_icgraph.png" border="0" usemap="#aclassc___input_mgr_a8a195063dcc63c1fd8de7c14ab3bf0a2_icgraph" alt=""/></div>
 <map name="aclassc___input_mgr_a8a195063dcc63c1fd8de7c14ab3bf0a2_icgraph" id="aclassc___input_mgr_a8a195063dcc63c1fd8de7c14ab3bf0a2_icgraph">
-<area shape="rect" title=" " alt="" coords="2239,392,2418,433"/>
-<area shape="rect" href="classc___web_mgr.html#a529c105b3389d78208078fd9c6847367" title=" " alt="" coords="757,241,941,266"/>
-<area shape="poly" title=" " alt="" coords="2287,385,2242,356,2190,332,2097,304,2022,291,1946,288,1848,288,1353,288,1131,281,941,266,942,260,1131,275,1353,283,1848,283,1946,283,2023,286,2099,299,2192,327,2245,352,2290,380"/>
-<area shape="rect" href="classc___file_mgr.html#ae06236ac237fd18aad98b1d477033c80" title=" " alt="" coords="1517,5,1702,46"/>
-<area shape="poly" title=" " alt="" coords="2318,377,2304,321,2280,253,2263,218,2242,185,2218,155,2190,129,2133,93,2071,65,2005,45,1939,31,1873,23,1810,19,1702,20,1702,15,1810,14,1873,18,1939,26,2006,40,2072,60,2135,88,2193,125,2222,151,2247,182,2268,216,2285,251,2310,320,2324,376"/>
-<area shape="rect" href="classc___input_alexa.html#adf1dcecdbc97eb955ad2ca3954678c80" title=" " alt="" coords="2006,374,2176,400"/>
-<area shape="poly" title=" " alt="" coords="2223,404,2176,399,2176,393,2224,399"/>
-<area shape="rect" href="classc___input_m_q_t_t.html#a18091bce67a4c82c95692bcd9366872f" title=" " alt="" coords="1991,424,2191,449"/>
-<area shape="poly" title=" " alt="" coords="2224,426,2192,429,2192,424,2224,420"/>
-<area shape="rect" href="main_8cpp.html#a23252221d60de2259fe00859f716c72e" title=" " alt="" coords="1039,533,1150,558"/>
-<area shape="poly" title=" " alt="" coords="2266,388,2191,364,2096,347,2021,339,1848,339,1608,339,1530,345,1453,363,1378,389,1308,419,1245,452,1190,484,1115,534,1112,530,1187,480,1242,448,1306,415,1376,384,1451,358,1529,340,1608,334,1848,334,2021,334,2096,341,2192,359,2268,383"/>
-<area shape="rect" href="classc___file_mgr.html#aa02826a4e47d59eaef46a3b6781eaff6" title=" " alt="" coords="2002,139,2180,179"/>
-<area shape="poly" title=" " alt="" coords="2296,382,2110,181,2114,178,2300,379"/>
-<area shape="rect" href="classfsm___play_effect__state___playing_effect.html#a46fdc2178d4885bd984869d49ad46354" title=" " alt="" coords="2019,473,2163,514"/>
-<area shape="poly" title=" " alt="" coords="2258,441,2192,464,2159,475,2157,470,2190,459,2256,436"/>
-<area shape="rect" href="classfsm___play_effect__state___playing_effect.html#a44e0e8586355a8414b1429cc433a2783" title=" " alt="" coords="2019,539,2163,579"/>
-<area shape="poly" title=" " alt="" coords="2298,445,2251,488,2193,528,2165,541,2162,536,2190,523,2248,484,2295,441"/>
-<area shape="rect" href="classc___input_alexa.html#ab3cbdb8f92a83e81a9275668c8b35c0c" title=" " alt="" coords="1999,604,2183,629"/>
-<area shape="poly" title=" " alt="" coords="2313,448,2293,482,2266,522,2232,560,2193,593,2169,605,2166,600,2190,589,2228,557,2261,518,2288,479,2308,445"/>
-<area shape="rect" href="classc___input_m_q_t_t.html#a1fcf1224e5c573a2ac9450cf146dcdca" title=" " alt="" coords="1994,653,2188,678"/>
-<area shape="poly" title=" " alt="" coords="2319,449,2301,493,2275,546,2239,599,2217,623,2193,644,2174,655,2171,650,2190,639,2213,619,2235,596,2270,544,2296,491,2314,447"/>
-<area shape="rect" href="classc___web_mgr.html#a2c6189891b0496dae7d89ea7cdb24aee" title=" " alt="" coords="555,241,661,266"/>
-<area shape="poly" title=" " alt="" coords="741,256,662,256,662,251,741,251"/>
-<area shape="rect" href="classc___web_mgr.html#a078d26bad50a9051344ff07ad8e746d8" title="set up the operating environment based on the current config (or defaults)" alt="" coords="297,317,419,342"/>
-<area shape="poly" title=" " alt="" coords="549,274,404,319,402,314,548,269"/>
-<area shape="rect" href="classc___web_mgr.html#aa3c98d4d503811ca4071b3e3ba84fa0f" title=" " alt="" coords="248,241,468,266"/>
-<area shape="poly" title=" " alt="" coords="540,256,469,256,469,251,540,251"/>
-<area shape="rect" href="main_8cpp.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino Setup." alt="" coords="76,393,129,418"/>
-<area shape="poly" title=" " alt="" coords="298,350,131,400,129,395,296,345"/>
-<area shape="rect" href="classc___network_mgr.html#af2b9dc93956b88607802667e89c76f75" title=" " alt="" coords="5,233,200,274"/>
-<area shape="poly" title=" " alt="" coords="232,256,200,256,200,251,232,251"/>
-<area shape="rect" href="classc___file_mgr.html#a7fc07abded89ba2dc2fb88aa6e230da8" title=" " alt="" coords="1262,89,1446,114"/>
-<area shape="poly" title=" " alt="" coords="1525,53,1401,91,1400,86,1523,48"/>
-<area shape="rect" href="classc___f_p_p_discovery.html#a23c80db87a22d64ac4d4ea91c9ffccde" title=" " alt="" coords="998,165,1191,190"/>
-<area shape="poly" title=" " alt="" coords="1294,122,1142,167,1140,162,1292,117"/>
-<area shape="poly" title=" " alt="" coords="982,196,749,231,662,246,661,241,748,226,982,190"/>
-<area shape="rect" href="classc___f_p_p_discovery.html#a13f8ae4f868abed68dbd07ec7b27930e" title=" " alt="" coords="748,140,950,165"/>
-<area shape="poly" title=" " alt="" coords="982,169,950,165,951,160,982,163"/>
-<area shape="poly" title=" " alt="" coords="788,173,749,187,687,215,635,243,632,238,684,211,747,182,786,168"/>
-<area shape="rect" href="classc___input_alexa.html#a8e260d42f46f4fa70cbca61ea001dda6" title="set up the operating environment based on the current config (or defaults)" alt="" coords="1779,374,1914,400"/>
-<area shape="poly" title=" " alt="" coords="1991,390,1915,390,1915,384,1991,384"/>
-<area shape="rect" href="classc___input_m_q_t_t.html#a00dad1347b7fbe42eb3f3b444f219254" title="set up the operating environment based on the current config (or defaults)" alt="" coords="1776,424,1916,449"/>
-<area shape="poly" title=" " alt="" coords="1975,439,1917,439,1917,434,1975,434"/>
-<area shape="poly" title=" " alt="" coords="1083,519,1066,469,1038,407,999,343,975,314,948,288,915,269,917,265,951,284,979,310,1003,340,1043,405,1071,467,1088,517"/>
-<area shape="poly" title=" " alt="" coords="1081,520,1062,478,1033,426,995,375,973,352,948,332,907,317,830,299,661,266,662,260,831,294,908,312,951,327,977,348,999,371,1038,423,1067,475,1085,518"/>
-<area shape="rect" href="classc___file_mgr.html#a2e86f9c538a117790a96317890d68a55" title="&lt; Start the module" alt="" coords="299,393,416,418"/>
-<area shape="poly" title=" " alt="" coords="1070,523,1018,475,985,451,949,433,878,412,803,397,728,389,655,385,520,389,417,399,417,394,520,384,655,380,729,383,804,392,879,406,951,429,988,447,1022,471,1073,519"/>
-<area shape="rect" href="classc___output_mgr.html#a90fb3f0faa9e11adcade9b0aee1525f3" title="set up the operating environment based on the current config (or defaults)" alt="" coords="781,658,917,684"/>
-<area shape="poly" title=" " alt="" coords="1065,570,1013,606,951,641,902,660,900,655,949,637,1010,602,1062,566"/>
-<area shape="rect" href="classc___output_mgr.html#a3785b017fd1890570afd8c1054095b41" title="&lt; Start up the driver and put it into a safe mode" alt="" coords="760,708,938,733"/>
-<area shape="poly" title=" " alt="" coords="1078,573,1026,637,991,670,951,699,927,709,925,705,948,694,987,666,1022,633,1074,570"/>
-<area shape="rect" href="classfsm___wi_fi__state___connection_failed.html#a721084d33603f03e8be94782e050c08a" title=" " alt="" coords="757,855,941,895"/>
-<area shape="poly" title=" " alt="" coords="1086,574,1066,622,1037,684,999,750,952,811,923,837,893,856,890,852,920,832,948,808,994,747,1032,682,1062,620,1081,572"/>
-<area shape="rect" href="classc___input_e131.html#a6098950d3be2934c5ae667a42cf9ccf1" title=" " alt="" coords="759,1112,939,1153"/>
-<area shape="poly" title=" " alt="" coords="1085,574,952,908,862,1113,857,1111,947,906,1080,572"/>
-<area shape="rect" href="classc___input_m_q_t_t.html#ad67733726b14ea7d85904985b235efb8" title=" " alt="" coords="755,757,943,798"/>
-<area shape="poly" title=" " alt="" coords="1083,574,1063,613,1033,660,996,707,951,748,932,759,929,755,948,744,992,703,1029,657,1058,610,1078,572"/>
-<area shape="rect" href="classc___input_mgr.html#a1823b8316d8574f82bdb06ed1412f161" title="&lt; Called from loop(), renders Input data" alt="" coords="779,342,919,368"/>
-<area shape="poly" title=" " alt="" coords="1074,522,1023,456,988,420,948,389,908,371,910,366,951,385,991,416,1027,452,1079,518"/>
-<area shape="rect" href="classc___input_f_p_p_remote_play_file.html#ae88277a6b0c791cb4f930a95a6013a29" title=" " alt="" coords="758,443,940,483"/>
-<area shape="poly" title=" " alt="" coords="1041,530,949,498,915,486,917,481,951,492,1042,525"/>
-<area shape="rect" href="classc___file_mgr.html#ac14c25f4d4db4016303b200f6bd9ae99" title=" " alt="" coords="538,518,678,544"/>
-<area shape="poly" title=" " alt="" coords="1050,567,1003,585,950,598,894,607,848,612,804,609,747,598,722,586,699,571,644,547,646,542,702,566,725,581,749,592,804,604,848,606,893,602,949,592,1001,579,1049,562"/>
-<area shape="rect" href="classc___input_e131.html#ae77e361a9e510852cd0b7d0cf6721ec6" title="Set a new config in the driver." alt="" coords="771,557,927,582"/>
-<area shape="poly" title=" " alt="" coords="1024,555,927,565,927,559,1023,550"/>
-<area shape="rect" href="classc___file_mgr.html#a0986fc423ff9a5f4f5e8c48c0752c3d2" title=" " alt="" coords="771,508,927,533"/>
-<area shape="poly" title=" " alt="" coords="1023,541,927,531,927,526,1024,536"/>
-<area shape="poly" title=" " alt="" coords="283,408,129,408,129,403,283,403"/>
-<area shape="poly" title=" " alt="" coords="783,656,700,636,631,625,571,620,467,618,417,614,366,606,310,588,246,559,200,527,161,488,130,450,110,420,114,417,135,447,165,484,204,523,249,554,312,583,367,600,418,609,467,612,571,615,631,619,701,631,785,651"/>
-<area shape="rect" href="classc___output_mgr.html#a660afde38f78610d503499bf8b7adcd6" title=" " alt="" coords="526,645,690,686"/>
-<area shape="poly" title=" " alt="" coords="765,680,690,679,690,673,766,675"/>
-<area shape="poly" title=" " alt="" coords="705,656,781,659,781,664,705,662"/>
-<area shape="rect" href="classc___output_mgr.html#adc248025f3eafeac3261994673ce96d0" title=" " alt="" coords="256,638,460,664"/>
-<area shape="poly" title=" " alt="" coords="511,663,460,660,460,654,511,657"/>
-<area shape="rect" href="classc___output_mgr.html#a33b3e6588cc7639555d7e91b59378540" title=" " alt="" coords="13,656,192,697"/>
-<area shape="poly" title=" " alt="" coords="511,677,468,679,322,682,192,681,192,676,322,676,468,674,511,671"/>
-<area shape="poly" title=" " alt="" coords="241,665,192,670,192,665,240,660"/>
-<area shape="rect" href="classc___wi_fi_driver.html#a282b20cd06da439d8fcf1890b2e75361" title=" " alt="" coords="538,1070,678,1096"/>
-<area shape="poly" title=" " alt="" coords="832,910,810,945,780,986,744,1026,702,1060,677,1072,675,1067,699,1055,740,1022,776,982,805,942,827,907"/>
-<area shape="rect" href="classfsm___wi_fi__state___connecting_as_a_p.html#a48bc936460962e4d9e163a67d7f4a49c" title=" " alt="" coords="516,825,700,866"/>
-<area shape="poly" title=" " alt="" coords="741,865,700,860,701,854,741,859"/>
-<area shape="rect" href="classfsm___wi_fi__state___connected_to_sta.html#aa53957a3d45167be9dc596cfffc3f4be" title=" " alt="" coords="267,780,448,821"/>
-<area shape="poly" title=" " alt="" coords="794,850,748,831,700,816,635,805,569,799,449,798,449,793,569,794,636,800,701,811,750,826,796,845"/>
-<area shape="rect" href="classfsm___wi_fi__state___connected_to_sta.html#a5d7d67f31b4bb74acea5d8018efdd77a" title=" " alt="" coords="267,869,448,910"/>
-<area shape="poly" title=" " alt="" coords="742,881,449,890,449,884,741,876"/>
-<area shape="rect" href="classfsm___wi_fi__state___connected_to_a_p.html#a991ed1f90951f5540f7accbb89bb048b" title=" " alt="" coords="518,940,699,981"/>
-<area shape="poly" title=" " alt="" coords="776,904,669,942,667,937,774,898"/>
-<area shape="rect" href="classfsm___wi_fi__state___connecting_as_a_p.html#abfa70db6d7a2dedf0c0fe1f87f679f63" title=" " alt="" coords="516,1005,700,1046"/>
-<area shape="poly" title=" " alt="" coords="817,908,765,952,702,995,675,1007,673,1002,699,990,762,948,813,904"/>
-<area shape="rect" href="classfsm___wi_fi__state___roaming.html#a3d3dcbc70a27ef074a2514e657162b58" title=" " alt="" coords="523,711,693,751"/>
-<area shape="poly" title=" " alt="" coords="800,848,747,812,723,791,699,772,664,754,667,749,702,767,727,787,750,808,803,844"/>
-<area shape="rect" href="classc___network_mgr.html#a734bce5d4408855944972ff28b13569a" title=" " alt="" coords="259,1070,456,1096"/>
-<area shape="poly" title=" " alt="" coords="523,1086,457,1086,457,1080,523,1080"/>
-<area shape="poly" title=" " alt="" coords="500,829,448,819,449,814,501,824"/>
-<area shape="poly" title=" " alt="" coords="501,867,449,876,448,871,500,862"/>
-<area shape="rect" href="classc___input_e131.html#ab842aa2de00cbf0d80c10b288213cea3" title="set up the operating environment based on the current config (or defaults)" alt="" coords="542,1120,674,1145"/>
-<area shape="poly" title=" " alt="" coords="744,1135,675,1135,675,1130,744,1130"/>
-<area shape="rect" href="classc___input_e131.html#a245537b7fe532208f81ed3e3a070d190" title=" " alt="" coords="518,1169,698,1210"/>
-<area shape="poly" title=" " alt="" coords="746,1159,697,1171,696,1166,745,1154"/>
-<area shape="rect" href="_input_mgr_8cpp.html#acaee0a3ecdf748027dec320e1f7bb64e" title=" " alt="" coords="548,342,669,368"/>
-<area shape="poly" title=" " alt="" coords="764,358,669,358,669,352,764,352"/>
-<area shape="rect" href="classfsm___play_file__state___playing_file.html#a78f01a0f55770883e74f07e65769f8a2" title=" " alt="" coords="542,443,674,483"/>
-<area shape="poly" title=" " alt="" coords="743,466,675,466,675,460,743,460"/>
-<area shape="rect" href="main_8cpp.html#a067b67c856af5452506085e83cdb2b01" title=" " alt="" coords="303,518,412,544"/>
-<area shape="poly" title=" " alt="" coords="523,534,413,534,413,528,523,528"/>
-<area shape="poly" title=" " alt="" coords="756,527,679,531,679,525,756,522"/>
-<area shape="poly" title=" " alt="" coords="1986,143,1943,136,1808,122,1673,113,1447,105,1447,100,1673,108,1808,117,1943,131,1987,137"/>
-<area shape="rect" href="classc___file_mgr.html#ad2545a2e9a8e22194d4bf3e712528645" title=" " alt="" coords="1750,146,1943,172"/>
-<area shape="poly" title=" " alt="" coords="1986,162,1944,162,1944,156,1986,156"/>
-<area shape="poly" title=" " alt="" coords="1807,141,1646,49,1649,44,1810,136"/>
-<area shape="poly" title=" " alt="" coords="1734,149,1446,115,1447,110,1735,143"/>
-<area shape="poly" title=" " alt="" coords="1767,178,1662,195,1530,211,1385,219,1311,218,1239,212,1143,194,1144,189,1239,207,1311,212,1385,213,1530,206,1661,190,1766,173"/>
-<area shape="rect" href="classc___f_p_p_discovery.html#a937ae444c660fb6cea7a0a3dbf84da7b" title=" " alt="" coords="1239,157,1469,198"/>
-<area shape="poly" title=" " alt="" coords="1735,166,1470,176,1470,171,1734,161"/>
-<area shape="poly" title=" " alt="" coords="1223,180,1192,180,1192,175,1223,175"/>
+<area shape="rect" title=" " alt="" coords="2239,968,2418,1009"/>
+<area shape="rect" href="classc___web_mgr.html#a529c105b3389d78208078fd9c6847367" title=" " alt="" coords="757,972,941,997"/>
+<area shape="poly" title=" " alt="" coords="2304,957,2257,897,2226,868,2190,844,2143,822,2101,808,2063,800,2026,796,1947,797,1848,801,1353,801,1288,805,1235,818,1190,836,1149,859,1064,913,1013,939,951,963,913,974,911,968,949,958,1011,934,1062,908,1146,855,1188,831,1233,812,1287,800,1353,795,1848,795,1947,792,2026,791,2063,794,2102,803,2145,817,2193,840,2229,864,2261,893,2309,953"/>
+<area shape="rect" href="classc___file_mgr.html#ae06236ac237fd18aad98b1d477033c80" title=" " alt="" coords="1517,932,1702,973"/>
+<area shape="poly" title=" " alt="" coords="2299,958,2252,913,2222,892,2190,876,2118,857,2042,850,1966,853,1892,864,1822,879,1758,898,1659,934,1657,929,1756,893,1820,874,1891,858,1966,848,2042,845,2119,852,2192,871,2225,887,2255,909,2303,954"/>
+<area shape="rect" href="classc___input_alexa.html#adf1dcecdbc97eb955ad2ca3954678c80" title=" " alt="" coords="2006,950,2176,976"/>
+<area shape="poly" title=" " alt="" coords="2223,980,2176,975,2176,970,2224,975"/>
+<area shape="rect" href="classc___input_m_q_t_t.html#a18091bce67a4c82c95692bcd9366872f" title=" " alt="" coords="1991,1000,2191,1025"/>
+<area shape="poly" title=" " alt="" coords="2224,1002,2192,1005,2192,1000,2224,996"/>
+<area shape="rect" href="main_8cpp.html#a23252221d60de2259fe00859f716c72e" title=" " alt="" coords="1039,641,1150,667"/>
+<area shape="poly" title=" " alt="" coords="2312,955,2293,914,2266,867,2232,821,2190,781,2145,751,2105,728,2067,712,2030,702,1950,692,1848,691,1608,691,1479,688,1351,681,1150,663,1150,657,1351,675,1479,683,1608,686,1848,686,1950,687,2031,696,2069,707,2107,724,2148,746,2193,777,2236,817,2271,864,2298,912,2316,953"/>
+<area shape="rect" href="classc___file_mgr.html#aa02826a4e47d59eaef46a3b6781eaff6" title=" " alt="" coords="2002,886,2180,926"/>
+<area shape="poly" title=" " alt="" coords="2258,965,2190,940,2158,929,2159,924,2192,935,2260,960"/>
+<area shape="rect" href="classfsm___play_effect__state___playing_effect.html#a46fdc2178d4885bd984869d49ad46354" title=" " alt="" coords="2019,1050,2163,1090"/>
+<area shape="poly" title=" " alt="" coords="2258,1017,2192,1040,2159,1052,2157,1046,2190,1035,2256,1012"/>
+<area shape="rect" href="classfsm___play_effect__state___playing_effect.html#a44e0e8586355a8414b1429cc433a2783" title=" " alt="" coords="2019,1115,2163,1156"/>
+<area shape="poly" title=" " alt="" coords="2298,1022,2251,1064,2193,1104,2165,1117,2162,1112,2190,1100,2248,1060,2295,1018"/>
+<area shape="rect" href="classc___input_alexa.html#ab3cbdb8f92a83e81a9275668c8b35c0c" title=" " alt="" coords="1999,1180,2183,1205"/>
+<area shape="poly" title=" " alt="" coords="2313,1024,2293,1058,2266,1098,2232,1137,2193,1169,2169,1181,2166,1177,2190,1165,2228,1133,2261,1095,2288,1056,2308,1021"/>
+<area shape="rect" href="classc___input_m_q_t_t.html#a1fcf1224e5c573a2ac9450cf146dcdca" title=" " alt="" coords="1994,1229,2188,1255"/>
+<area shape="poly" title=" " alt="" coords="2319,1025,2301,1070,2275,1123,2239,1175,2217,1199,2193,1220,2174,1231,2171,1226,2190,1216,2213,1195,2235,1172,2270,1120,2296,1068,2314,1023"/>
+<area shape="rect" href="classc___web_mgr.html#a2c6189891b0496dae7d89ea7cdb24aee" title=" " alt="" coords="555,972,661,997"/>
+<area shape="poly" title=" " alt="" coords="741,987,662,987,662,982,741,982"/>
+<area shape="rect" href="classc___web_mgr.html#a078d26bad50a9051344ff07ad8e746d8" title="set up the operating environment based on the current config (or defaults)" alt="" coords="297,889,419,915"/>
+<area shape="poly" title=" " alt="" coords="551,969,399,918,400,913,553,964"/>
+<area shape="rect" href="classc___web_mgr.html#aa3c98d4d503811ca4071b3e3ba84fa0f" title=" " alt="" coords="248,972,468,997"/>
+<area shape="poly" title=" " alt="" coords="540,987,469,987,469,982,540,982"/>
+<area shape="rect" href="main_8cpp.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino Setup." alt="" coords="76,806,129,832"/>
+<area shape="poly" title=" " alt="" coords="300,886,129,830,130,825,302,881"/>
+<area shape="rect" href="classc___network_mgr.html#af2b9dc93956b88607802667e89c76f75" title=" " alt="" coords="5,964,200,1005"/>
+<area shape="poly" title=" " alt="" coords="232,987,200,987,200,982,232,982"/>
+<area shape="rect" href="classc___file_mgr.html#a7fc07abded89ba2dc2fb88aa6e230da8" title=" " alt="" coords="1262,968,1446,993"/>
+<area shape="poly" title=" " alt="" coords="1502,967,1447,973,1446,968,1501,962"/>
+<area shape="rect" href="classc___f_p_p_discovery.html#a23c80db87a22d64ac4d4ea91c9ffccde" title=" " alt="" coords="998,1048,1191,1073"/>
+<area shape="poly" title=" " alt="" coords="1297,1001,1140,1050,1138,1045,1295,996"/>
+<area shape="poly" title=" " alt="" coords="982,1048,748,1012,661,997,662,992,749,1007,982,1043"/>
+<area shape="rect" href="classc___f_p_p_discovery.html#a13f8ae4f868abed68dbd07ec7b27930e" title=" " alt="" coords="748,1073,950,1099"/>
+<area shape="poly" title=" " alt="" coords="982,1075,951,1078,950,1073,982,1069"/>
+<area shape="poly" title=" " alt="" coords="786,1070,747,1056,684,1028,632,1000,635,996,687,1023,749,1051,788,1065"/>
+<area shape="rect" href="classc___input_alexa.html#a8e260d42f46f4fa70cbca61ea001dda6" title="set up the operating environment based on the current config (or defaults)" alt="" coords="1779,989,1914,1015"/>
+<area shape="poly" title=" " alt="" coords="1992,982,1915,994,1914,989,1991,976"/>
+<area shape="rect" href="classc___input_m_q_t_t.html#a00dad1347b7fbe42eb3f3b444f219254" title="set up the operating environment based on the current config (or defaults)" alt="" coords="1776,1038,1916,1064"/>
+<area shape="poly" title=" " alt="" coords="1991,1031,1917,1043,1916,1037,1990,1026"/>
+<area shape="poly" title=" " alt="" coords="1072,680,1035,725,1000,780,990,806,986,829,984,871,978,912,968,933,951,954,923,973,920,969,948,951,964,930,973,910,978,871,980,828,985,804,995,778,1031,722,1068,677"/>
+<area shape="poly" title=" " alt="" coords="1073,680,1036,725,1000,780,987,817,983,849,975,880,966,895,951,911,914,923,837,941,662,977,661,972,836,935,912,918,948,906,962,892,970,878,977,848,982,816,995,778,1032,722,1069,677"/>
+<area shape="rect" href="classc___file_mgr.html#a2e86f9c538a117790a96317890d68a55" title="&lt; Start the module" alt="" coords="299,806,416,832"/>
+<area shape="poly" title=" " alt="" coords="1078,681,1056,710,1027,742,991,773,951,796,906,810,845,819,697,828,542,828,417,825,417,819,542,823,696,822,845,814,904,804,949,791,988,768,1023,738,1052,706,1074,678"/>
+<area shape="rect" href="classc___output_mgr.html#a90fb3f0faa9e11adcade9b0aee1525f3" title="set up the operating environment based on the current config (or defaults)" alt="" coords="781,125,917,151"/>
+<area shape="poly" title=" " alt="" coords="1078,628,854,152,859,150,1083,626"/>
+<area shape="rect" href="classc___output_mgr.html#a3785b017fd1890570afd8c1054095b41" title="&lt; Start up the driver and put it into a safe mode" alt="" coords="760,641,938,667"/>
+<area shape="poly" title=" " alt="" coords="1023,657,938,657,938,651,1023,651"/>
+<area shape="rect" href="classfsm___wi_fi__state___connection_failed.html#a721084d33603f03e8be94782e050c08a" title=" " alt="" coords="757,383,941,424"/>
+<area shape="poly" title=" " alt="" coords="1075,629,1023,552,988,507,948,467,920,444,890,426,893,422,923,440,951,463,992,504,1027,549,1080,626"/>
+<area shape="rect" href="classc___input_e131.html#a6098950d3be2934c5ae667a42cf9ccf1" title=" " alt="" coords="759,527,939,568"/>
+<area shape="poly" title=" " alt="" coords="1056,635,1006,608,949,582,919,571,921,566,951,577,1008,604,1058,631"/>
+<area shape="rect" href="classc___input_m_q_t_t.html#ad67733726b14ea7d85904985b235efb8" title=" " alt="" coords="755,691,943,732"/>
+<area shape="poly" title=" " alt="" coords="1025,673,940,693,938,688,1023,668"/>
+<area shape="rect" href="classc___file_mgr.html#aba9c7ea4387404803499ca855507d73d" title=" " alt="" coords="753,592,945,617"/>
+<area shape="poly" title=" " alt="" coords="1023,642,916,621,917,615,1024,637"/>
+<area shape="rect" href="classc___input_mgr.html#a1823b8316d8574f82bdb06ed1412f161" title="&lt; Called from loop(), renders Input data" alt="" coords="779,756,919,781"/>
+<area shape="poly" title=" " alt="" coords="1065,678,1013,713,951,746,916,758,914,753,949,741,1010,708,1062,674"/>
+<area shape="rect" href="classc___input_f_p_p_remote_play_file.html#ae88277a6b0c791cb4f930a95a6013a29" title=" " alt="" coords="758,856,940,897"/>
+<area shape="poly" title=" " alt="" coords="1076,680,951,840,920,858,917,853,948,836,1072,677"/>
+<area shape="rect" href="classc___file_mgr.html#ac14c25f4d4db4016303b200f6bd9ae99" title=" " alt="" coords="538,17,678,43"/>
+<area shape="poly" title=" " alt="" coords="1088,626,1074,503,1047,331,1028,244,1005,166,978,102,964,79,948,61,917,40,882,25,845,15,807,10,732,10,667,19,667,14,732,5,807,5,846,10,884,20,919,35,951,57,968,75,983,100,1010,164,1033,243,1052,330,1079,503,1093,626"/>
+<area shape="rect" href="classc___input_e131.html#ae77e361a9e510852cd0b7d0cf6721ec6" title="Set a new config in the driver." alt="" coords="771,477,927,503"/>
+<area shape="poly" title=" " alt="" coords="1072,630,1020,573,986,543,948,518,921,506,923,501,951,513,989,539,1024,569,1076,627"/>
+<area shape="rect" href="classc___file_mgr.html#a0986fc423ff9a5f4f5e8c48c0752c3d2" title=" " alt="" coords="771,72,927,97"/>
+<area shape="poly" title=" " alt="" coords="1087,626,1069,514,1039,360,1020,282,998,211,974,153,948,114,926,99,929,95,952,111,979,151,1003,210,1025,281,1045,359,1075,514,1092,625"/>
+<area shape="poly" title=" " alt="" coords="283,822,129,822,129,817,283,817"/>
+<area shape="poly" title=" " alt="" coords="783,123,700,108,598,96,465,84,398,82,337,85,286,96,266,104,249,115,230,136,212,167,181,249,157,350,138,461,115,673,107,806,102,806,110,673,133,461,152,349,176,247,207,164,225,133,246,110,263,99,284,91,337,80,398,77,466,78,599,91,701,103,784,118"/>
+<area shape="rect" href="classc___output_mgr.html#a660afde38f78610d503499bf8b7adcd6" title=" " alt="" coords="526,118,690,158"/>
+<area shape="poly" title=" " alt="" coords="765,149,690,149,690,144,765,144"/>
+<area shape="poly" title=" " alt="" coords="705,126,781,127,781,132,705,132"/>
+<area shape="rect" href="classc___output_mgr.html#adc248025f3eafeac3261994673ce96d0" title=" " alt="" coords="256,125,460,151"/>
+<area shape="poly" title=" " alt="" coords="511,141,460,141,460,135,511,135"/>
+<area shape="rect" href="classc___wi_fi_driver.html#a282b20cd06da439d8fcf1890b2e75361" title=" " alt="" coords="538,362,678,388"/>
+<area shape="poly" title=" " alt="" coords="741,393,679,386,679,381,741,388"/>
+<area shape="rect" href="classfsm___wi_fi__state___connecting_as_a_p.html#a48bc936460962e4d9e163a67d7f4a49c" title=" " alt="" coords="516,412,700,453"/>
+<area shape="poly" title=" " alt="" coords="741,419,701,424,700,419,741,414"/>
+<area shape="rect" href="classfsm___wi_fi__state___connected_to_sta.html#aa53957a3d45167be9dc596cfffc3f4be" title=" " alt="" coords="267,260,448,301"/>
+<area shape="poly" title=" " alt="" coords="829,370,809,333,780,291,743,252,699,223,660,209,619,204,577,206,535,212,458,235,398,262,396,257,457,230,534,207,576,200,619,199,661,204,702,218,746,248,784,288,813,330,834,367"/>
+<area shape="rect" href="classfsm___wi_fi__state___connected_to_sta.html#a5d7d67f31b4bb74acea5d8018efdd77a" title=" " alt="" coords="267,440,448,481"/>
+<area shape="poly" title=" " alt="" coords="797,433,751,453,701,467,636,476,569,479,449,474,449,469,569,474,635,471,700,462,749,447,795,428"/>
+<area shape="rect" href="classfsm___wi_fi__state___connected_to_a_p.html#a991ed1f90951f5540f7accbb89bb048b" title=" " alt="" coords="518,527,699,568"/>
+<area shape="poly" title=" " alt="" coords="799,434,750,467,727,489,702,511,668,529,665,524,699,506,723,485,747,462,796,430"/>
+<area shape="rect" href="classfsm___wi_fi__state___connecting_as_a_p.html#abfa70db6d7a2dedf0c0fe1f87f679f63" title=" " alt="" coords="516,232,700,273"/>
+<area shape="poly" title=" " alt="" coords="813,374,762,330,699,288,673,276,675,271,702,284,765,326,817,370"/>
+<area shape="rect" href="classfsm___wi_fi__state___roaming.html#a3d3dcbc70a27ef074a2514e657162b58" title=" " alt="" coords="523,298,693,338"/>
+<area shape="poly" title=" " alt="" coords="775,380,699,352,668,341,670,336,701,347,777,375"/>
+<area shape="poly" title=" " alt="" coords="525,408,515,403,476,379,438,352,380,303,383,299,442,348,479,375,517,398,527,403"/>
+<area shape="poly" title=" " alt="" coords="501,447,449,453,449,448,500,442"/>
+<area shape="rect" href="classc___input_e131.html#ab842aa2de00cbf0d80c10b288213cea3" title="set up the operating environment based on the current config (or defaults)" alt="" coords="542,592,674,617"/>
+<area shape="poly" title=" " alt="" coords="747,574,666,594,665,588,745,569"/>
+<area shape="rect" href="classc___input_e131.html#a245537b7fe532208f81ed3e3a070d190" title=" " alt="" coords="518,642,698,682"/>
+<area shape="poly" title=" " alt="" coords="757,577,750,581,735,594,726,606,717,619,702,632,681,643,678,639,699,628,713,615,722,603,731,590,747,577,755,572"/>
+<area shape="rect" href="classc___file_mgr.html#aeae9d969b57801bcac04da8386dfe75d" title=" " alt="" coords="555,706,661,732"/>
+<area shape="poly" title=" " alt="" coords="756,627,750,631,735,646,727,662,718,679,702,696,663,713,661,709,699,692,714,676,722,660,730,643,747,626,754,622"/>
+<area shape="rect" href="_input_mgr_8cpp.html#acaee0a3ecdf748027dec320e1f7bb64e" title=" " alt="" coords="548,756,669,781"/>
+<area shape="poly" title=" " alt="" coords="764,771,669,771,669,766,764,766"/>
+<area shape="rect" href="classfsm___play_file__state___playing_file.html#a78f01a0f55770883e74f07e65769f8a2" title=" " alt="" coords="542,856,674,897"/>
+<area shape="poly" title=" " alt="" coords="743,879,675,879,675,874,743,874"/>
+<area shape="rect" href="main_8cpp.html#a067b67c856af5452506085e83cdb2b01" title=" " alt="" coords="303,17,412,43"/>
+<area shape="poly" title=" " alt="" coords="523,33,413,33,413,27,523,27"/>
+<area shape="poly" title=" " alt="" coords="774,70,667,46,669,41,775,65"/>
+<area shape="poly" title=" " alt="" coords="1986,901,1887,898,1769,898,1643,906,1518,923,1444,944,1384,970,1382,965,1443,939,1517,918,1642,900,1769,893,1887,892,1987,896"/>
+<area shape="rect" href="classc___file_mgr.html#ad2545a2e9a8e22194d4bf3e712528645" title=" " alt="" coords="1750,940,1943,965"/>
+<area shape="poly" title=" " alt="" coords="1987,928,1918,942,1917,936,1986,923"/>
+<area shape="poly" title=" " alt="" coords="1734,955,1702,955,1702,950,1734,950"/>
+<area shape="poly" title=" " alt="" coords="1777,972,1702,987,1568,994,1447,990,1447,985,1568,988,1701,982,1776,967"/>
+<area shape="poly" title=" " alt="" coords="1773,972,1751,979,1727,990,1702,999,1565,1027,1426,1046,1298,1056,1192,1062,1192,1056,1297,1051,1426,1040,1564,1022,1701,994,1725,985,1749,974,1771,967"/>
+<area shape="rect" href="classc___f_p_p_discovery.html#a937ae444c660fb6cea7a0a3dbf84da7b" title=" " alt="" coords="1239,1098,1469,1138"/>
+<area shape="poly" title=" " alt="" coords="1755,976,1751,978,1740,990,1734,1003,1729,1029,1723,1056,1716,1069,1703,1081,1677,1098,1649,1110,1589,1127,1528,1134,1470,1135,1470,1129,1527,1129,1588,1122,1647,1105,1674,1093,1700,1077,1712,1066,1718,1054,1724,1028,1729,1001,1736,987,1748,975,1752,971"/>
+<area shape="poly" title=" " alt="" coords="1244,1096,1156,1077,1157,1071,1245,1091"/>
 </map>
 </div>
 
@@ -2334,6 +2462,30 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6904cd46aa99b65c0f4db7020705a86d" name="a6904cd46aa99b65c0f4db7020705a86d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6904cd46aa99b65c0f4db7020705a86d">&#9670;&#160;</a></span>LastInputDataMs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t c_InputMgr::LastInputDataMs = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>millis() | 1 of the last data an input produced, 0 when there was none yet </p>
 
 </div>
 </div>
