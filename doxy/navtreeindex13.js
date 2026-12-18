@@ -1,5 +1,6 @@
 var NAVTREEINDEX13 =
 {
+"classc___network_mgr.html#aa10ed0ae6b19ee3c4859b41e57d5ec8f":[0,0,20,25],
 "classc___network_mgr.html#aa9d587432312a58a8d98b5b0a75796fb":[0,0,20,13],
 "classc___network_mgr.html#ac656f99b15313118a5f177adf20a819d":[0,0,20,18],
 "classc___network_mgr.html#acebf4b5d9916edd55b889374a272a228":[0,0,20,14],
@@ -248,6 +249,5 @@ var NAVTREEINDEX13 =
 "classc___wi_fi_driver.html#a2a7cf6761656e9f9ba0da1639a03cc4d":[0,0,26,80],
 "classc___wi_fi_driver.html#a2ab27ff67fbc07746274f569a94dda75":[0,0,26,83],
 "classc___wi_fi_driver.html#a2ba738a27bef8bb98603e808f233eb33":[0,0,26,6],
-"classc___wi_fi_driver.html#a33998e2964523e8af170d843827348ca":[0,0,26,82],
-"classc___wi_fi_driver.html#a33df1f2f70e40c4b88b42c344942b4a4":[0,0,26,17]
+"classc___wi_fi_driver.html#a33998e2964523e8af170d843827348ca":[0,0,26,82]
 };

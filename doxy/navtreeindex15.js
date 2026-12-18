@@ -1,5 +1,6 @@
 var NAVTREEINDEX15 =
 {
+"classfsm___wi_fi__state___boot.html#aa1d11e85ab2226381ea24d1163f83e55":[0,0,63,0],
 "classfsm___wi_fi__state___boot.html#ab85f244d7f7ebf64a24b95abf67cc5a6":[0,0,63,3],
 "classfsm___wi_fi__state___boot.html#abbfc0b8712b4f0383f9012dce41854cb":[0,0,63,2],
 "classfsm___wi_fi__state___connected_to_a_p.html":[0,0,64],
@@ -248,6 +249,5 @@ var NAVTREEINDEX15 =
 "globals_t.html":[1,1,0,18],
 "globals_type.html":[1,1,3],
 "globals_u.html":[1,1,0,19],
-"globals_v.html":[1,1,0,20],
-"globals_vars.html":[1,1,2]
+"globals_v.html":[1,1,0,20]
 };

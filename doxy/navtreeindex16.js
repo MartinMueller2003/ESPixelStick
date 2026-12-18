@@ -1,5 +1,6 @@
 var NAVTREEINDEX16 =
 {
+"globals_vars.html":[1,1,2],
 "globals_vars.html":[1,1,2,0],
 "globals_vars_a.html":[1,1,2,1],
 "globals_vars_b.html":[1,1,2,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX16 =
 "structc___input_effect_engine_1_1_effect_descriptor__t.html#ad0455be34cda511269cfac5822454660":[0,0,12,3,4],
 "structc___input_effect_engine_1_1_effect_descriptor__t.html#ae28a3cb890c660c39e408582936f379b":[0,0,12,3,6],
 "structc___input_effect_engine_1_1_effect_descriptor__t.html#aee9e17f4271552c5f15fa0766f5f975b":[0,0,12,3,0],
-"structc___input_effect_engine_1_1_flash_info__t.html":[0,0,12,4],
-"structc___input_effect_engine_1_1_flash_info__t.html#a08a1d36ef18203849e97f6ccf6889e83":[0,0,12,4,8]
+"structc___input_effect_engine_1_1_flash_info__t.html":[0,0,12,4]
 };
