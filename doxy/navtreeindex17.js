@@ -1,5 +1,8 @@
 var NAVTREEINDEX17 =
 {
+"structc___input_effect_engine_1_1_effect_descriptor__t.html#ae28a3cb890c660c39e408582936f379b":[0,0,12,3,6],
+"structc___input_effect_engine_1_1_effect_descriptor__t.html#aee9e17f4271552c5f15fa0766f5f975b":[0,0,12,3,0],
+"structc___input_effect_engine_1_1_flash_info__t.html":[0,0,12,4],
 "structc___input_effect_engine_1_1_flash_info__t.html#a08a1d36ef18203849e97f6ccf6889e83":[0,0,12,4,8],
 "structc___input_effect_engine_1_1_flash_info__t.html#a118726a08d6393d845fb7ebdc1228c22":[0,0,12,4,5],
 "structc___input_effect_engine_1_1_flash_info__t.html#a43eb9be21b6f125397dbb2b75e4ab060":[0,0,12,4,6],

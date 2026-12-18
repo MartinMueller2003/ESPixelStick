@@ -1,5 +1,5 @@
-<map id="c_InputMgr::InputDataIsArriving" name="c_InputMgr::InputDataIsArriving">
-<area shape="rect" id="Node000001" title="True when an input has produced data within the last WithinMs. Unlike the blank timers this also work..." alt="" coords="3237,898,3441,924"/>
+<map id="c_WebMgr::FirmwareUpdateIsArriving" name="c_WebMgr::FirmwareUpdateIsArriving">
+<area shape="rect" id="Node000001" title="True when a piece of a firmware update arrived within the last minute." alt="" coords="3237,890,3423,931"/>
 <area shape="rect" id="Node000002" href="$classc___file_mgr.html#ad1e0ee8cfea3fdc2918fb5e3b9b2785b" title=" " alt="" coords="3025,890,3189,931"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3222,913,3190,913,3190,908,3222,908"/>
 <area shape="rect" id="Node000003" href="$classc___file_mgr.html#a47d399db704cff3e5ef32ae8a615349a" title=" " alt="" coords="2809,871,2952,897"/>

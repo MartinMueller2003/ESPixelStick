@@ -103,6 +103,7 @@ $(function(){initNavTree('classc___input_mgr.html',''); initResizable(true); });
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pri-methods">Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
+<a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classc___input_mgr-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">c_InputMgr Class Reference</div></div>
 </div><!--header-->
@@ -117,16 +118,16 @@ Collaboration diagram for c_InputMgr:</div>
 <div class="dyncontent">
 <div class="center"><img src="classc___input_mgr__coll__graph.png" border="0" usemap="#ac___input_mgr_coll__map" alt="Collaboration graph"/></div>
 <map name="ac___input_mgr_coll__map" id="ac___input_mgr_coll__map">
-<area shape="rect" title="forward declaration to the pure virtual Input class that will be defined later." alt="" coords="182,183,268,208"/>
-<area shape="rect" href="structc___input_mgr_1_1_driver_info__t.html" title=" " alt="" coords="5,94,165,120"/>
-<area shape="poly" title=" " alt="" coords="82,135,84,147,88,157,102,166,126,175,182,186,181,191,124,180,100,171,84,160,78,148,77,135"/>
-<area shape="rect" href="classc___external_input.html" title=" " alt="" coords="336,94,447,120"/>
-<area shape="poly" title=" " alt="" coords="356,130,250,184,247,180,354,125"/>
-<area shape="rect" href="class_fast_timer.html" title=" " alt="" coords="196,5,276,31"/>
-<area shape="poly" title=" " alt="" coords="237,47,228,182,223,182,231,46"/>
-<area shape="poly" title=" " alt="" coords="259,40,296,68,350,91,347,96,293,72,256,44"/>
-<area shape="rect" href="classfsm___external_input__state.html" title=" " alt="" coords="311,5,472,31"/>
-<area shape="poly" title=" " alt="" coords="394,47,394,94,389,94,389,47"/>
+<area shape="rect" title="forward declaration to the pure virtual Input class that will be defined later." alt="" coords="182,187,268,213"/>
+<area shape="rect" href="structc___input_mgr_1_1_driver_info__t.html" title=" " alt="" coords="5,96,165,122"/>
+<area shape="poly" title=" " alt="" coords="82,137,83,150,88,161,102,171,126,179,182,190,181,196,124,184,100,176,84,165,78,151,77,137"/>
+<area shape="rect" href="classc___external_input.html" title=" " alt="" coords="338,96,448,122"/>
+<area shape="poly" title=" " alt="" coords="358,132,249,189,246,184,356,127"/>
+<area shape="rect" href="class_fast_timer.html" title=" " alt="" coords="197,5,277,31"/>
+<area shape="poly" title=" " alt="" coords="238,47,228,187,223,186,233,46"/>
+<area shape="poly" title=" " alt="" coords="261,40,297,68,354,93,352,98,294,72,258,44"/>
+<area shape="rect" href="classfsm___external_input__state.html" title=" " alt="" coords="312,5,474,31"/>
+<area shape="poly" title=" " alt="" coords="396,46,396,96,390,96,390,46"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -205,9 +206,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a1298895cefe2fca37cc9f0dd92341610"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac50551f90f209dbaa2b476a20b524b71" id="r_ac50551f90f209dbaa2b476a20b524b71"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac50551f90f209dbaa2b476a20b524b71">RestartBlankTimer</a> (<a class="el" href="#ae9616c847456a5027ce3185523fc1360">e_InputChannelIds</a> Selector)</td></tr>
 <tr class="separator:ac50551f90f209dbaa2b476a20b524b71"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a64262d2764aa6c9ace17d64ab56d28f5" id="r_a64262d2764aa6c9ace17d64ab56d28f5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64262d2764aa6c9ace17d64ab56d28f5">InputDataIsArriving</a> (uint32_t WithinMs)</td></tr>
-<tr class="memdesc:a64262d2764aa6c9ace17d64ab56d28f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when an input has produced data within the last WithinMs. Unlike the blank timers this also works with a blank delay of 0.  <br /></td></tr>
-<tr class="separator:a64262d2764aa6c9ace17d64ab56d28f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77e4342ed51558768db0ba06c19ee74b" id="r_a77e4342ed51558768db0ba06c19ee74b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77e4342ed51558768db0ba06c19ee74b">InputDataIsArriving</a> ()</td></tr>
+<tr class="memdesc:a77e4342ed51558768db0ba06c19ee74b"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when an input has produced data within the last five seconds. Unlike the blank timers this also works with a blank delay of 0.  <br /></td></tr>
+<tr class="separator:a77e4342ed51558768db0ba06c19ee74b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:affbccb36556f158a6e2a73565af71bdf" id="r_affbccb36556f158a6e2a73565af71bdf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affbccb36556f158a6e2a73565af71bdf">BlankTimerHasExpired</a> (<a class="el" href="#ae9616c847456a5027ce3185523fc1360">e_InputChannelIds</a> Selector)</td></tr>
 <tr class="separator:affbccb36556f158a6e2a73565af71bdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8c71582b3ef01a7a7e2187377cf7b8ac" id="r_a8c71582b3ef01a7a7e2187377cf7b8ac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c71582b3ef01a7a7e2187377cf7b8ac">ProcessButtonActions</a> (<a class="el" href="classc___external_input.html#a4f30c6d7f324be6effcb32758afc7ef3">c_ExternalInput::InputValue_t</a> value)</td></tr>
@@ -263,13 +264,19 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a2e0f5358c1872fd4a11b79439cadc8e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a26f75c37b6cceb657d65e2d2fe8b8d58" id="r_a26f75c37b6cceb657d65e2d2fe8b8d58"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_fast_timer.html">FastTimer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26f75c37b6cceb657d65e2d2fe8b8d58">BlankEndTime</a> [<a class="el" href="#ae9616c847456a5027ce3185523fc1360ab3f6ec3b160aa3917138806e0c2c0973">InputChannelId_End</a>]</td></tr>
 <tr class="separator:a26f75c37b6cceb657d65e2d2fe8b8d58"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6904cd46aa99b65c0f4db7020705a86d" id="r_a6904cd46aa99b65c0f4db7020705a86d"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6904cd46aa99b65c0f4db7020705a86d">LastInputDataMs</a> = 0</td></tr>
-<tr class="memdesc:a6904cd46aa99b65c0f4db7020705a86d"><td class="mdescLeft">&#160;</td><td class="mdescRight">millis() | 1 of the last data an input produced, 0 when there was none yet  <br /></td></tr>
-<tr class="separator:a6904cd46aa99b65c0f4db7020705a86d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa62459864b3ac4030afd97b8ae13fdce" id="r_aa62459864b3ac4030afd97b8ae13fdce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_fast_timer.html">FastTimer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa62459864b3ac4030afd97b8ae13fdce">InputDataTimer</a></td></tr>
+<tr class="memdesc:aa62459864b3ac4030afd97b8ae13fdce"><td class="mdescLeft">&#160;</td><td class="mdescRight">runs for a while after each piece of data an input produced  <br /></td></tr>
+<tr class="separator:aa62459864b3ac4030afd97b8ae13fdce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3be38776a8a8ac6eb6f6027373735ba9" id="r_a3be38776a8a8ac6eb6f6027373735ba9"><td class="memItemLeft" align="right" valign="top">Ticker&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3be38776a8a8ac6eb6f6027373735ba9">MsTicker</a></td></tr>
 <tr class="separator:a3be38776a8a8ac6eb6f6027373735ba9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac6ce42fbab2f848ff825fd77e39af2c8" id="r_ac6ce42fbab2f848ff825fd77e39af2c8"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6ce42fbab2f848ff825fd77e39af2c8">LastTickerTimeStampMS</a> = 0</td></tr>
 <tr class="separator:ac6ce42fbab2f848ff825fd77e39af2c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Static Private Attributes</h2></td></tr>
+<tr class="memitem:a66ead8504fed8adbce2e63e9e056203c" id="r_a66ead8504fed8adbce2e63e9e056203c"><td class="memItemLeft" align="right" valign="top">static const uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66ead8504fed8adbce2e63e9e056203c">InputDataRecentMs</a> = 5000</td></tr>
+<tr class="memdesc:a66ead8504fed8adbce2e63e9e056203c"><td class="mdescLeft">&#160;</td><td class="mdescRight">input data newer than this means a show is running  <br /></td></tr>
+<tr class="separator:a66ead8504fed8adbce2e63e9e056203c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>forward declaration to the pure virtual Input class that will be defined later. </p>
@@ -1169,8 +1176,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a64262d2764aa6c9ace17d64ab56d28f5" name="a64262d2764aa6c9ace17d64ab56d28f5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a64262d2764aa6c9ace17d64ab56d28f5">&#9670;&#160;</a></span>InputDataIsArriving()</h2>
+<a id="a77e4342ed51558768db0ba06c19ee74b" name="a77e4342ed51558768db0ba06c19ee74b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77e4342ed51558768db0ba06c19ee74b">&#9670;&#160;</a></span>InputDataIsArriving()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1181,7 +1188,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">bool c_InputMgr::InputDataIsArriving </td>
           <td>(</td>
-          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>WithinMs</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1192,13 +1199,23 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>True when an input has produced data within the last WithinMs. Unlike the blank timers this also works with a blank delay of 0. </p>
+<p>True when an input has produced data within the last five seconds. Unlike the blank timers this also works with a blank delay of 0. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classc___input_mgr_a77e4342ed51558768db0ba06c19ee74b_cgraph.png" border="0" usemap="#aclassc___input_mgr_a77e4342ed51558768db0ba06c19ee74b_cgraph" alt=""/></div>
+<map name="aclassc___input_mgr_a77e4342ed51558768db0ba06c19ee74b_cgraph" id="aclassc___input_mgr_a77e4342ed51558768db0ba06c19ee74b_cgraph">
+<area shape="rect" title="True when an input has produced data within the last five seconds. Unlike the blank timers this also ..." alt="" coords="5,5,209,31"/>
+<area shape="rect" href="class_fast_timer.html#a405ba0c8e0b6b111326da0e5588342b1" title=" " alt="" coords="257,5,396,31"/>
+<area shape="poly" title=" " alt="" coords="209,16,241,16,241,21,209,21"/>
+</map>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="classc___input_mgr_a64262d2764aa6c9ace17d64ab56d28f5_icgraph.png" border="0" usemap="#aclassc___input_mgr_a64262d2764aa6c9ace17d64ab56d28f5_icgraph" alt=""/></div>
-<map name="aclassc___input_mgr_a64262d2764aa6c9ace17d64ab56d28f5_icgraph" id="aclassc___input_mgr_a64262d2764aa6c9ace17d64ab56d28f5_icgraph">
-<area shape="rect" title="True when an input has produced data within the last WithinMs. Unlike the blank timers this also work..." alt="" coords="3237,898,3441,924"/>
+<div class="center"><img src="classc___input_mgr_a77e4342ed51558768db0ba06c19ee74b_icgraph.png" border="0" usemap="#aclassc___input_mgr_a77e4342ed51558768db0ba06c19ee74b_icgraph" alt=""/></div>
+<map name="aclassc___input_mgr_a77e4342ed51558768db0ba06c19ee74b_icgraph" id="aclassc___input_mgr_a77e4342ed51558768db0ba06c19ee74b_icgraph">
+<area shape="rect" title="True when an input has produced data within the last five seconds. Unlike the blank timers this also ..." alt="" coords="3237,898,3441,924"/>
 <area shape="rect" href="classc___file_mgr.html#ad1e0ee8cfea3fdc2918fb5e3b9b2785b" title=" " alt="" coords="3025,890,3189,931"/>
 <area shape="poly" title=" " alt="" coords="3222,913,3190,913,3190,908,3222,908"/>
 <area shape="rect" href="classc___file_mgr.html#a47d399db704cff3e5ef32ae8a615349a" title=" " alt="" coords="2809,871,2952,897"/>
@@ -2421,6 +2438,54 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a66ead8504fed8adbce2e63e9e056203c" name="a66ead8504fed8adbce2e63e9e056203c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66ead8504fed8adbce2e63e9e056203c">&#9670;&#160;</a></span>InputDataRecentMs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const uint32_t c_InputMgr::InputDataRecentMs = 5000</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>input data newer than this means a show is running </p>
+
+</div>
+</div>
+<a id="aa62459864b3ac4030afd97b8ae13fdce" name="aa62459864b3ac4030afd97b8ae13fdce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa62459864b3ac4030afd97b8ae13fdce">&#9670;&#160;</a></span>InputDataTimer</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_fast_timer.html">FastTimer</a> c_InputMgr::InputDataTimer</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>runs for a while after each piece of data an input produced </p>
+
+</div>
+</div>
 <a id="a5493cd615f76be9547f1c823a2ed39aa" name="a5493cd615f76be9547f1c823a2ed39aa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5493cd615f76be9547f1c823a2ed39aa">&#9670;&#160;</a></span>InputRebootReason</h2>
 
@@ -2462,30 +2527,6 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-</div>
-</div>
-<a id="a6904cd46aa99b65c0f4db7020705a86d" name="a6904cd46aa99b65c0f4db7020705a86d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6904cd46aa99b65c0f4db7020705a86d">&#9670;&#160;</a></span>LastInputDataMs</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">uint32_t c_InputMgr::LastInputDataMs = 0</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>millis() | 1 of the last data an input produced, 0 when there was none yet </p>
 
 </div>
 </div>

@@ -1,5 +1,8 @@
 var NAVTREEINDEX16 =
 {
+"globals_type.html":[1,1,3],
+"globals_u.html":[1,1,0,19],
+"globals_v.html":[1,1,0,20],
 "globals_vars.html":[1,1,2],
 "globals_vars.html":[1,1,2,0],
 "globals_vars_a.html":[1,1,2,1],
@@ -246,8 +249,5 @@ var NAVTREEINDEX16 =
 "structc___input_effect_engine_1_1_effect_descriptor__t.html#a5e60c74a49b701ac0f1b0d63f0370927":[0,0,12,3,8],
 "structc___input_effect_engine_1_1_effect_descriptor__t.html#a9a8d67997524fb9abf29128795386d2e":[0,0,12,3,7],
 "structc___input_effect_engine_1_1_effect_descriptor__t.html#a9f66e8d42af4ec4c76462eb38a1a0b77":[0,0,12,3,1],
-"structc___input_effect_engine_1_1_effect_descriptor__t.html#ad0455be34cda511269cfac5822454660":[0,0,12,3,4],
-"structc___input_effect_engine_1_1_effect_descriptor__t.html#ae28a3cb890c660c39e408582936f379b":[0,0,12,3,6],
-"structc___input_effect_engine_1_1_effect_descriptor__t.html#aee9e17f4271552c5f15fa0766f5f975b":[0,0,12,3,0],
-"structc___input_effect_engine_1_1_flash_info__t.html":[0,0,12,4]
+"structc___input_effect_engine_1_1_effect_descriptor__t.html#ad0455be34cda511269cfac5822454660":[0,0,12,3,4]
 };

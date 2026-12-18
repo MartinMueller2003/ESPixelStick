@@ -1,5 +1,8 @@
 var NAVTREEINDEX15 =
 {
+"classfsm___wi_fi__state___boot.html#a2fb76784655583f1b5373e69810bc67c":[0,0,63,4],
+"classfsm___wi_fi__state___boot.html#a8063e8f2dff740f938a920e287b68709":[0,0,63,6],
+"classfsm___wi_fi__state___boot.html#a8ea05a9fb25e520e9bb7526525070b08":[0,0,63,1],
 "classfsm___wi_fi__state___boot.html#aa1d11e85ab2226381ea24d1163f83e55":[0,0,63,0],
 "classfsm___wi_fi__state___boot.html#ab85f244d7f7ebf64a24b95abf67cc5a6":[0,0,63,3],
 "classfsm___wi_fi__state___boot.html#abbfc0b8712b4f0383f9012dce41854cb":[0,0,63,2],
@@ -246,8 +249,5 @@ var NAVTREEINDEX15 =
 "globals_p.html":[1,1,0,15],
 "globals_r.html":[1,1,0,16],
 "globals_s.html":[1,1,0,17],
-"globals_t.html":[1,1,0,18],
-"globals_type.html":[1,1,3],
-"globals_u.html":[1,1,0,19],
-"globals_v.html":[1,1,0,20]
+"globals_t.html":[1,1,0,18]
 };

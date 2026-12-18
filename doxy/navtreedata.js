@@ -67,13 +67,13 @@ var NAVTREEINDEX =
 "_g_p_i_o___defs___e_s_p32_s3___f_h4_r2_8hpp.html#aca6c98b14a61849654e93ee35fd1d1ab",
 "_output_g_s8208_8cpp.html",
 "class_fast_timer.html#abcba4aeca10d03ec192ba31b4e55025f",
-"classc___input_alexa.html#aea2f5d47976f3654d44e52ed5b80b06e",
-"classc___input_f_p_p_remote.html#ad0ff0485d3361b4a32631109d1c696d3",
-"classc___network_mgr.html#aa10ed0ae6b19ee3c4859b41e57d5ec8f",
-"classc___wi_fi_driver.html#a33df1f2f70e40c4b88b42c344942b4a4",
-"classfsm___wi_fi__state___boot.html#aa1d11e85ab2226381ea24d1163f83e55",
-"globals_vars.html",
-"structc___input_effect_engine_1_1_flash_info__t.html#a08a1d36ef18203849e97f6ccf6889e83"
+"classc___input_alexa.html#ad270dcf8c576ad08f142061be1ce39f9",
+"classc___input_f_p_p_remote.html#ac7febe8236ae28590cb80983cb4da490",
+"classc___network_mgr.html#a734bce5d4408855944972ff28b13569a",
+"classc___wi_fi_driver.html#a2ab27ff67fbc07746274f569a94dda75",
+"classfsm___wi_fi__state___boot.html#a2fb76784655583f1b5373e69810bc67c",
+"globals_type.html",
+"structc___input_effect_engine_1_1_effect_descriptor__t.html#ae28a3cb890c660c39e408582936f379b"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
