@@ -1,57 +1,37 @@
 <map id="fsm_WiFi_state_Boot::Init" name="fsm_WiFi_state_Boot::Init">
-<area shape="rect" id="Node000001" title=" " alt="" coords="1580,115,1726,156"/>
-<area shape="rect" id="Node000002" href="$classc___wi_fi_driver.html#a5fc136e1477e80d6f3dd4646fcf5ed30" title="&lt; Start up the driver and put it into a safe mode" alt="" coords="1352,72,1528,98"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1564,117,1497,101,1498,96,1565,112"/>
-<area shape="rect" id="Node000003" href="$classfsm___wi_fi__state___connection_failed.html#a721084d33603f03e8be94782e050c08a" title=" " alt="" coords="1348,240,1532,281"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1605,167,1478,242,1475,238,1602,162"/>
-<area shape="rect" id="Node000023" href="$classc___wi_fi_driver.html#a73ac32c8db2b76fe03893dde2a2ad134" title=" " alt="" coords="1142,55,1273,80"/>
-<area shape="poly" id="edge24_Node000001_Node000023" title=" " alt="" coords="1564,138,1460,131,1347,113,1322,104,1299,94,1263,84,1265,78,1301,89,1324,99,1348,108,1460,125,1565,132"/>
-<area shape="rect" id="Node000004" href="$classc___wi_fi_driver.html#a282b20cd06da439d8fcf1890b2e75361" title=" " alt="" coords="1137,104,1278,130"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1408,231,1359,186,1330,164,1298,145,1270,133,1272,128,1301,140,1333,159,1362,182,1411,227"/>
-<area shape="rect" id="Node000013" href="$classfsm___wi_fi__state___connecting_as_a_p.html#a48bc936460962e4d9e163a67d7f4a49c" title=" " alt="" coords="1115,268,1300,309"/>
-<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="1332,276,1301,280,1300,275,1332,271"/>
-<area shape="rect" id="Node000017" href="$classfsm___wi_fi__state___connected_to_sta.html#aa53957a3d45167be9dc596cfffc3f4be" title=" " alt="" coords="878,179,1059,220"/>
-<area shape="poly" id="edge20_Node000003_Node000017" title=" " alt="" coords="1332,250,1059,214,1060,209,1332,244"/>
-<area shape="rect" id="Node000018" href="$classfsm___wi_fi__state___connected_to_sta.html#a5d7d67f31b4bb74acea5d8018efdd77a" title=" " alt="" coords="878,375,1059,416"/>
-<area shape="poly" id="edge21_Node000003_Node000018" title=" " alt="" coords="1383,290,1301,323,1176,358,1060,382,1059,377,1174,353,1299,318,1381,285"/>
-<area shape="rect" id="Node000020" href="$classfsm___wi_fi__state___connected_to_a_p.html#a991ed1f90951f5540f7accbb89bb048b" title=" " alt="" coords="1117,383,1298,424"/>
-<area shape="poly" id="edge19_Node000003_Node000020" title=" " alt="" coords="1405,293,1357,330,1301,367,1265,385,1262,380,1298,363,1354,326,1401,289"/>
-<area shape="rect" id="Node000021" href="$classfsm___wi_fi__state___connecting_as_a_p.html#abfa70db6d7a2dedf0c0fe1f87f679f63" title=" " alt="" coords="1115,448,1300,489"/>
-<area shape="poly" id="edge22_Node000003_Node000021" title=" " alt="" coords="1422,296,1373,367,1339,405,1301,438,1280,450,1277,446,1298,433,1335,401,1368,364,1417,293"/>
-<area shape="rect" id="Node000022" href="$classfsm___wi_fi__state___roaming.html#a3d3dcbc70a27ef074a2514e657162b58" title=" " alt="" coords="1122,154,1293,194"/>
-<area shape="poly" id="edge23_Node000003_Node000022" title=" " alt="" coords="1368,237,1263,198,1265,193,1370,232"/>
-<area shape="rect" id="Node000005" href="$classc___network_mgr.html#a734bce5d4408855944972ff28b13569a" title=" " alt="" coords="870,104,1067,130"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1122,120,1068,120,1068,114,1122,114"/>
-<area shape="rect" id="Node000006" href="$classc___network_mgr.html#a50d97dec317ecb4cc9a308b5e0aadf2d" title=" " alt="" coords="646,56,814,82"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="886,103,797,85,798,80,887,98"/>
-<area shape="rect" id="Node000012" href="$classc___network_mgr.html#aa9d587432312a58a8d98b5b0a75796fb" title=" " alt="" coords="640,106,820,146"/>
-<area shape="poly" id="edge11_Node000005_Node000012" title=" " alt="" coords="855,124,821,125,820,120,855,119"/>
-<area shape="rect" id="Node000007" href="$main_8cpp.html#a067b67c856af5452506085e83cdb2b01" title=" " alt="" coords="462,56,571,82"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="630,72,571,72,571,66,630,66"/>
-<area shape="rect" id="Node000008" href="$main_8cpp.html#a23e7afe154bda4f1d2e44818ed09843e" title=" " alt="" coords="241,56,395,82"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="446,72,396,72,396,66,446,66"/>
-<area shape="rect" id="Node000009" href="$main_8cpp.html#a3e32a397e7564d7bbd024686c107ccf1" title="Load configuration file." alt="" coords="107,56,193,82"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="225,72,193,72,193,66,225,66"/>
-<area shape="rect" id="Node000010" href="$main_8cpp.html#afe461d27b9c48d5921c00d521181f12f" title="Main Loop." alt="" coords="9,7,55,32"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="102,52,54,31,56,26,104,47"/>
-<area shape="rect" id="Node000011" href="$main_8cpp.html#a4fc01d736fe50cf5b977f755b675f11d" title="Arduino Setup." alt="" coords="5,56,59,82"/>
-<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="91,72,59,72,59,66,91,66"/>
-<area shape="rect" id="Node000014" href="$classfsm___wi_fi__state___connecting_using_defaults.html#a312d128379e2c56f6f4d6619d64c1988" title=" " alt="" coords="876,310,1061,350"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="1100,310,1062,317,1061,312,1099,305"/>
-<area shape="poly" id="edge16_Node000013_Node000017" title=" " alt="" coords="1141,265,1066,235,1032,223,1033,218,1068,230,1143,260"/>
-<area shape="poly" id="edge17_Node000013_Node000018" title=" " alt="" coords="1139,318,1117,330,1093,347,1069,364,1040,377,1038,372,1066,360,1090,343,1114,325,1136,314"/>
-<area shape="rect" id="Node000019" href="$classfsm___wi_fi__state___connecting_using_defaults.html#a1add8feff5b4e42832629d6993c09a96" title=" " alt="" coords="876,244,1061,285"/>
-<area shape="poly" id="edge18_Node000013_Node000019" title=" " alt="" coords="1100,281,1061,277,1062,271,1100,275"/>
-<area shape="rect" id="Node000015" href="$classfsm___wi_fi__state___connecting_using_config.html#ad48a3649d60e18e369a0a2c499fa3613" title=" " alt="" coords="638,310,822,350"/>
-<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="861,333,823,333,823,328,861,328"/>
-<area shape="rect" id="Node000016" href="$classfsm___wi_fi__state___boot.html#a8063e8f2dff740f938a920e287b68709" title=" " alt="" coords="443,310,590,350"/>
-<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="622,333,590,333,590,328,622,328"/>
-<area shape="rect" id="Node000024" href="$classc___wi_fi_driver.html#a45f9635bbd7c4978e9ed82995c1b96d1" title=" " alt="" coords="907,5,1030,31"/>
-<area shape="poly" id="edge25_Node000023_Node000024" title=" " alt="" coords="1127,54,1030,33,1031,28,1128,48"/>
-<area shape="rect" id="Node000026" href="$classc___wi_fi_driver.html#ad3d3065d874d5ff8e97a60f08d9eebb5" title=" " alt="" coords="878,55,1059,80"/>
-<area shape="poly" id="edge28_Node000023_Node000026" title=" " alt="" coords="1127,70,1060,70,1060,65,1127,65"/>
-<area shape="rect" id="Node000025" href="$classc___network_mgr.html#a1a7aa80b325ff6d1610ba4ea775724bf" title="&lt; Called from loop()" alt="" coords="251,5,385,31"/>
-<area shape="poly" id="edge26_Node000024_Node000025" title=" " alt="" coords="891,21,386,21,386,16,891,16"/>
-<area shape="poly" id="edge27_Node000025_Node000010" title=" " alt="" coords="235,21,55,22,55,17,235,16"/>
-<area shape="poly" id="edge29_Node000026_Node000006" title=" " alt="" coords="862,71,815,71,815,66,862,65"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="1129,192,1275,233"/>
+<area shape="rect" id="Node000002" href="$classc___wi_fi_driver.html#a5fc136e1477e80d6f3dd4646fcf5ed30" title="&lt; Start up the driver and put it into a safe mode" alt="" coords="901,143,1076,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1113,192,1039,172,1040,166,1114,187"/>
+<area shape="rect" id="Node000003" href="$classfsm___wi_fi__state___connection_failed.html#a721084d33603f03e8be94782e050c08a" title=" " alt="" coords="897,192,1081,233"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1113,216,1081,216,1081,210,1113,210"/>
+<area shape="rect" id="Node000015" href="$classc___wi_fi_driver.html#a73ac32c8db2b76fe03893dde2a2ad134" title=" " alt="" coords="924,416,1054,442"/>
+<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="1172,246,1005,417,1001,414,1168,242"/>
+<area shape="rect" id="Node000004" href="$classc___wi_fi_driver.html#a282b20cd06da439d8fcf1890b2e75361" title=" " alt="" coords="686,5,827,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="897,185,895,183,881,166,874,149,870,116,866,84,859,68,847,52,818,34,821,29,850,48,864,65,871,82,875,115,879,147,886,163,899,179,901,181"/>
+<area shape="rect" id="Node000005" href="$classfsm___wi_fi__state___connecting_as_a_p.html#a48bc936460962e4d9e163a67d7f4a49c" title=" " alt="" coords="664,106,849,146"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="912,189,896,183,809,150,811,145,898,178,914,184"/>
+<area shape="rect" id="Node000009" href="$classfsm___wi_fi__state___connected_to_sta.html#aa53957a3d45167be9dc596cfffc3f4be" title=" " alt="" coords="434,8,615,49"/>
+<area shape="poly" id="edge12_Node000003_Node000009" title=" " alt="" coords="899,186,895,183,878,160,871,137,864,116,847,96,807,78,749,63,615,41,616,36,750,58,809,73,850,92,869,113,876,136,882,158,899,179,902,182"/>
+<area shape="rect" id="Node000010" href="$classfsm___wi_fi__state___connected_to_sta.html#a5d7d67f31b4bb74acea5d8018efdd77a" title=" " alt="" coords="434,204,615,245"/>
+<area shape="poly" id="edge13_Node000003_Node000010" title=" " alt="" coords="881,210,776,209,664,211,616,216,615,210,664,206,776,203,881,205"/>
+<area shape="rect" id="Node000012" href="$classfsm___wi_fi__state___connected_to_a_p.html#a991ed1f90951f5540f7accbb89bb048b" title=" " alt="" coords="666,220,847,261"/>
+<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="881,228,848,233,848,227,881,223"/>
+<area shape="rect" id="Node000013" href="$classfsm___wi_fi__state___connecting_as_a_p.html#abfa70db6d7a2dedf0c0fe1f87f679f63" title=" " alt="" coords="664,286,849,326"/>
+<area shape="poly" id="edge14_Node000003_Node000013" title=" " alt="" coords="928,242,850,275,817,288,815,283,848,270,926,237"/>
+<area shape="rect" id="Node000014" href="$classfsm___wi_fi__state___roaming.html#a3d3dcbc70a27ef074a2514e657162b58" title=" " alt="" coords="671,351,842,392"/>
+<area shape="poly" id="edge15_Node000003_Node000014" title=" " alt="" coords="961,247,912,294,850,340,825,353,823,348,847,336,908,290,957,243"/>
+<area shape="rect" id="Node000006" href="$classfsm___wi_fi__state___connecting_using_defaults.html#a312d128379e2c56f6f4d6619d64c1988" title=" " alt="" coords="432,74,616,114"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="648,114,617,110,617,104,649,109"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="689,102,663,90,615,65,585,52,587,47,617,60,666,85,691,97"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="691,155,666,167,617,194,588,206,586,201,615,189,663,162,689,151"/>
+<area shape="rect" id="Node000011" href="$classfsm___wi_fi__state___connecting_using_defaults.html#a1add8feff5b4e42832629d6993c09a96" title=" " alt="" coords="432,139,616,180"/>
+<area shape="poly" id="edge10_Node000005_Node000011" title=" " alt="" coords="649,144,617,149,617,144,648,139"/>
+<area shape="rect" id="Node000007" href="$classfsm___wi_fi__state___connecting_using_config.html#ad48a3649d60e18e369a0a2c499fa3613" title=" " alt="" coords="200,74,384,114"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="416,97,385,97,385,92,416,92"/>
+<area shape="rect" id="Node000008" href="$classfsm___wi_fi__state___boot.html#a8063e8f2dff740f938a920e287b68709" title=" " alt="" coords="5,74,152,114"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="184,97,152,97,152,92,184,92"/>
+<area shape="rect" id="Node000016" href="$classc___wi_fi_driver.html#a45f9635bbd7c4978e9ed82995c1b96d1" title=" " alt="" coords="695,416,818,442"/>
+<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="909,432,819,432,819,426,909,426"/>
+<area shape="rect" id="Node000017" href="$classc___wi_fi_driver.html#ad3d3065d874d5ff8e97a60f08d9eebb5" title=" " alt="" coords="666,465,847,491"/>
+<area shape="poly" id="edge18_Node000015_Node000017" title=" " alt="" coords="910,448,821,467,820,462,909,443"/>
 </map>

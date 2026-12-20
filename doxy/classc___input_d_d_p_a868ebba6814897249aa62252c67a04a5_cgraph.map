@@ -6,9 +6,11 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="431,59,561,32,562,37,432,65"/>
 <area shape="rect" id="Node000004" href="$classc___input_mgr.html#ac50551f90f209dbaa2b476a20b524b71" title=" " alt="" coords="558,55,726,96"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="480,73,543,73,543,78,480,78"/>
-<area shape="rect" id="Node000006" href="$classc___output_mgr.html#abe0292b6380f75279c4758c2b2e4e465" title=" " alt="" coords="539,144,745,170"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="413,86,582,137,580,142,412,91"/>
+<area shape="rect" id="Node000007" href="$classc___output_mgr.html#abe0292b6380f75279c4758c2b2e4e465" title=" " alt="" coords="539,144,745,170"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="413,86,582,137,580,142,412,91"/>
 <area shape="rect" id="Node000005" href="$class_fast_timer.html#a775ab52aa49e9a1f7092eefcbdbd673e" title="&lt; Start the module" alt="" coords="805,63,953,88"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="726,73,790,73,790,78,726,78"/>
-<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="603,145,595,135,600,126,616,119,642,117,671,120,686,127,684,132,670,125,642,123,617,125,603,129,601,135,607,142"/>
+<area shape="rect" id="Node000006" href="$class_fast_timer.html#ab54822425dccad41d5f948f1075f7323" title=" " alt="" coords="1001,63,1177,88"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="953,73,985,73,985,78,953,78"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="603,145,595,135,600,126,616,119,642,117,671,120,686,127,684,132,670,125,642,123,617,125,603,129,601,135,607,142"/>
 </map>

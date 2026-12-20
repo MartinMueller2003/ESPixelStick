@@ -33,5 +33,6 @@ var main_8cpp =
     [ "lastUpdate", "main_8cpp.html#a86a3ab105f11d2513678f38ea4e5ac1e", null ],
     [ "NotRebootingValue", "main_8cpp.html#a46e452f7ab425f93a94b6dc1d2d43998", null ],
     [ "RebootCount", "main_8cpp.html#a7876ec0ea2b6d345c51ff1afd96a5086", null ],
-    [ "ResetWiFi", "main_8cpp.html#a71cd754e8f1472f27fc5b805dfcb4251", null ]
+    [ "ResetWiFi", "main_8cpp.html#a71cd754e8f1472f27fc5b805dfcb4251", null ],
+    [ "TickTimer", "main_8cpp.html#a2fc2a9d58b04c582a4e8579ad638033d", null ]
 ];

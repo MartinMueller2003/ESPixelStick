@@ -26,6 +26,6 @@ var searchData=
   ['disconnectreasons_23',['DisconnectReasons',['../_input_m_q_t_t_8cpp.html#a0d8fd104c9a1cd15b25dc3dd48ea8789',1,'InputMQTT.cpp']]],
   ['driverid_24',['DriverId',['../struct_driver_info__t.html#a5e768cd431939d79a55835456a14f385',1,'DriverInfo_t::DriverId'],['../structc___input_mgr_1_1_driver_info__t.html#a1f45a367b0aa71fbebe813c0121e75f0',1,'c_InputMgr::DriverInfo_t::DriverId']]],
   ['driverinuse_25',['DriverInUse',['../structc___input_mgr_1_1_driver_info__t.html#a14765d7fa7e8464a52291058a491f45a',1,'c_InputMgr::DriverInfo_t']]],
-  ['durationms_26',['DurationMS',['../class_fast_timer.html#a2d26dbf18a49e2e148c2bf55222e9d95',1,'FastTimer']]],
+  ['durationms_26',['DurationMS',['../class_fast_timer.html#a1c68f96b5e63282cace10a79f7ef730b',1,'FastTimer']]],
   ['durationtimer_27',['durationtimer',['../structc___input_effect_engine_1_1_flash_info__t.html#aa63e048acc200fc2950a8bc99e879ce6',1,'c_InputEffectEngine::FlashInfo_t']]]
 ];

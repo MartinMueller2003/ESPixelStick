@@ -22,13 +22,13 @@
 <area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="108,303,127,333,156,372,194,411,239,441,300,464,365,477,430,483,489,483,489,488,429,488,364,483,299,469,236,446,191,415,152,375,123,336,104,306"/>
 <area shape="rect" id="Node000017" href="$class_fast_timer.html#a775ab52aa49e9a1f7092eefcbdbd673e" title="&lt; Start the module" alt="" coords="265,507,412,532"/>
 <area shape="poly" id="edge20_Node000001_Node000017" title=" " alt="" coords="107,304,125,340,153,389,192,441,239,485,262,498,259,503,236,490,188,444,149,392,120,342,102,306"/>
-<area shape="rect" id="Node000018" href="$class_e_f_update.html#a85d676640a316f0129c5275e0514bbbc" title=" " alt="" coords="238,556,439,582"/>
-<area shape="poly" id="edge21_Node000001_Node000018" title=" " alt="" coords="104,304,118,350,144,415,184,484,210,516,239,543,244,546,241,550,236,547,206,519,180,487,139,417,113,351,99,305"/>
-<area shape="rect" id="Node000004" href="$classc___output_mgr.html#a9aa129dd6077ad48f807aaab43f67c52" title="Get the size (in intensities) of the buffer into which the E1.31 handler will stuff data." alt="" coords="487,19,700,44"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="422,53,483,44,483,50,422,58"/>
-<area shape="rect" id="Node000005" href="$classc___output_mgr.html#abe0292b6380f75279c4758c2b2e4e465" title=" " alt="" coords="490,92,697,118"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="422,77,487,87,486,92,422,82"/>
-<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="552,93,543,83,548,73,565,67,594,65,625,68,641,75,639,80,624,73,594,71,566,73,552,78,549,83,556,90"/>
+<area shape="rect" id="Node000019" href="$class_e_f_update.html#a85d676640a316f0129c5275e0514bbbc" title=" " alt="" coords="238,556,439,582"/>
+<area shape="poly" id="edge22_Node000001_Node000019" title=" " alt="" coords="104,304,118,350,144,415,184,484,210,516,239,543,244,546,241,550,236,547,206,519,180,487,139,417,113,351,99,305"/>
+<area shape="rect" id="Node000004" href="$classc___output_mgr.html#a9aa129dd6077ad48f807aaab43f67c52" title="Get the size (in intensities) of the buffer into which the E1.31 handler will stuff data." alt="" coords="487,80,700,106"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="422,73,472,78,471,83,422,78"/>
+<area shape="rect" id="Node000005" href="$classc___output_mgr.html#abe0292b6380f75279c4758c2b2e4e465" title=" " alt="" coords="490,31,697,56"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="422,57,475,52,475,57,422,62"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="552,32,543,22,548,12,565,6,594,4,625,7,641,14,639,19,624,12,594,9,566,11,552,16,549,21,556,28"/>
 <area shape="poly" id="edge14_Node000011_Node000009" title=" " alt="" coords="398,301,438,283,452,269,461,256,470,242,486,228,511,216,513,221,488,232,474,245,465,259,456,273,440,287,400,306"/>
 <area shape="rect" id="Node000012" href="$class_e_f_update.html#a4b0df00ea2edfd6e93ecdf9c1142832b" title=" " alt="" coords="508,242,680,282"/>
 <area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="401,301,491,281,493,286,402,306"/>
@@ -38,4 +38,6 @@
 <area shape="rect" id="Node000015" href="$main_8cpp.html#aee3a92a77acd81bd67090432b16e23a1" title=" " alt="" coords="531,405,656,431"/>
 <area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="394,416,515,416,515,421,394,421"/>
 <area shape="poly" id="edge18_Node000014_Node000016" title=" " alt="" coords="394,428,490,449,489,455,393,433"/>
+<area shape="rect" id="Node000018" href="$class_fast_timer.html#ab54822425dccad41d5f948f1075f7323" title=" " alt="" coords="506,520,682,546"/>
+<area shape="poly" id="edge21_Node000017_Node000018" title=" " alt="" coords="413,521,490,525,490,530,412,526"/>
 </map>

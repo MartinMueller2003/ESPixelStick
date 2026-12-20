@@ -56,8 +56,8 @@ var searchData=
   ['getstatusjson_53',['GetStatusJSON',['../classc___f_p_p_discovery.html#ad7458433d0f12998bff6aa34bcbfc501',1,'c_FPPDiscovery']]],
   ['getsyncoffsetms_54',['GetSyncOffsetMS',['../classc___input_f_p_p_remote.html#a6a886de7757f92e890fe1b64c8bfc660',1,'c_InputFPPRemote::GetSyncOffsetMS()'],['../classc___input_f_p_p_remote_play_item.html#a68f2dc3163ec0909d225ff6ca3fe1345',1,'c_InputFPPRemotePlayItem::GetSyncOffsetMS()']]],
   ['getsysinfojson_55',['GetSysInfoJSON',['../classc___f_p_p_discovery.html#a594a784472b1bef8549f84f54647b0ae',1,'c_FPPDiscovery']]],
-  ['gettimeremaining_56',['GetTimeRemaining',['../class_fast_timer.html#affbcc3e442511a075d4cb8c44bb76bd3',1,'FastTimer']]],
+  ['gettimeremaining_56',['GetTimeRemaining',['../class_fast_timer.html#accb7ed21719a0973c1b53188f73282e1',1,'FastTimer']]],
   ['gettriggerchannel_57',['GetTriggerChannel',['../classc___external_input.html#a94779c4dde6f732a7b231a168e812a7e',1,'c_ExternalInput']]],
-  ['getwifimacaddress_58',['GetWiFiMacAddress',['../classc___network_mgr.html#a9de53476d4d43c99516cb914e1979977',1,'c_NetworkMgr::GetWiFiMacAddress()'],['../classc___wi_fi_driver.html#a984e5ff44b8274a7a67c93992050e721',1,'c_WiFiDriver::GetWiFiMacAddress()']]],
+  ['getwifimacaddress_58',['GetWiFiMacAddress',['../classc___wi_fi_driver.html#a984e5ff44b8274a7a67c93992050e721',1,'c_WiFiDriver']]],
   ['give_59',['Give',['../classc___f_p_p_semaphore.html#a04d1a3bae8b2d90a9c98f71d4363edd1',1,'c_FPPSemaphore']]]
 ];

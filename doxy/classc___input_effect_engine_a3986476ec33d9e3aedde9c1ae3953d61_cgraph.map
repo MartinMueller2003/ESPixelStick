@@ -1,18 +1,22 @@
 <map id="c_InputEffectEngine::PollFlash" name="c_InputEffectEngine::PollFlash">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,76,142,117"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,72,142,113"/>
 <area shape="rect" id="Node000002" href="$class_fast_timer.html#acd3946e3c51632727ad0a4eef47563e7" title=" " alt="" coords="190,5,349,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,73,189,40,205,34,207,39,191,45,116,78"/>
-<area shape="rect" id="Node000003" href="$class_fast_timer.html#a405ba0c8e0b6b111326da0e5588342b1" title=" " alt="" coords="200,55,339,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="141,84,184,78,184,83,142,89"/>
-<area shape="rect" id="Node000004" href="$classc___input_effect_engine.html#af6c8141b2b5d63e69151cb0f07fe9281" title=" " alt="" coords="201,104,338,145"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="142,104,186,110,186,116,141,109"/>
-<area shape="rect" id="Node000008" href="$class_fast_timer.html#a775ab52aa49e9a1f7092eefcbdbd673e" title="&lt; Start the module" alt="" coords="196,169,343,195"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="112,115,191,154,209,161,207,166,189,159,110,120"/>
-<area shape="rect" id="Node000005" href="$classc___input_effect_engine.html#aff4693217ee5e68868068613b318a281" title=" " alt="" coords="397,104,533,145"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="338,122,382,122,382,128,338,128"/>
-<area shape="rect" id="Node000006" href="$classc___input_effect_engine.html#a4faf62f24ce641ec7999f5e246eb458c" title=" " alt="" coords="581,104,718,145"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="534,122,566,122,566,128,534,128"/>
-<area shape="rect" id="Node000007" href="$classc___output_mgr.html#abe0292b6380f75279c4758c2b2e4e465" title=" " alt="" coords="766,112,972,138"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="718,122,750,122,750,128,718,128"/>
-<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="832,113,825,103,829,94,844,87,869,85,896,88,909,95,907,100,894,93,869,91,846,93,833,97,830,103,837,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,69,189,40,206,34,208,39,191,45,120,74"/>
+<area shape="rect" id="Node000004" href="$class_fast_timer.html#a405ba0c8e0b6b111326da0e5588342b1" title=" " alt="" coords="200,55,339,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="142,81,184,76,184,81,142,87"/>
+<area shape="rect" id="Node000005" href="$classc___input_effect_engine.html#af6c8141b2b5d63e69151cb0f07fe9281" title=" " alt="" coords="201,154,338,194"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="124,111,191,140,204,145,202,150,189,145,122,116"/>
+<area shape="rect" id="Node000009" href="$class_fast_timer.html#a775ab52aa49e9a1f7092eefcbdbd673e" title="&lt; Start the module" alt="" coords="196,104,343,130"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="142,99,181,103,180,109,142,104"/>
+<area shape="rect" id="Node000003" href="$class_fast_timer.html#ab54822425dccad41d5f948f1075f7323" title=" " alt="" coords="397,55,573,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="330,29,411,48,410,53,328,34"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="339,65,382,65,382,70,339,70"/>
+<area shape="rect" id="Node000006" href="$classc___input_effect_engine.html#aff4693217ee5e68868068613b318a281" title=" " alt="" coords="417,154,553,194"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="338,172,401,172,401,177,338,177"/>
+<area shape="rect" id="Node000007" href="$classc___input_effect_engine.html#a4faf62f24ce641ec7999f5e246eb458c" title=" " alt="" coords="621,154,758,194"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="554,172,606,172,606,177,554,177"/>
+<area shape="rect" id="Node000008" href="$classc___output_mgr.html#abe0292b6380f75279c4758c2b2e4e465" title=" " alt="" coords="806,161,1012,187"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="758,172,790,172,790,177,758,177"/>
+<area shape="poly" id="edge9_Node000008_Node000008" title=" " alt="" coords="872,163,865,153,869,143,884,137,909,135,936,137,949,144,947,149,934,142,909,140,886,142,873,147,870,152,877,159"/>
+<area shape="poly" id="edge11_Node000009_Node000003" title=" " alt="" coords="328,101,410,82,411,87,330,106"/>
 </map>

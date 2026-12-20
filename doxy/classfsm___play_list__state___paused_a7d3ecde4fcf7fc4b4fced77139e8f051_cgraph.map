@@ -1,9 +1,12 @@
 <map id="fsm_PlayList_state_Paused::GetStatus" name="fsm_PlayList_state_Paused::GetStatus">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,27,143,68"/>
-<area shape="rect" id="Node000002" href="$class_fast_timer.html#affbcc3e442511a075d4cb8c44bb76bd3" title=" " alt="" coords="203,5,400,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,36,187,30,188,36,143,41"/>
-<area shape="rect" id="Node000004" href="$_safer_string_conversion_8hpp.html#aeab01c8a84641e02d18990accf788d9f" title=" " alt="" coords="191,55,412,96"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="143,53,175,57,175,63,142,59"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,52,143,93"/>
+<area shape="rect" id="Node000002" href="$class_fast_timer.html#accb7ed21719a0973c1b53188f73282e1" title=" " alt="" coords="203,31,400,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,61,187,56,188,61,143,67"/>
+<area shape="rect" id="Node000005" href="$_safer_string_conversion_8hpp.html#aeab01c8a84641e02d18990accf788d9f" title=" " alt="" coords="191,80,412,121"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="143,79,175,83,175,88,142,84"/>
 <area shape="rect" id="Node000003" href="$class_fast_timer.html#a405ba0c8e0b6b111326da0e5588342b1" title=" " alt="" coords="460,5,599,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="400,16,444,16,444,21,400,21"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="400,30,444,25,444,30,401,35"/>
+<area shape="rect" id="Node000004" href="$class_fast_timer.html#ab54822425dccad41d5f948f1075f7323" title=" " alt="" coords="647,31,824,56"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="401,41,632,41,632,46,401,46"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="600,24,632,28,631,33,599,29"/>
 </map>

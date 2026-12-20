@@ -9,12 +9,10 @@ var classc___network_mgr =
     [ "GetHostname", "classc___network_mgr.html#a1aec189a4006416d95097292a5be5610", null ],
     [ "GetlocalIP", "classc___network_mgr.html#a501393baa790344757bd736270dfe359", null ],
     [ "GetStatus", "classc___network_mgr.html#a4a178526bb8b689b1ef9ba56ad85198c", null ],
-    [ "GetWiFiMacAddress", "classc___network_mgr.html#a9de53476d4d43c99516cb914e1979977", null ],
     [ "IsConnected", "classc___network_mgr.html#adb2bfe0b52822c8b9936696d9d03031d", null ],
     [ "Poll", "classc___network_mgr.html#a1a7aa80b325ff6d1610ba4ea775724bf", null ],
     [ "SetConfig", "classc___network_mgr.html#a50d97dec317ecb4cc9a308b5e0aadf2d", null ],
     [ "SetEthernetIsConnected", "classc___network_mgr.html#aa9d587432312a58a8d98b5b0a75796fb", null ],
-    [ "SetPrimaryInputIsActive", "classc___network_mgr.html#acebf4b5d9916edd55b889374a272a228", null ],
     [ "SetWiFiEnable", "classc___network_mgr.html#a734bce5d4408855944972ff28b13569a", null ],
     [ "SetWiFiIsConnected", "classc___network_mgr.html#a21de268df9b77ee26f74ae4712537c21", null ],
     [ "UpdateMdns", "classc___network_mgr.html#a4f2bed5aa8b01c9e0471116176e44f2a", null ],
@@ -24,6 +22,5 @@ var classc___network_mgr =
     [ "hostname", "classc___network_mgr.html#a74dcaab71bd78aee245b11edeca5e94b", null ],
     [ "IsEthernetConnected", "classc___network_mgr.html#ae1a8444f74f55c16a6c8dbc06f0e0e36", null ],
     [ "IsWiFiConnected", "classc___network_mgr.html#af41d0340052a1955ae543829dbd2ba88", null ],
-    [ "PreviousState", "classc___network_mgr.html#ad0481bf9efb052bc76c239c6f6b90c54", null ],
-    [ "WiFiDriver", "classc___network_mgr.html#aa10ed0ae6b19ee3c4859b41e57d5ec8f", null ]
+    [ "PreviousState", "classc___network_mgr.html#ad0481bf9efb052bc76c239c6f6b90c54", null ]
 ];
