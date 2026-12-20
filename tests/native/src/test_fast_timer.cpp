@@ -103,6 +103,18 @@ void testFastTimerContinuousMissedPeriods()
     TEST_ASSERT_EQUAL_UINT64(50U, timer.GetTimeRemaining());
 }
 
+void testFastTimerUpdateRuntimeUsesCriticalSection()
+{
+    FastTimerTestPort::reset();
+    TestMillis = 2000U;
+
+    FastTimer timer;
+    timer.UpdateRuntime();
+
+    TEST_ASSERT_EQUAL_UINT32(1U, FastTimerTestPort::enterCount());
+    TEST_ASSERT_EQUAL_UINT32(1U, FastTimerTestPort::exitCount());
+}
+
 void testFastTimerUpdateRuntimeSourceContract()
 {
     const std::string header = readSrcProjectFile("include/FastTimer.hpp");
@@ -110,7 +122,9 @@ void testFastTimerUpdateRuntimeSourceContract()
     TEST_ASSERT_TRUE(srcFileContainsAll(header,
         {"uint64_t    GetTimeRemaining", "void        UpdateRuntime"}));
     TEST_ASSERT_TRUE(srcFileContainsAll(source,
-        {"FastTimer::UpdateRuntime", "UINT32_MAX", "millis()"}));
+        {"FastTimer::UpdateRuntime", "UINT32_MAX", "millis()",
+         "TakeProtection", "ReleaseProtection", "FastTimerSpinLock",
+         "portENTER_CRITICAL", "portEXIT_CRITICAL", "InterruptLock"}));
 }
 
 void testFastTimerSourceContract()
@@ -134,6 +148,7 @@ int main()
     RUN_TEST(testFastTimerCancel);
     RUN_TEST(testFastTimer32BitWrap);
     RUN_TEST(testFastTimerContinuousMissedPeriods);
+    RUN_TEST(testFastTimerUpdateRuntimeUsesCriticalSection);
     RUN_TEST(testFastTimerUpdateRuntimeSourceContract);
     RUN_TEST(testFastTimerSourceContract);
     RUN_TEST(test_FastTimer_CompleteFunctionContract);
