@@ -19,6 +19,20 @@
 
 #include "FastTimer.hpp"
 
+#ifdef ARDUINO_ARCH_ESP32
+    #include "freertos/FreeRTOS.h"
+    #include "freertos/task.h"
+
+    static portMUX_TYPE FastTimerSpinLock = portMUX_INITIALIZER_UNLOCKED;
+    #define TakeProtection portENTER_CRITICAL(&FastTimerSpinLock)
+    #define ReleaseProtection portEXIT_CRITICAL(&FastTimerSpinLock)
+#else
+    #include <interrupts.h>
+
+    #define TakeProtection esp8266::InterruptLock lock
+    #define ReleaseProtection
+#endif // def ARDUINO_ARCH_ESP32
+
 static uint64_t LastReadingMS = 0;
 static uint64_t CurrentRuntimeMS = 0;
 
@@ -108,6 +122,10 @@ uint64_t FastTimer::GetTimeRemaining()
 //-----------------------------------------------------------------------------
 void FastTimer::UpdateRuntime()
 {
+    // DEBUG_START;
+
+    TakeProtection;
+
     uint64_t now = uint64_t(millis());
     uint64_t Delta = 0;
 
@@ -128,4 +146,7 @@ void FastTimer::UpdateRuntime()
     CurrentRuntimeMS += Delta;
     LastReadingMS = now;
 
+    ReleaseProtection;
+
+    // DEBUG_END;
 } // UpdateRuntime
