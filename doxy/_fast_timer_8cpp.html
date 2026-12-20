@@ -98,19 +98,23 @@ $(function(){initNavTree('_fast_timer_8cpp.html',''); initResizable(true); });
 
 <div class="header">
   <div class="summary">
+<a href="#define-members">Macros</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">FastTimer.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="_fast_timer_8hpp_source.html">FastTimer.hpp</a>&quot;</code><br />
+<code>#include &lt;interrupts.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for FastTimer.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="_fast_timer_8cpp__incl.png" border="0" usemap="#a_2github_2workspace_2src_2_fast_timer_8cpp" alt=""/></div>
 <map name="a_2github_2workspace_2src_2_fast_timer_8cpp" id="a_2github_2workspace_2src_2_fast_timer_8cpp">
-<area shape="rect" title=" " alt="" coords="282,5,431,46"/>
+<area shape="rect" title=" " alt="" coords="341,5,490,46"/>
 <area shape="rect" href="_fast_timer_8hpp.html" title=" " alt="" coords="305,94,409,120"/>
-<area shape="poly" title=" " alt="" coords="359,46,359,78,354,78,354,46"/>
+<area shape="poly" title=" " alt="" coords="403,48,377,83,373,80,399,45"/>
+<area shape="rect" title=" " alt="" coords="433,94,518,120"/>
+<area shape="poly" title=" " alt="" coords="432,45,459,80,455,83,428,48"/>
 <area shape="rect" href="_e_s_pixel_stick_8h.html" title=" " alt="" coords="304,168,410,193"/>
 <area shape="poly" title=" " alt="" coords="353,120,351,152,345,152,347,120"/>
 <area shape="poly" title=" " alt="" coords="361,167,363,135,368,135,366,167"/>
@@ -134,6 +138,13 @@ Include dependency graph for FastTimer.cpp:</div>
 </map>
 </div>
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:aca69490168c67a169ec20e14f7c72857" id="r_aca69490168c67a169ec20e14f7c72857"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca69490168c67a169ec20e14f7c72857">TakeProtection</a>&#160;&#160;&#160;esp8266::InterruptLock lock</td></tr>
+<tr class="separator:aca69490168c67a169ec20e14f7c72857"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a2f023bc6f57cb31b8be18b45698da1" id="r_a4a2f023bc6f57cb31b8be18b45698da1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a2f023bc6f57cb31b8be18b45698da1">ReleaseProtection</a></td></tr>
+<tr class="separator:a4a2f023bc6f57cb31b8be18b45698da1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a5d36d3a08d51829b255d9656bb05f025" id="r_a5d36d3a08d51829b255d9656bb05f025"><td class="memItemLeft" align="right" valign="top">static uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d36d3a08d51829b255d9656bb05f025">LastReadingMS</a> = 0</td></tr>
@@ -141,6 +152,35 @@ Variables</h2></td></tr>
 <tr class="memitem:ac8d629d63c1da787ee2f120a0cf0d453" id="r_ac8d629d63c1da787ee2f120a0cf0d453"><td class="memItemLeft" align="right" valign="top">static uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8d629d63c1da787ee2f120a0cf0d453">CurrentRuntimeMS</a> = 0</td></tr>
 <tr class="separator:ac8d629d63c1da787ee2f120a0cf0d453"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="a4a2f023bc6f57cb31b8be18b45698da1" name="a4a2f023bc6f57cb31b8be18b45698da1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a2f023bc6f57cb31b8be18b45698da1">&#9670;&#160;</a></span>ReleaseProtection</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ReleaseProtection</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aca69490168c67a169ec20e14f7c72857" name="aca69490168c67a169ec20e14f7c72857"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca69490168c67a169ec20e14f7c72857">&#9670;&#160;</a></span>TakeProtection</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TakeProtection&#160;&#160;&#160;esp8266::InterruptLock lock</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Variable Documentation</h2>
 <a id="ac8d629d63c1da787ee2f120a0cf0d453" name="ac8d629d63c1da787ee2f120a0cf0d453"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac8d629d63c1da787ee2f120a0cf0d453">&#9670;&#160;</a></span>CurrentRuntimeMS</h2>

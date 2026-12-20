@@ -1,5 +1,7 @@
 var NAVTREEINDEX8 =
 {
+"_g_p_i_o___defs___e_s_p32_s3___devkit_c_8hpp.html#a412688b6020bceb2940c433f7924f79e":[1,0,0,3,44,0],
+"_g_p_i_o___defs___e_s_p32_s3___devkit_c_8hpp.html#a463bb7058b8a5724a1b0ac3a700edb45":[1,0,0,3,44,18],
 "_g_p_i_o___defs___e_s_p32_s3___devkit_c_8hpp.html#a4cc131f118cd012226ab3667cd2cbb6b":[1,0,0,3,44,12],
 "_g_p_i_o___defs___e_s_p32_s3___devkit_c_8hpp.html#a52141ff03bfb24abc29ac1916a6a9b06":[1,0,0,3,44,16],
 "_g_p_i_o___defs___e_s_p32_s3___devkit_c_8hpp.html#a6566dcd940899ee7eafce954ae14e683":[1,0,0,3,44,13],
@@ -247,7 +249,5 @@ var NAVTREEINDEX8 =
 "_network_mgr_8hpp_source.html":[1,0,0,1,2],
 "_output_a_p_a102_8cpp.html":[1,0,1,2,0],
 "_output_a_p_a102_8hpp.html":[1,0,0,2,0],
-"_output_a_p_a102_8hpp_source.html":[1,0,0,2,0],
-"_output_a_p_a102_spi_8cpp.html":[1,0,1,2,1],
-"_output_a_p_a102_spi_8hpp.html":[1,0,0,2,1]
+"_output_a_p_a102_8hpp_source.html":[1,0,0,2,0]
 };

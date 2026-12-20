@@ -1,13 +1,8 @@
 var searchData=
 [
-  ['web_5frequest_5fmin_5ffree_5fheap_0',['WEB_REQUEST_MIN_FREE_HEAP',['../_web_mgr_8cpp.html#a5ef5f7e1f5774c687d0d71cb430178c0',1,'WebMgr.cpp']]],
-  ['wifi_5fap_5fscan_5ftimeout_5fms_1',['WIFI_AP_SCAN_TIMEOUT_MS',['../_wi_fi_driver_8hpp.html#a8c9914a5438ddb73e263f300345ef341',1,'WiFiDriver.hpp']]],
-  ['wifi_5froam_5fenabled_2',['WIFI_ROAM_ENABLED',['../_wi_fi_driver_8hpp.html#a964dc8b2f3ab18c82c5c3af12dc9cb15',1,'WiFiDriver.hpp']]],
-  ['wifi_5froam_5fgive_5fup_5fscans_3',['WIFI_ROAM_GIVE_UP_SCANS',['../_wi_fi_driver_8hpp.html#a6515e0bad79141dec022aba3baf3e672',1,'WiFiDriver.hpp']]],
-  ['wifi_5froam_5fmax_5fretry_5ftime_5fms_4',['WIFI_ROAM_MAX_RETRY_TIME_MS',['../_wi_fi_driver_8hpp.html#a1fc699844b4dbb06205fd715442a0091',1,'WiFiDriver.hpp']]],
-  ['wifi_5froam_5fmin_5fimprovement_5',['WIFI_ROAM_MIN_IMPROVEMENT',['../_wi_fi_driver_8hpp.html#a5c12d4f26e5b30166199c16975757ddc',1,'WiFiDriver.hpp']]],
-  ['wifi_5froam_5fretry_5ftime_5fms_6',['WIFI_ROAM_RETRY_TIME_MS',['../_wi_fi_driver_8hpp.html#a57d4443da0e886ae030c6b06fc703b78',1,'WiFiDriver.hpp']]],
-  ['wifi_5froam_5frssi_5fthreshold_7',['WIFI_ROAM_RSSI_THRESHOLD',['../_wi_fi_driver_8hpp.html#a8b1220078f522bbcd187b7f6a78aa9d4',1,'WiFiDriver.hpp']]],
-  ['wifi_5froam_5fsettle_5ftime_5fms_8',['WIFI_ROAM_SETTLE_TIME_MS',['../_wi_fi_driver_8hpp.html#acb7f7b923a529d6b1d9e260985bece78',1,'WiFiDriver.hpp']]],
-  ['wifi_5froam_5fweak_5fpolls_9',['WIFI_ROAM_WEAK_POLLS',['../_wi_fi_driver_8hpp.html#ae30074f6cdf7ce0af708ca4078911a69',1,'WiFiDriver.hpp']]]
+  ['u_5fspiffs_0',['U_SPIFFS',['../_e_f_update_8cpp.html#afb25ebf866d31d30e35e796cdea072da',1,'EFUpdate.cpp']]],
+  ['upload_5fkeep_5fplaying_5fmin_5fbytes_1',['UPLOAD_KEEP_PLAYING_MIN_BYTES',['../_file_mgr_8cpp.html#adf9dd9e47159cc23a7d3c7baf05029ac',1,'FileMgr.cpp']]],
+  ['upload_5fkeep_5fplaying_5fmin_5fheap_2',['UPLOAD_KEEP_PLAYING_MIN_HEAP',['../_file_mgr_8cpp.html#a0873a009c4ab28ed21cd8b8b9202006f',1,'FileMgr.cpp']]],
+  ['upload_5ftail_5fmax_5fbytes_3',['UPLOAD_TAIL_MAX_BYTES',['../_file_mgr_8cpp.html#aeafd8fdcb32568f35417b097e7286b22',1,'FileMgr.cpp']]],
+  ['use_5fmiso_5fpullup_4',['USE_MISO_PULLUP',['../_g_p_i_o___defs___e_s_p32___t_t_g_o___t8_8hpp.html#a9781b9899e299551a92f968cfcf68004',1,'GPIO_Defs_ESP32_TTGO_T8.hpp']]]
 ];
