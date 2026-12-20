@@ -27,7 +27,9 @@
 #elif defined(ARDUINO_ARCH_ESP32)
 #   include <AsyncTCP.h>
 #   include <AsyncUDP.h>
+#ifndef WIFI_NOT_SUPPORTED
 #   include <WiFi.h>
+#endif // ndef WIFI_NOT_SUPPORTED
 #   include "esp_heap_caps.h"
 #else
 #	error "Unsupported CPU type"

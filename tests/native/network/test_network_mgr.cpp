@@ -132,6 +132,22 @@ void testNetworkMgrSourceContract()
          "c_NetworkMgr::SetEthernetIsConnected", "c_NetworkMgr::UpdateMdns"}));
 }
 
+void testEthernetOnlyNetworkSourceContract()
+{
+    const std::string source =
+        readNetworkProjectFile("src/network/NetworkMgr.cpp");
+    const std::string header =
+        readNetworkProjectFile("include/network/NetworkMgr.hpp");
+
+    TEST_ASSERT_TRUE(networkFileContainsAll(source,
+        {"#ifdef SUPPORT_WIFI", "#ifdef SUPPORT_ETHERNET",
+         "EthernetDriver.Begin", "EthernetDriver.GetIpAddress",
+         "IPAddress(INADDR_NONE)"}));
+    TEST_ASSERT_TRUE(networkFileContainsAll(header,
+        {"#ifdef SUPPORT_WIFI", "#endif // def SUPPORT_WIFI",
+         "c_EthernetDriver EthernetDriver"}));
+}
+
 int main()
 {
     UNITY_BEGIN();
@@ -140,6 +156,7 @@ int main()
     RUN_TEST(testWifiEnablePolicy);
     RUN_TEST(testHostnameValidation);
     RUN_TEST(testNetworkMgrSourceContract);
+    RUN_TEST(testEthernetOnlyNetworkSourceContract);
     RUN_TEST(test_NetworkMgr_CompleteFunctionContract);
     RUN_TEST(test_NetworkMgr_EveryOperationContract);
     return UNITY_END();

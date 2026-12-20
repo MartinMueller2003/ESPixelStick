@@ -24,6 +24,33 @@ FUNCTION_PATTERN = re.compile(
 
 
 class NetworkMgrUnitCoverageTests(unittest.TestCase):
+    def test_ethernet_only_p4_contract_is_present(self):
+        platformio = (ROOT / "platformio.ini").read_text(encoding="utf-8")
+        esp_header = (ROOT / "include" / "ESPixelStick.h").read_text(
+            encoding="utf-8"
+        )
+        network_header = (
+            ROOT / "include" / "network" / "NetworkMgr.hpp"
+        ).read_text(encoding="utf-8")
+        network_source = (
+            ROOT / "src" / "network" / "NetworkMgr.cpp"
+        ).read_text(encoding="utf-8")
+        gpio_header = (
+            ROOT / "include" / "platforms" / "GPIO_Defs_ESP32_P4_ETH.hpp"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn("[env:esp32_p4_eth]", platformio)
+        self.assertIn("-D BOARD_ESP32_P4_ETH", platformio)
+        self.assertIn("-D WIFI_NOT_SUPPORTED", platformio)
+        self.assertIn("-include RiscVCompat.h", platformio)
+        self.assertIn("#ifndef WIFI_NOT_SUPPORTED", esp_header)
+        self.assertIn("define SUPPORT_WIFI", esp_header)
+        self.assertIn("#ifdef SUPPORT_WIFI", network_header)
+        self.assertIn("IPAddress(INADDR_NONE)", network_source)
+        self.assertIn("#endif // def SUPPORT_WIFI", network_source)
+        self.assertIn("eth_phy_type_t::ETH_PHY_TLK110", gpio_header)
+        self.assertIn("EMAC_CLK_EXT_IN", gpio_header)
+
     def test_every_network_source_has_one_test_file(self):
         sources = sorted(SOURCE_DIR.glob("*.cpp"))
         self.assertEqual(set(SOURCE_TEST_MAP), {source.name for source in sources})

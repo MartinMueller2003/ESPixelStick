@@ -48,6 +48,8 @@
 #include "service/SensorDS18B20.h"
 #endif // def SUPPORT_SENSOR_DS18B20
 
+#include "FastTimer.hpp"
+
 #ifdef ARDUINO_ARCH_ESP8266
 #include <Hash.h>
 extern "C"
@@ -117,6 +119,7 @@ bool     ConfigSaveNeeded = false;
 bool     BackupFlashToolConfig = false;
 
 uint32_t DiscardedRxData = 0;
+FastTimer TickTimer;
 
 /////////////////////////////////////////////////////////
 //
@@ -637,6 +640,9 @@ void loop()
     // DEBUG_V();
 
     WebMgr.Process ();
+
+    TickTimer.UpdateRuntime();
+    
     // DEBUG_V();
 
 #ifdef SUPPORT_BOOT_TRACE

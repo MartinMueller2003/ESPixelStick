@@ -18,6 +18,10 @@
 *
 */
 
+// FastTimer class for managing high-resolution timers
+// This utility assumes at least one call to any of its functions within
+// 49 days to avoid counter underflow
+
 #include "ESPixelStick.h"
 
 class FastTimer
@@ -26,16 +30,17 @@ public:
     FastTimer ();
     virtual ~FastTimer ();
 
-    void StartTimer (uint32_t DurationMS, bool continuous);
-    bool IsExpired();
-    void CancelTimer();
-    uint32_t GetTimeRemaining();
+    void        StartTimer (uint32_t DurationMS, bool continuous);
+    bool        IsExpired ();
+    void        CancelTimer ();
+    uint64_t    GetTimeRemaining ();
+    void        UpdateRuntime ();
 
 private:
+
     bool     Continuous = false;
-    uint32_t DurationMS = 0;
+    uint64_t DurationMS = 0;
     uint64_t EndTimeMS = 0;
-    uint32_t OffsetMS = 0;
 
 protected:
 

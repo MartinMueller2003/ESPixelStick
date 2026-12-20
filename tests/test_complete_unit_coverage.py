@@ -13,6 +13,11 @@ METHOD_PATTERN = re.compile(
 )
 
 
+def strip_cpp_comments(text):
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
+    return re.sub(r"//.*?$", "", text, flags=re.MULTILINE)
+
+
 class CompleteUnitCoverageGuard(unittest.TestCase):
     def test_all_source_methods_are_tested(self):
         test_text = "\n".join(
@@ -25,7 +30,9 @@ class CompleteUnitCoverageGuard(unittest.TestCase):
         missing_by_source = {}
 
         for source_path in sorted(SOURCE_ROOT.rglob("*.cpp")):
-            source_text = source_path.read_text(encoding="utf-8")
+            source_text = strip_cpp_comments(
+                source_path.read_text(encoding="utf-8")
+            )
             methods = {
                 f"{qualified}::{method}"
                 for qualified, method in METHOD_PATTERN.findall(source_text)
@@ -66,7 +73,9 @@ class CompleteUnitCoverageGuard(unittest.TestCase):
         }
 
         for source_path in sorted(SOURCE_ROOT.rglob("*.cpp")):
-            source_text = source_path.read_text(encoding="utf-8")
+            source_text = strip_cpp_comments(
+                source_path.read_text(encoding="utf-8")
+            )
             source_subcalls = {
                 call
                 for call in subcall_pattern.findall(source_text)

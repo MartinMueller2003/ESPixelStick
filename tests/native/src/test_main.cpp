@@ -62,6 +62,16 @@ void testMainSourceContract()
          "RebootInProgress", "RequestReboot", "_logcon", "FeedWDT"}));
 }
 
+void testRiscVMainSourceContract()
+{
+    const std::string source = readSrcProjectFile("src/main.cpp");
+    TEST_ASSERT_TRUE(srcFileContainsAll(source,
+        {"RTC_CNTL_BROWN_OUT_REG", "CONFIG_IDF_TARGET_ESP32P4",
+         "esp_task_wdt_deinit", "rtc_cntl_reg.h",
+         "#if !defined(CONFIG_IDF_TARGET_ESP32P4)",
+         "__has_include"}));
+}
+
 int main()
 {
     UNITY_BEGIN();
@@ -69,6 +79,7 @@ int main()
     RUN_TEST(testRebootDelay);
     RUN_TEST(testMainConfigLogic);
     RUN_TEST(testMainSourceContract);
+    RUN_TEST(testRiscVMainSourceContract);
     RUN_TEST(test_main_CompleteFunctionContract);
     RUN_TEST(test_main_EveryOperationContract);
     return UNITY_END();
