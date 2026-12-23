@@ -1,6 +1,6 @@
 #pragma once
 /*
-* GPIO_Defs_ESP32S3_DevkitC.hpp - Output Management class
+* GPIO_Defs_ESP32S3_FH5R2.hpp - Output Management class
 *
 * Project: ESPixelStick - An ESP8266 / ESP32 and E1.31 based pixel driver
 * Copyright (c) 2025-2026 Shelby Merrick
@@ -24,7 +24,6 @@
 // MAX 8 Serial port on ESP32
 const OM_OutputPortDefinition_t OM_OutputPortDefinitions[] =
 {   
-    
     {OM_PortId_t(0), OM_PortType_t::OM_SERIAL, {gpio_num_t::GPIO_NUM_2}},
     {OM_PortId_t(0), OM_PortType_t::OM_RELAY, {gpio_num_t::GPIO_NUM_2}},
     {OM_PortId_t(1), OM_PortType_t::OM_SERIAL, {gpio_num_t::GPIO_NUM_1}},
