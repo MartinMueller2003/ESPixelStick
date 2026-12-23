@@ -768,7 +768,7 @@ void c_FileMgr::SetSpiIoPins ()
 #endif // !def SUPPORT_SD_MMC
         {
             // DEBUG_V();
-            // logcon(String(F("No SD card installed")));
+            logcon(String(F("No SD card installed")));
             SdCardInstalled = false;
             // DEBUG_V();
             if(nullptr == ESP_SD.card())
