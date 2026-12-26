@@ -132,7 +132,7 @@ private:
             uint8_t w1;
             uint8_t w2;
         } offset;
-        uint8_t Array[4];
+        uint8_t Array[5];
     } ColorOffsets_t;
     ColorOffsets_t  ColorOffsets;
 
