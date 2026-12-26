@@ -80,7 +80,11 @@ public:
 
     struct TransmitDmaBuffer_t
     {
-        alignas (4) lldesc_t   header; // must be first
+#if defined(USE_GDMA)
+        alignas (4) dma_descriptor_t header; // must be first
+#else
+        alignas (4) lldesc_t header; // must be first
+#endif
         #ifdef USE_I2S_DEBUG_COUNTERS
         alignas (4) uint32_t   id;
         alignas (4) uint32_t   UsageCounter;
@@ -111,7 +115,11 @@ private:
     #define I2S_NumSendBuffers 4
 
     // Class to manage the io device
+#if defined(USE_GDMA)
+    esp_i2s_parallel_GDMA i2sParallel;
+#else
     esp_i2s_parallel    i2sParallel;
+#endif
     I2S_Item_t          DefaultIntensitySliceData = I2S_Item_t(-1);
 
     #ifdef USE_I2S_DEBUG_COUNTERS
