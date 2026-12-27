@@ -51,15 +51,15 @@ void IRAM_ATTR c_OutputI2S::ISR_Handler (void * _TransmitDmaBuffer)
     // reset the buffer management fields
 #if defined(USE_GDMA)
     TransmitDmaBuffer->header.dw0.length = TransmitDmaBuffer->header.dw0.size;
-    TransmitDmaBuffer->header.dw0.owner = DMA_DESCRIPTOR_BUFFER_OWNER_CPU;
+    TransmitDmaBuffer->header.dw0.owner = I2sParallelDmaBufferOwnerDMA;
     uint32_t numSlices = TransmitDmaBuffer->header.dw0.size;
-    memset(TransmitDmaBuffer->header.buffer, DefaultIntensitySliceData, numSlices);
 #else
     TransmitDmaBuffer->header.length = TransmitDmaBuffer->header.size;
+    TransmitDmaBuffer->header.owner = I2sParallelDmaBufferOwnerDMA;
     TransmitDmaBuffer->header.offset = 0; // Always start at the begining of the buffer
     uint32_t numSlices = TransmitDmaBuffer->header.size;
-    memset(TransmitDmaBuffer->data, DefaultIntensitySliceData, numSlices);
 #endif
+    memset(TransmitDmaBuffer->data, DefaultIntensitySliceData, numSlices);
 
     // does the current port still have data to send?
     if (false == pCurrentPort->HasDataToSend)
@@ -75,15 +75,7 @@ void IRAM_ATTR c_OutputI2S::ISR_Handler (void * _TransmitDmaBuffer)
 
         // fill in the data
         pCurrentPort->IsRunning = true;
-#if defined(USE_GDMA)
-        pCurrentPort->HasDataToSend = pCurrentPort->GetNextIntensityBitSlices(
-            pCurrentPort->arg,
-            static_cast<I2S_Item_t *>(TransmitDmaBuffer->header.buffer),
-            numSlices,
-            DefaultIntensitySliceData);
-#else
-        pCurrentPort->HasDataToSend = pCurrentPort->GetNextIntensityBitSlices (pCurrentPort->arg, (I2S_Item_t *) (TransmitDmaBuffer->header.buf), numSlices, DefaultIntensitySliceData);
-#endif
+        pCurrentPort->HasDataToSend = pCurrentPort->GetNextIntensityBitSlices (pCurrentPort->arg, &TransmitDmaBuffer->data[0], numSlices, DefaultIntensitySliceData);
         pCurrentPort->IsRunning = false;
     }
     I2S_DEBUG_INC_COUNTER (ISR_handlerVI);
@@ -91,7 +83,7 @@ void IRAM_ATTR c_OutputI2S::ISR_Handler (void * _TransmitDmaBuffer)
     // hand the buffer back to the dma engine
 #if defined(USE_GDMA)
     TransmitDmaBuffer->header.dw0.suc_eof = true;
-    TransmitDmaBuffer->header.dw0.owner = DMA_DESCRIPTOR_BUFFER_OWNER_DMA;
+    TransmitDmaBuffer->header.dw0.owner = I2sParallelDmaBufferOwnerDMA;
 #else
     TransmitDmaBuffer->header.eof = true; // cause an end of buffer interrupt
     TransmitDmaBuffer->header.owner = I2sParallelDmaBufferOwnerDMA;
@@ -186,14 +178,14 @@ c_OutputI2S::c_OutputI2S ()
         CurrentDmaBuffer.id = BufferId;
         CurrentDmaBuffer.UsageCounter = 0;
         #endif // def USE_I2S_DEBUG_COUNTERS
-#if defined(USE_GDMA)
+        #if defined(USE_GDMA)
         CurrentDmaBuffer.header.dw0.size = sizeof(CurrentDmaBuffer.data);
         CurrentDmaBuffer.header.dw0.length = sizeof(CurrentDmaBuffer.data);
         CurrentDmaBuffer.header.dw0.suc_eof = true;
         CurrentDmaBuffer.header.buffer = CurrentDmaBuffer.data;
         CurrentDmaBuffer.header.next = &TransmitDmaBuffers[(BufferId + 1) % I2S_NumSendBuffers].header;
-        CurrentDmaBuffer.header.dw0.owner = DMA_DESCRIPTOR_BUFFER_OWNER_CPU;
-#else
+        CurrentDmaBuffer.header.dw0.owner = I2sParallelDmaBufferOwnerCPU;
+        #else
         CurrentDmaBuffer.header.size = sizeof (CurrentDmaBuffer.data);
         CurrentDmaBuffer.header.length = sizeof (CurrentDmaBuffer.data);
         CurrentDmaBuffer.header.offset = 0; // Always start at the begining of the buffer
@@ -202,22 +194,14 @@ c_OutputI2S::c_OutputI2S ()
         CurrentDmaBuffer.header.buf = (uint8_t*)&CurrentDmaBuffer.data[0];
         CurrentDmaBuffer.header.qe.stqe_next = &TransmitDmaBuffers[(BufferId + 1) % I2S_NumSendBuffers].header;
         CurrentDmaBuffer.header.owner = I2sParallelDmaBufferOwnerCPU;
-#endif
+        #endif
 
         // clear the data space
-#if defined(USE_GDMA)
         memset(CurrentDmaBuffer.data, DefaultIntensitySliceData, sizeof(CurrentDmaBuffer.data));
-        CurrentDmaBuffer.header.dw0.owner = DMA_DESCRIPTOR_BUFFER_OWNER_DMA;
-#else
-        memset (CurrentDmaBuffer.data, 0x00, sizeof(CurrentDmaBuffer.data));
-#endif
 
         // next buffer ID
         ++BufferId;
     }
-
-    // link last buffer to the first buffer
-    TransmitDmaBuffers[I2S_NumSendBuffers-1].header.qe.stqe_next = & (TransmitDmaBuffers[0].header);
 
     // DEBUG_END;
 } // c_OutputI2S
@@ -479,11 +463,7 @@ void c_OutputI2S::SetGpio (uint32_t I2SChannelId, gpio_num_t NewGpio)
 
         // DEBUG_V ("attach the new GPIO");
         OutputI2SSlotConfigs[I2SChannelId].DataPin = NewGpio;
-#if defined(USE_GDMA)
-        i2sParallel.iomux_set_signal(NewGpio, LCD_DATA_OUT0_IDX + I2SChannelId);
-#else
         i2sParallel.iomux_set_signal (NewGpio, I2S1O_DATA_OUT0_IDX + I2SChannelId);
-#endif
 
     } while (false);
 
