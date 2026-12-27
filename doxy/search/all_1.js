@@ -34,6 +34,6 @@ var searchData=
   ['apscantimer_31',['ApScanTimer',['../classc___wi_fi_driver.html#a8c5933de74e8a5fe5a238eb65ba73214',1,'c_WiFiDriver']]],
   ['arduinojson_5fdefault_5fnesting_5flimit_32',['ARDUINOJSON_DEFAULT_NESTING_LIMIT',['../_e_s_pixel_stick_8h.html#adb3f9ff6eeacc0a7093b59f9d38a55fc',1,'ESPixelStick.h']]],
   ['arduinojson_5fuse_5flong_5flong_33',['ARDUINOJSON_USE_LONG_LONG',['../_e_s_pixel_stick_8h.html#ad04364871efb11788ea94d5f5417072c',1,'ESPixelStick.h']]],
-  ['array_34',['Array',['../unionc___output_pixel_1_1_color_offsets__s.html#a8840fcb54d39b02e79b1da48e4ad6800',1,'c_OutputPixel::ColorOffsets_s']]],
+  ['array_34',['Array',['../unionc___output_pixel_1_1_color_offsets__s.html#ab3455252651194219ac699e9fe23af33',1,'c_OutputPixel::ColorOffsets_s']]],
   ['available_35',['Available',['../structc___file_mgr_1_1_sd_info.html#a9ab12fb87eae130ff458830b6dfa1d5b',1,'c_FileMgr::SdInfo']]]
 ];
