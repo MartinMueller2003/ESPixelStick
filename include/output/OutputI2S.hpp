@@ -19,6 +19,7 @@
 */
 
 #ifdef SUPPORT_I2S
+
 #include "ESPixelStick.h"
 #include "i2s_parallel.hpp"
 #include "driver/gpio.h"
@@ -36,7 +37,6 @@ struct I2SDebugCounters_t
     uint32_t ISR_handlerIII;
     uint32_t ISR_handlerIV;
     uint32_t ISR_handlerV;
-    uint32_t ISR_handlerVI;
     uint32_t ISR_MoveToNextPortI;
     uint32_t ISR_MoveToNextPortII;
     uint32_t ISR_MoveToNextPortIII;
@@ -77,13 +77,8 @@ public:
     // must be a multiple of 32 bits (aka 4 bytes)
     #define I2S_NumSendBufferItems (256 * sizeof(uint32_t))
 
-    struct TransmitDmaBuffer_t
+    struct TransmitBuffer_t
     {
-        alignas (4) DMA_HEADER_TYPE header; // must be first
-        #ifdef USE_I2S_DEBUG_COUNTERS
-        alignas (4) uint32_t   id;
-        alignas (4) uint32_t   UsageCounter;
-        #endif // def USE_I2S_DEBUG_COUNTERS
         alignas (4) I2S_Item_t data[I2S_NumSendBufferItems];
     };
 
@@ -105,9 +100,6 @@ private:
     OutputI2SChannelConfig_t * pCurrentPort = OutputI2SSlotConfigs;
 
     bool ISR_MoveToNextPort();
-
-    // must be more than zero
-    #define I2S_NumSendBuffers 4
 
     // Class to manage the io device
     esp_i2s_parallel    i2sParallel;
@@ -141,7 +133,7 @@ public:
     uint32_t    GetNumTimeSlicesForTargetTimeNS    (uint32_t BitTimeInNanoSec);
     void        EnableOutput        (uint32_t I2SChannelId, bool NewState);
     void        SetGpio             (uint32_t I2SChannelId, gpio_num_t NewGpio);
-    void        ISR_Handler         (void * _TransmitDmaBuffer);
+    void        ISR_Handler         (TransmitBuffer_t * _TransmitDmaBuffer);
 
 }; // c_OutputI2S
 

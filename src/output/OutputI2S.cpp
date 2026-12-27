@@ -16,8 +16,9 @@
 *  or use of these programs.
 *
 */
-#include "ESPixelStick.h"
 #if defined (SUPPORT_I2S)
+
+#include "ESPixelStick.h"
 
 #include "output/OutputI2S.hpp"
 #include "driver/gpio.h"
@@ -26,68 +27,41 @@
 
 //----------------------------------------------------------------------------
 // array of transmit buffers that get chained into a ring
-static c_OutputI2S::TransmitDmaBuffer_t TransmitDmaBuffers[I2S_NumSendBuffers] DRAM_ATTR __attribute__ ( (aligned (4)));
+static c_OutputI2S::TransmitBuffer_t TransmitDmaBuffers[I2S_NumSendBuffers] DRAM_ATTR __attribute__ ( (aligned (4)));
 
 //----------------------------------------------------------------------------
 static void IRAM_ATTR IRQ_Handler (void * arg, void * buffer)
 {
-    static_cast<c_OutputI2S*> (arg)->ISR_Handler (buffer);
+    static_cast<c_OutputI2S*> (arg)->ISR_Handler ((c_OutputI2S::TransmitBuffer_t *)buffer);
 } // IRQ_Handler
 
 //----------------------------------------------------------------------------
-void IRAM_ATTR c_OutputI2S::ISR_Handler (void * _TransmitDmaBuffer)
+void IRAM_ATTR c_OutputI2S::ISR_Handler (TransmitBuffer_t * TransmitBuffer)
 {
     I2S_DEBUG_INC_COUNTER (ISR_handlerI);
 
-    TransmitDmaBuffer_t * TransmitDmaBuffer = (TransmitDmaBuffer_t*)_TransmitDmaBuffer;
-
-    #ifdef USE_I2S_DEBUG_COUNTERS
-    // show we have used the buffer
-    TransmitDmaBuffer->UsageCounter++;
-    #endif // def USE_I2S_DEBUG_COUNTERS
-
-    I2S_DEBUG_INC_COUNTER (ISR_handlerII);
-
     // reset the buffer management fields
-#if defined(USE_GDMA)
-    TransmitDmaBuffer->header.dw0.length = TransmitDmaBuffer->header.dw0.size;
-    TransmitDmaBuffer->header.dw0.owner = I2sParallelDmaBufferOwnerDMA;
-    uint32_t numSlices = TransmitDmaBuffer->header.dw0.size;
-#else
-    TransmitDmaBuffer->header.length = TransmitDmaBuffer->header.size;
-    TransmitDmaBuffer->header.owner = I2sParallelDmaBufferOwnerDMA;
-    TransmitDmaBuffer->header.offset = 0; // Always start at the begining of the buffer
-    uint32_t numSlices = TransmitDmaBuffer->header.size;
-#endif
-    memset(TransmitDmaBuffer->data, DefaultIntensitySliceData, numSlices);
+    uint32_t numSlices = sizeof(TransmitBuffer_t);
+    memset(TransmitBuffer, DefaultIntensitySliceData, numSlices);
 
     // does the current port still have data to send?
     if (false == pCurrentPort->HasDataToSend)
     {
-        I2S_DEBUG_INC_COUNTER (ISR_handlerIII);
+        I2S_DEBUG_INC_COUNTER (ISR_handlerII);
         pCurrentPort->HasDataToSend = ISR_MoveToNextPort ();
     }
-    I2S_DEBUG_INC_COUNTER (ISR_handlerIV);
+    I2S_DEBUG_INC_COUNTER (ISR_handlerIII);
 
     if (true == pCurrentPort->HasDataToSend)
     {
-        I2S_DEBUG_INC_COUNTER (ISR_handlerV);
+        I2S_DEBUG_INC_COUNTER (ISR_handlerIV);
 
         // fill in the data
         pCurrentPort->IsRunning = true;
-        pCurrentPort->HasDataToSend = pCurrentPort->GetNextIntensityBitSlices (pCurrentPort->arg, &TransmitDmaBuffer->data[0], numSlices, DefaultIntensitySliceData);
+        pCurrentPort->HasDataToSend = pCurrentPort->GetNextIntensityBitSlices (pCurrentPort->arg, TransmitBuffer->data, numSlices, DefaultIntensitySliceData);
         pCurrentPort->IsRunning = false;
     }
-    I2S_DEBUG_INC_COUNTER (ISR_handlerVI);
-
-    // hand the buffer back to the dma engine
-#if defined(USE_GDMA)
-    TransmitDmaBuffer->header.dw0.suc_eof = true;
-    TransmitDmaBuffer->header.dw0.owner = I2sParallelDmaBufferOwnerDMA;
-#else
-    TransmitDmaBuffer->header.eof = true; // cause an end of buffer interrupt
-    TransmitDmaBuffer->header.owner = I2sParallelDmaBufferOwnerDMA;
-#endif
+    I2S_DEBUG_INC_COUNTER (ISR_handlerV);
 
 } // ISR_Handler
 
@@ -171,37 +145,8 @@ c_OutputI2S::c_OutputI2S ()
 
     pCurrentPort = &OutputI2SSlotConfigs[I2S_MAX_NUM_PORTS]; // point at the extra port
 
-    uint BufferId = 0;
-    for (auto &CurrentDmaBuffer : TransmitDmaBuffers)
-    {
-        #ifdef USE_I2S_DEBUG_COUNTERS
-        CurrentDmaBuffer.id = BufferId;
-        CurrentDmaBuffer.UsageCounter = 0;
-        #endif // def USE_I2S_DEBUG_COUNTERS
-        #if defined(USE_GDMA)
-        CurrentDmaBuffer.header.dw0.size = sizeof(CurrentDmaBuffer.data);
-        CurrentDmaBuffer.header.dw0.length = sizeof(CurrentDmaBuffer.data);
-        CurrentDmaBuffer.header.dw0.suc_eof = true;
-        CurrentDmaBuffer.header.buffer = CurrentDmaBuffer.data;
-        CurrentDmaBuffer.header.next = &TransmitDmaBuffers[(BufferId + 1) % I2S_NumSendBuffers].header;
-        CurrentDmaBuffer.header.dw0.owner = I2sParallelDmaBufferOwnerCPU;
-        #else
-        CurrentDmaBuffer.header.size = sizeof (CurrentDmaBuffer.data);
-        CurrentDmaBuffer.header.length = sizeof (CurrentDmaBuffer.data);
-        CurrentDmaBuffer.header.offset = 0; // Always start at the begining of the buffer
-        CurrentDmaBuffer.header.sosf = false;
-        CurrentDmaBuffer.header.eof = true; // cause an end of buffer interrupt
-        CurrentDmaBuffer.header.buf = (uint8_t*)&CurrentDmaBuffer.data[0];
-        CurrentDmaBuffer.header.qe.stqe_next = &TransmitDmaBuffers[(BufferId + 1) % I2S_NumSendBuffers].header;
-        CurrentDmaBuffer.header.owner = I2sParallelDmaBufferOwnerCPU;
-        #endif
-
-        // clear the data space
-        memset(CurrentDmaBuffer.data, DefaultIntensitySliceData, sizeof(CurrentDmaBuffer.data));
-
-        // next buffer ID
-        ++BufferId;
-    }
+    // clear the data space
+    memset(TransmitDmaBuffers, 0x00, sizeof(TransmitDmaBuffers));
 
     // DEBUG_END;
 } // c_OutputI2S
@@ -231,6 +176,8 @@ void c_OutputI2S::Begin ()
             i2s_config.irq_hndlr = IRQ_Handler;
             i2s_config.arg1 = this;
             memset (i2s_config.gpios_bus, I2S_PIN_NO_CHANGE, sizeof (i2s_config.gpios_bus));
+            i2s_config.DataBufferArray = (uint8_t*) &TransmitDmaBuffers[0];
+            i2s_config.IndividualBufferSize = sizeof(TransmitDmaBuffers[0]);
     
         // DEBUG_V (String ("Install driver onto I2S Port ") + String (I2S_DeviceID));
         if (ESP_OK != i2sParallel.driver_install (i2s_config))
@@ -242,7 +189,7 @@ void c_OutputI2S::Begin ()
         // DEBUG_V ();
     
         // start the outputs
-        if (ESP_OK != i2sParallel.send_dma (& (TransmitDmaBuffers[0].header)))
+        if (ESP_OK != i2sParallel.StartDma ())
         {
             logcon (F ("Could not start the I2S DMA channel"));
         }
@@ -268,7 +215,6 @@ void c_OutputI2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
     debugStatus["ISR_handlerIII"]           = I2S_DEBUG_COUNTER (ISR_handlerIII);
     debugStatus["ISR_handlerIV"]            = I2S_DEBUG_COUNTER (ISR_handlerIV);
     debugStatus["ISR_handlerV"]             = I2S_DEBUG_COUNTER (ISR_handlerV);
-    debugStatus["ISR_handlerVI"]            = I2S_DEBUG_COUNTER (ISR_handlerVI);
     debugStatus["ISR_MoveToNextPortI"]      = I2S_DEBUG_COUNTER (ISR_MoveToNextPortI);
     debugStatus["ISR_MoveToNextPortII"]     = I2S_DEBUG_COUNTER (ISR_MoveToNextPortII);
     debugStatus["ISR_MoveToNextPortIII"]    = I2S_DEBUG_COUNTER (ISR_MoveToNextPortIII);
