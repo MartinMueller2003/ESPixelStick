@@ -266,7 +266,6 @@ void c_OutputRelay::GetConfig (ArduinoJson::JsonObject & jsonConfig)
 
     JsonArray JsonChannelList = jsonConfig[(char*)CN_channels].to<JsonArray> ();
 
-    uint8_t ChannelId = 0;
     JsonObject JsonChannelData = JsonChannelList.add<JsonObject> ();
 
     JsonWrite(JsonChannelData, CN_id,                         0);
