@@ -51,7 +51,7 @@ var searchData=
   ['setpixelcount_48',['SetPixelCount',['../classc___output_pixel.html#a29981b330185e79f12baabab7bc143da',1,'c_OutputPixel']]],
   ['setpixelprependinformation_49',['SetPixelPrependInformation',['../classc___output_pixel.html#a06ab1ebc8065127d149e41bf902f8945',1,'c_OutputPixel']]],
   ['setplayedfilecount_50',['SetPlayedFileCount',['../classc___input_f_p_p_remote_play_item.html#a841d46c07f3ff61d388960ca00dc4fb3',1,'c_InputFPPRemotePlayItem']]],
-  ['setportdefnitiondefaults_51',['SetPortDefnitionDefaults',['../classc___output_mgr.html#a82324ece57adefe7c2a344cd765c59e5',1,'c_OutputMgr']]],
+  ['setportdefinitiondefaults_51',['SetPortDefinitionDefaults',['../classc___output_mgr.html#abc685b7facd3e218767257f0cba6eee7',1,'c_OutputMgr']]],
   ['setprimaryinputisactive_52',['SetPrimaryInputIsActive',['../classc___wi_fi_driver.html#abf377cc9c3853961cf2112d1d1999b19',1,'c_WiFiDriver']]],
   ['setrange_53',['setRange',['../classc___input_effect_engine.html#aff4693217ee5e68868068613b318a281',1,'c_InputEffectEngine']]],
   ['setsdspeed_54',['SetSdSpeed',['../classc___file_mgr.html#a0de9d08e1f9782c5fabddbfd410e36dc',1,'c_FileMgr']]],

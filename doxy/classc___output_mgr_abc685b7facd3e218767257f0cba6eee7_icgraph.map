@@ -1,5 +1,5 @@
-<map id="c_OutputMgr::SetPortDefnitionDefaults" name="c_OutputMgr::SetPortDefnitionDefaults">
-<area shape="rect" id="Node000001" title=" " alt="" coords="694,23,892,64"/>
+<map id="c_OutputMgr::SetPortDefinitionDefaults" name="c_OutputMgr::SetPortDefinitionDefaults">
+<area shape="rect" id="Node000001" title=" " alt="" coords="694,23,894,64"/>
 <area shape="rect" id="Node000002" href="$classc___output_mgr.html#a660afde38f78610d503499bf8b7adcd6" title=" " alt="" coords="483,23,646,64"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="679,46,647,46,647,41,679,41"/>
 <area shape="rect" id="Node000003" href="$classc___output_mgr.html#a90fb3f0faa9e11adcade9b0aee1525f3" title="set up the operating environment based on the current config (or defaults)" alt="" coords="266,5,401,31"/>

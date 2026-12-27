@@ -35,7 +35,7 @@ var classc___output_mgr =
     [ "ScheduleLoadConfig", "classc___output_mgr.html#ac9742371ff3eae19bc7f0ece84ea6c79", null ],
     [ "SetConfig", "classc___output_mgr.html#aee5d29f91c6457ce753d855ba471f315", null ],
     [ "SetConfig", "classc___output_mgr.html#a63b3162a5ec5fe39859401b4b817b892", null ],
-    [ "SetPortDefnitionDefaults", "classc___output_mgr.html#a82324ece57adefe7c2a344cd765c59e5", null ],
+    [ "SetPortDefinitionDefaults", "classc___output_mgr.html#abc685b7facd3e218767257f0cba6eee7", null ],
     [ "SetSerialUart", "classc___output_mgr.html#a943339390f6e515338978cef94a029f3", null ],
     [ "UpdateDisplayBufferReferences", "classc___output_mgr.html#a2af1d94181e97f732be0b66be3b944dd", null ],
     [ "WriteChannelData", "classc___output_mgr.html#abe0292b6380f75279c4758c2b2e4e465", null ],

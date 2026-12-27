@@ -1,8 +1,5 @@
 var NAVTREEINDEX9 =
 {
-"_network_mgr_8hpp_source.html":[1,0,0,1,2],
-"_output_a_p_a102_8cpp.html":[1,0,1,2,0],
-"_output_a_p_a102_8hpp.html":[1,0,0,2,0],
 "_output_a_p_a102_8hpp_source.html":[1,0,0,2,0],
 "_output_a_p_a102_spi_8cpp.html":[1,0,1,2,1],
 "_output_a_p_a102_spi_8hpp.html":[1,0,0,2,1],
@@ -249,5 +246,8 @@ var NAVTREEINDEX9 =
 "_wi_fi_driver_8hpp.html#a5c12d4f26e5b30166199c16975757ddc":[1,0,0,1,3,16],
 "_wi_fi_driver_8hpp.html#a6515e0bad79141dec022aba3baf3e672":[1,0,0,1,3,14],
 "_wi_fi_driver_8hpp.html#a6886f7fbe56573f83b333eea82bc6b11":[1,0,0,1,3,11],
-"_wi_fi_driver_8hpp.html#a8b1220078f522bbcd187b7f6a78aa9d4":[1,0,0,1,3,18]
+"_wi_fi_driver_8hpp.html#a8b1220078f522bbcd187b7f6a78aa9d4":[1,0,0,1,3,18],
+"_wi_fi_driver_8hpp.html#a8c9914a5438ddb73e263f300345ef341":[1,0,0,1,3,12],
+"_wi_fi_driver_8hpp.html#a964dc8b2f3ab18c82c5c3af12dc9cb15":[1,0,0,1,3,13],
+"_wi_fi_driver_8hpp.html#acb7f7b923a529d6b1d9e260985bece78":[1,0,0,1,3,19]
 };
