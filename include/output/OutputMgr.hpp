@@ -184,7 +184,7 @@ private:
     void CreateNewConfig();
     void SetSerialUart();
     bool FindJsonChannelConfig (JsonDocument& jsonConfig, OM_PortId_t PortId, JsonObject& ChanConfig);
-    bool SetPortDefnitionDefaults(uint32_t PortIndex, e_OutputProtocolType TargetProtocolType);
+    bool SetPortDefinitionDefaults(uint32_t PortIndex, e_OutputProtocolType TargetProtocolType);
 
     String ConfigFileName;
 

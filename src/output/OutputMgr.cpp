@@ -739,7 +739,7 @@ void c_OutputMgr::InstantiateNewOutputChannel (uint32_t PortIndex, e_OutputProto
         // DEBUG_V (String ("PortType: ") + String (CurrentOutput.PortType));
         // DEBUG_V (String ("  PortId: ") + String (CurrentOutput.PortId));
 
-        if (!SetPortDefnitionDefaults (CurrentOutput.DriverId, NewOutputChannelType))
+        if (!SetPortDefinitionDefaults (CurrentOutput.DriverId, NewOutputChannelType))
         {
             logcon (String (CN_stars) + F (" No valid port definition for port ") + String (CurrentOutput.DriverId + 1) + F (" of protocol type ") + String (NewOutputChannelType))
             AllocatePort (c_OutputDisabled, CurrentOutput, OutputProtocol_Disabled);
@@ -1175,7 +1175,7 @@ void c_OutputMgr::InstantiateNewOutputChannel (uint32_t PortIndex, e_OutputProto
 } // InstantiateNewOutputChannel
 
 //-----------------------------------------------------------------------------
-bool c_OutputMgr::SetPortDefnitionDefaults (uint32_t PortIndex, e_OutputProtocolType TargetProtocolType)
+bool c_OutputMgr::SetPortDefinitionDefaults (uint32_t PortIndex, e_OutputProtocolType TargetProtocolType)
 {
     // DEBUG_START;
     bool Response = false;
@@ -1258,7 +1258,7 @@ bool c_OutputMgr::SetPortDefnitionDefaults (uint32_t PortIndex, e_OutputProtocol
     // DEBUG_END;
     return Response;
 
-} // SetPortDefnitionDefaults
+} // SetPortDefinitionDefaults
 
 //-----------------------------------------------------------------------------
 /* Load and process the current configuration
@@ -1649,7 +1649,7 @@ void c_OutputMgr::UpdateDisplayBufferReferences (void)
 
     /* Buffer vs virtual buffer.
         Pixels have a concept called groups. A group of pixels uses
-        a single tupple of input channel data and replicates that
+        a single tuple of input channel data and replicates that
         data into N positions in the output buffer. For non pixel
         channels or for pixels with a group size of 1, the virtual
         buffer and the output buffers are the same.
