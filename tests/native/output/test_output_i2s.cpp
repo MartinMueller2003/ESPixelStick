@@ -44,11 +44,28 @@ void testOutputI2SInterruptBufferHandling()
     TEST_ASSERT_TRUE(s.find("TransmitDmaBuffer->header") == std::string::npos);
 }
 
+void testOutputI2SGpioMappingForS3()
+{
+    const auto s = readOutputProjectFile("src/output/OutputI2S.cpp");
+
+    const auto s3 = s.find("#if CONFIG_IDF_TARGET_ESP32S3");
+    const auto lcd = s.find("LCD_DATA_OUT0_IDX + I2SChannelId", s3);
+    const auto fallback = s.find("#else", s3);
+    const auto legacy = s.find("I2S1O_DATA_OUT0_IDX + I2SChannelId", fallback);
+    const auto end = s.find("#endif", fallback);
+
+    TEST_ASSERT_TRUE(s3 != std::string::npos);
+    TEST_ASSERT_TRUE(lcd != std::string::npos && lcd < fallback);
+    TEST_ASSERT_TRUE(fallback != std::string::npos && fallback < legacy);
+    TEST_ASSERT_TRUE(legacy != std::string::npos && legacy < end);
+}
+
 int main()
 {
     UNITY_BEGIN();
     RUN_TEST(testOutputI2S);
     RUN_TEST(testOutputI2SDmaBufferConfiguration);
     RUN_TEST(testOutputI2SInterruptBufferHandling);
+    RUN_TEST(testOutputI2SGpioMappingForS3);
     return UNITY_END();
 }
