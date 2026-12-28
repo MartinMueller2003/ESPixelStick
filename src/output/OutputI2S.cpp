@@ -409,7 +409,11 @@ void c_OutputI2S::SetGpio (uint32_t I2SChannelId, gpio_num_t NewGpio)
 
         // DEBUG_V ("attach the new GPIO");
         OutputI2SSlotConfigs[I2SChannelId].DataPin = NewGpio;
+#if CONFIG_IDF_TARGET_ESP32S3
+        i2sParallel.iomux_set_signal (NewGpio, LCD_DATA_OUT0_IDX + I2SChannelId);
+#else
         i2sParallel.iomux_set_signal (NewGpio, I2S1O_DATA_OUT0_IDX + I2SChannelId);
+#endif
 
     } while (false);
 
