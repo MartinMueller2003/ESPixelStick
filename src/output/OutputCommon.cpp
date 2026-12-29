@@ -2,7 +2,7 @@
 * OutputCommon.cpp - Output Interface base class
 *
 * Project: ESPixelStick - An ESP8266 / ESP32 and E1.31 based pixel driver
-* Copyright (c) 2021, 2022 Shelby Merrick
+* Copyright (c) 2021, 2026 Shelby Merrick
 * http://www.forkineye.com
 *
 *  This program is provided free for you to use in any way that you wish,
@@ -113,9 +113,9 @@ void c_OutputCommon::WriteChannelData (uint32_t StartChannelId, uint32_t Channel
 {
     // DEBUG_START;
 
-    if((StartChannelId + ChannelCount) > OutputBufferSize)
+    if((uint64_t(StartChannelId) + uint64_t(ChannelCount)) > uint64_t(OutputBufferSize))
     {
-        // DEBUG_V("ERROR: Writting beyond the end of the output buffer");
+        // DEBUG_V("ERROR: Writing beyond the end of the output buffer");
         // DEBUG_V(String("StartChannelId: 0x") + String(StartChannelId, HEX));
         // DEBUG_V(String("  ChannelCount: 0x") + String(ChannelCount));
     }
@@ -137,11 +137,14 @@ void c_OutputCommon::ReadChannelData(uint32_t StartChannelId, uint32_t ChannelCo
 
     // DEBUG_V(String("               StartChannelId: 0x") + String(StartChannelId, HEX));
     // DEBUG_V(String("&OutputBuffer[StartChannelId]: 0x") + String(uint(&OutputBuffer[StartChannelId]), HEX));
-    memcpy(pTargetData, &pOutputBuffer[StartChannelId], ChannelCount);
+    if(StartChannelId < OutputBufferSize)
+    {
+        memcpy(pTargetData, &pOutputBuffer[StartChannelId], min(ChannelCount, OutputBufferSize - StartChannelId));
+    }
 
     // DEBUG_END;
 
-} // WriteChannelData
+} // ReadChannelData
 
 //----------------------------------------------------------------------------
 bool c_OutputCommon::ValidateGpio (gpio_num_t ConsoleTxGpio, gpio_num_t ConsoleRxGpio)
