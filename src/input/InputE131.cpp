@@ -2,7 +2,7 @@
 * E131Input.cpp - Code to wrap ESPAsyncE131 for input
 *
 * Project: ESPixelStick - An ESP8266 / ESP32 and E1.31 based pixel driver
-* Copyright (c) 2021, 2025 Shelby Merrick
+* Copyright (c) 2021, 2026 Shelby Merrick
 * http://www.forkineye.com
 *
 *  This program is provided free for you to use in any way that you wish,
@@ -200,15 +200,33 @@ void c_InputE131::ProcessIncomingE131Data (e131_packet_t * packet)
 
             ++CurrentUniverse.SequenceNumber;
 
+            uint16_t propertyCount = ntohs(packet->property_value_count);
+            if (propertyCount < 1 || propertyCount > 513)
+            {
+                DEBUG_V ("Invalid property count: " + String(propertyCount));
+                break;
+            }
+
             uint32_t NumBytesOfE131Data = uint32_t(ntohs (packet->property_value_count) - 1);
-            OutputMgr.WriteChannelData(CurrentUniverse.DestinationOffset,
-                                    min(CurrentUniverse.BytesToCopy, NumBytesOfE131Data),
-                                    &E131Data[CurrentUniverse.SourceDataOffset]);
-/*
-            memcpy(CurrentUniverse.Destination,
-                   &E131Data[CurrentUniverse.SourceDataOffset],
-                   min(CurrentUniverse.BytesToCopy, NumBytesOfE131Data));
-*/
+            uint32_t SourceDataOffset = CurrentUniverse.SourceDataOffset;
+
+            if (SourceDataOffset >= NumBytesOfE131Data)
+            {
+                DEBUG_V ("SourceDataOffset exceeds available E1.31 data: " + String(SourceDataOffset) + " >= " + String(NumBytesOfE131Data));
+                break;
+            }
+
+            NumBytesOfE131Data -= SourceDataOffset;
+            if (NumBytesOfE131Data == 0)
+            {
+                DEBUG_V ("No E1.31 data available after SourceDataOffset: " + String(SourceDataOffset));
+                break;
+            }
+
+            OutputMgr.WriteChannelData (CurrentUniverse.DestinationOffset,
+                        min (CurrentUniverse.BytesToCopy, NumBytesOfE131Data),
+                        &E131Data[CurrentUniverse.SourceDataOffset]);
+
             InputMgr.RestartBlankTimer (GetInputChannelId ());
         }
         else
