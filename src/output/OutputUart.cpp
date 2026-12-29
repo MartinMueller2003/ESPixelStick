@@ -144,9 +144,17 @@ c_OutputUart::c_OutputUart()
     size_t SizeOfTable = sizeof(c_OutputUart*) * OutputMgr.GetNumPorts();
     // Ensure total_size is a multiple of alignment (which it should be if sizeof(AlignedObject) is used)
     byte * raw_mem = (((byte*)malloc(SizeOfTable + (2*alignment))) + alignment);
+    if (raw_mem == nullptr)
+    {
+        // Handle memory allocation failure
+        RequestReboot(F("OutputUart: Memory allocation failed for output timer array"));
+        return;
+    }
+    raw_mem += alignment;
+
     pOutputTimerArray = static_cast<c_OutputUart**>((void*)raw_mem);
     memset(pOutputTimerArray, 0x00, SizeOfTable);
-#endif // def ARDUINO_ARCH_ESP8266
+    #endif // def ARDUINO_ARCH_ESP8266
 
 
     // DEBUG_END;
