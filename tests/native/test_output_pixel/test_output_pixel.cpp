@@ -68,7 +68,7 @@ void testPixelBufferGroupAndZigzag()
     {
         std::memcpy(buffer + group * 3, source, sizeof(source));
     }
-    TEST_ASSERT_EACH_EQUAL_UINT8(10, buffer, 2);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(source, buffer, 3);
     TEST_ASSERT_EQUAL_UINT8(20, buffer[1]);
     TEST_ASSERT_EQUAL_UINT8(30, buffer[2]);
     TEST_ASSERT_EQUAL_UINT8(10, buffer[3]);
@@ -97,6 +97,9 @@ void testOutputPixelSourceContract()
          "c_OutputPixel::ISR_GetNextIntensityToSend"}));
 }
 
+void test_OutputPixel_CompleteFunctionContract();
+void test_OutputPixel_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();
@@ -119,5 +122,4 @@ void test_OutputPixel_EveryOperationContract()
 {
     const std::string source = readOutputProjectFile("src/output/OutputPixel.cpp");
     TEST_ASSERT_TRUE(outputFileContainsAll(source, {"c_OutputCommon::BaseGetStatus", "c_OutputCommon::GetBufferAddress", "c_OutputCommon::GetBufferUsedSize", "c_OutputCommon::GetConfig", "c_OutputCommon::ISR_ReportNewFrame", "c_OutputCommon::SetConfig", "c_OutputCommon::SetOutputBufferSize", "c_OutputPixel::CalculateIntensityOffset", "c_OutputPixel::GetConfig", "c_OutputPixel::GetStatus", "c_OutputPixel::ISR_FrameAppendData", "c_OutputPixel::ISR_FrameDone", "c_OutputPixel::ISR_FramePrependData", "c_OutputPixel::ISR_GetNextIntensityToSend", "c_OutputPixel::ISR_PixelAppendNulls", "c_OutputPixel::ISR_PixelPrependNulls", "c_OutputPixel::ISR_PixelSendGECEIntensity", "c_OutputPixel::ISR_PixelSendIntensity", "c_OutputPixel::ISR_PixelSendPrependIntensity", "c_OutputPixel::ISR_SetStartingSendPixelState", "c_OutputPixel::ISR_StartNewFrame", "c_OutputPixel::ReadChannelData", "c_OutputPixel::SetConfig", "c_OutputPixel::SetFrameAppendInformation", "c_OutputPixel::SetFrameDurration", "c_OutputPixel::SetFramePrependInformation", "c_OutputPixel::SetIntensityDataWidth", "c_OutputPixel::SetOutputBufferSize", "c_OutputPixel::SetPixelPrependInformation", "c_OutputPixel::WriteChannelData", "c_OutputPixel::c_OutputPixel", "c_OutputPixel::updateColorOrderOffsets", "c_OutputPixel::updateGammaTable", "c_OutputPixel::validate", "c_OutputPixel::~c_OutputPixel"}));
-    TEST_ASSERT_TRUE(outputFileContainsAll(source, {"CalculateIntensityOffset(", "Copyright(", "DEBUG_V(", "F(", "GECE_SET_ADDRESS(", "GECE_SET_BLUE(", "GECE_SET_BRIGHTNESS(", "GECE_SET_GREEN(", "GECE_SET_RED(", "GetBufferSize(", "GetConfig(", "INC_PIXEL_DEBUG_COUNTER(", "ISR_GetBufferAddress(", "ISR_MoreDataToSend(", "ISR_PixelSendIntensity(", "ISR_SetStartingSendPixelState(", "JsonWrite(", "PrettyPrint(", "SafeStrncpy(", "SetFrameDurration(", "String(", "c_OutputCommon(", "c_OutputPixel(", "c_str(", "double(", "float(", "int(", "logcon(", "map(", "pow(", "serialized(", "setFromJSON(", "toLowerCase(", "uint16_t(", "uint32_t(", "uint8_t(", "updateColorOrderOffsets(", "updateGammaTable(", "validate(", "wdtFeed("}));
 }

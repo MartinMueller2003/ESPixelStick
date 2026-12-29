@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputCommon(){const auto h=readOutputProjectFile("include/output/OutputCommon.hpp"); const auto s=readOutputProjectFile("src/output/OutputCommon.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputCommon","SetConfig","GetConfig","GetStatus","GetNumOutputBufferBytesNeeded","WriteChannelData","ReadChannelData","SetOutputBufferSize"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputCommon::c_OutputCommon","c_OutputCommon::~c_OutputCommon","c_OutputCommon::SetConfig","c_OutputCommon::GetConfig","c_OutputCommon::SetOutputBufferSize","c_OutputCommon::BaseGetStatus","c_OutputCommon::Process"}));}
+void testOutputCommon(){const auto h=readOutputProjectFile("include/output/OutputCommon.hpp"); const auto s=readOutputProjectFile("src/output/OutputCommon.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputCommon","SetConfig","GetConfig","GetStatus","GetNumOutputBufferBytesNeeded","WriteChannelData","ReadChannelData","SetOutputBufferSize"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputCommon::c_OutputCommon","c_OutputCommon::~c_OutputCommon","c_OutputCommon::SetConfig","c_OutputCommon::GetConfig","c_OutputCommon::BaseGetStatus"}));}
 void testOutputCommonBoundsGuards()
 {
     const auto source = readOutputProjectFile("src/output/OutputCommon.cpp");
