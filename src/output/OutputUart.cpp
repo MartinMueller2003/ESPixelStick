@@ -143,7 +143,7 @@ c_OutputUart::c_OutputUart()
     size_t alignment = alignof(c_OutputUart*);
     size_t SizeOfTable = sizeof(c_OutputUart*) * OutputMgr.GetNumPorts();
     // Ensure total_size is a multiple of alignment (which it should be if sizeof(AlignedObject) is used)
-    byte * raw_mem = (((byte*)malloc(SizeOfTable + (2*alignment))) + alignment);
+    byte * raw_mem = (byte*)malloc(SizeOfTable + (2*alignment));
     if (raw_mem == nullptr)
     {
         // Handle memory allocation failure
