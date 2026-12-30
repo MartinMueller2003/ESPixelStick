@@ -132,7 +132,7 @@ c_OutputI2S::c_OutputI2S ()
         CurrentChannel.IsEnabled = false;
         CurrentChannel.IsRunning = false;
         CurrentChannel.HasDataToSend = false;
-        CurrentChannel.NextPort = &OutputI2SSlotConfigs[id]; // ID has already been incremented
+        CurrentChannel.NextPort = &OutputI2SSlotConfigs[id % I2S_MAX_NUM_PORTS]; // ID has already been incremented
 
         #ifdef USE_I2S_DEBUG_COUNTERS
         // clear the stats buffer
@@ -140,10 +140,8 @@ c_OutputI2S::c_OutputI2S ()
         #endif // def USE_I2S_DEBUG_COUNTERS
     } // for (auto & CurrentChannel : OutputI2SSlotConfigs)
 
-    OutputI2SSlotConfigs[I2S_MAX_NUM_PORTS - 1].NextPort = &OutputI2SSlotConfigs[0]; // Link last port to the first port
-    OutputI2SSlotConfigs[I2S_MAX_NUM_PORTS].NextPort = &OutputI2SSlotConfigs[0]; // Link the extra port to the first port
-
-    pCurrentPort = &OutputI2SSlotConfigs[I2S_MAX_NUM_PORTS]; // point at the extra port
+    // Link the special port to the first port
+    OutputI2SSlotConfigs[I2S_MAX_NUM_PORTS].NextPort = &OutputI2SSlotConfigs[0];
 
     // clear the data space
     memset(TransmitDmaBuffers, 0x00, sizeof(TransmitDmaBuffers));
@@ -191,7 +189,9 @@ void c_OutputI2S::Begin ()
         // start the outputs
         if (ESP_OK != i2sParallel.StartDma ())
         {
-            logcon (F ("Could not start the I2S DMA channel"));
+            String FailReason = (F ("Could not start the I2S DMA channel"));
+            RequestReboot (FailReason, 10000, true);
+            break;
         }
     
         // DEBUG_V ();
