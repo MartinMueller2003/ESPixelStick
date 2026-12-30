@@ -149,7 +149,8 @@ c_OutputUart::c_OutputUart()
         if (raw_mem == nullptr)
         {
             // Handle memory allocation failure
-            RequestReboot(F("OutputUart: Memory allocation failed for output timer array"));
+            String msg = F("OutputUart: Memory allocation failed for output timer array");
+            RequestReboot(msg, 10000);
             return;
         }
         raw_mem += alignment;
