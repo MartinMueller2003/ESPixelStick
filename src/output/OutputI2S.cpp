@@ -247,7 +247,6 @@ void c_OutputI2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
         ChannelStatus["ISR_handlerIII"]                     = CurrentChannel.I2SDebugCounters.ISR_handlerIII;
         ChannelStatus["ISR_handlerIV"]                      = CurrentChannel.I2SDebugCounters.ISR_handlerIV;
         ChannelStatus["ISR_handlerV"]                       = CurrentChannel.I2SDebugCounters.ISR_handlerV;
-        ChannelStatus["ISR_handlerVI"]                      = CurrentChannel.I2SDebugCounters.ISR_handlerVI;
         ChannelStatus["ISR_MoveToNextPortI"]                = CurrentChannel.I2SDebugCounters.ISR_MoveToNextPortI;
         ChannelStatus["ISR_MoveToNextPortII"]               = CurrentChannel.I2SDebugCounters.ISR_MoveToNextPortII;
         ChannelStatus["ISR_MoveToNextPortIII"]              = CurrentChannel.I2SDebugCounters.ISR_MoveToNextPortIII;
@@ -263,9 +262,6 @@ void c_OutputI2S::GetStatus (ArduinoJson::JsonObject& jsonStatus)
     for (auto CurrentBuffer : TransmitDmaBuffers)
     {
         JsonObject BufferStatus = BufferStatusArray.add<JsonObject> ();
-
-        BufferStatus["ID"]              = CurrentBuffer.id;
-        BufferStatus["UsageCounter"]    = CurrentBuffer.UsageCounter;
     }
 
     #endif // def USE_I2S_DEBUG_COUNTERS
