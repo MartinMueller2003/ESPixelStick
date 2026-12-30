@@ -363,7 +363,17 @@ void c_OutputI2S::RemoveSlotDevice (uint32_t I2SChannelId)
 
         // wait for any current operation to complete. 
         // There is no other exit since a stuck ISR / this loop, MUST cause a WDT expiration.
-        while(true == currentConfig.IsRunning) {delayMicroseconds(100);}
+        int maxWait = 100; // maximum wait time in microseconds
+        while(true == currentConfig.IsRunning)
+        {
+            delayMicroseconds(100);
+            if (--maxWait <= 0)
+            {
+                String msg = F("OutputI2S: Timeout waiting for I2S channel to stop");
+                RequestReboot(msg, 10000);
+                break; // exit the loop after requesting reboot
+            }
+        }
 
         currentConfig.arg = nullptr;
         currentConfig.GetNextIntensityBitSlices = nullptr;
