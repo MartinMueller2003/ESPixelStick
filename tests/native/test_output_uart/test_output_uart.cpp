@@ -6,7 +6,8 @@ void testOutputUartAllocationGuards()
     TEST_ASSERT_TRUE(outputFileContainsAll(source, {
         "if(nullptr == pOutputTimerArray)",
         "if (raw_mem == nullptr)",
-        "RequestReboot(F(\"OutputUart: Memory allocation failed",
+        "String msg = F(\"OutputUart: Memory allocation failed",
+        "RequestReboot(msg, 10000);",
         "raw_mem += alignment;",
         "pOutputTimerArray = static_cast<c_OutputUart**>((void*)raw_mem)"
     }));
