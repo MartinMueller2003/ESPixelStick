@@ -1427,7 +1427,6 @@ void testEverySourceMethodAndSubcallContract()
         "GetFsmTimer",
         "GetGecePixelId",
         "GetHostname",
-        "GetI2sDriver",
         "GetInputChannelId",
         "GetInputType",
         "GetIpAddress",
