@@ -148,6 +148,9 @@ void testEthernetOnlyNetworkSourceContract()
          "c_EthernetDriver EthernetDriver"}));
 }
 
+void test_NetworkMgr_CompleteFunctionContract();
+void test_NetworkMgr_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();
