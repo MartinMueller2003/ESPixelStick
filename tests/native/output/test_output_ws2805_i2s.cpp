@@ -8,6 +8,9 @@ void testOutputWS2805I2S()
     TEST_ASSERT_TRUE(outputFileContainsAll(s, {"c_OutputWS2805I2S::c_OutputWS2805I2S", "c_OutputWS2805I2S::~c_OutputWS2805I2S", "c_OutputWS2805I2S::Begin", "c_OutputWS2805I2S::SetConfig", "c_OutputWS2805I2S::GetStatus"}));
 }
 
+void test_OutputWS2805I2S_CompleteFunctionContract();
+void test_OutputWS2805I2S_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();

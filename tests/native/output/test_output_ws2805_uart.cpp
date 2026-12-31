@@ -8,6 +8,9 @@ void testOutputWS2805Uart()
     TEST_ASSERT_TRUE(outputFileContainsAll(s, {"c_OutputWS2805Uart::c_OutputWS2805Uart", "c_OutputWS2805Uart::~c_OutputWS2805Uart", "c_OutputWS2805Uart::Begin", "c_OutputWS2805Uart::SetConfig", "c_OutputWS2805Uart::GetConfig", "c_OutputWS2805Uart::GetStatus"}));
 }
 
+void test_OutputWS2805Uart_CompleteFunctionContract();
+void test_OutputWS2805Uart_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();
