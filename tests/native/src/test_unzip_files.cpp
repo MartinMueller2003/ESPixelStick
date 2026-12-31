@@ -58,6 +58,9 @@ void testUnzipSourceContract()
          "UnzipFiles::DosDateToTmuDate"}));
 }
 
+void test_UnzipFiles_CompleteFunctionContract();
+void test_UnzipFiles_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();

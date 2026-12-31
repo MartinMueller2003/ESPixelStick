@@ -59,6 +59,9 @@ void testWebMgrSourceContract()
          "c_WebMgr::Process"}));
 }
 
+void test_WebMgr_CompleteFunctionContract();
+void test_WebMgr_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();

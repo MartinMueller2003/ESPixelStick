@@ -27,6 +27,8 @@ def main():
         target = destination / source.name
         try:
             target.write_bytes(source.read_bytes())
+            for header in source.parent.glob("*.hpp"):
+                (destination / header.name).write_bytes(header.read_bytes())
             result = subprocess.run(
                 [str(PIO), "test", "-e", "native", "-f", suite],
                 cwd=ROOT,
@@ -35,6 +37,8 @@ def main():
             failures += result.returncode != 0
         finally:
             target.unlink(missing_ok=True)
+            for header in source.parent.glob("*.hpp"):
+                (destination / header.name).unlink(missing_ok=True)
             destination.rmdir()
 
     print(f"Standalone suites: {len(sources)}, failures: {failures}")

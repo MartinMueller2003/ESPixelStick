@@ -72,6 +72,9 @@ void testRiscVMainSourceContract()
          "__has_include"}));
 }
 
+void test_main_CompleteFunctionContract();
+void test_main_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();
