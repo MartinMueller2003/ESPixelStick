@@ -65,8 +65,6 @@ protected:
     fsm_I2S_state_SendData      fsm_I2S_state_SendData_imp;
     fsm_I2S_state_SendDataIdle  fsm_I2S_state_SendDataIdle_imp;
 
-    c_OutputI2S     *I2Sdriver;
-
     uint32_t        FrameResetBitCount; // must be 1ms
 
     uint32_t        DataPattern;

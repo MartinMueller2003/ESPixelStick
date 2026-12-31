@@ -79,7 +79,7 @@ c_OutputGS8208I2S::~c_OutputGS8208I2S ()
     // DEBUG_START;
     if (HasBeenInitialized)
     {
-        I2Sdriver->RemoveSlotDevice (OutputPortDefinition.PortId);
+        g_OutputI2S.RemoveSlotDevice (OutputPortDefinition.PortId);
     }
 
     // DEBUG_END;
@@ -89,8 +89,6 @@ c_OutputGS8208I2S::~c_OutputGS8208I2S ()
 void c_OutputGS8208I2S::Begin ()
 {
     // DEBUG_START;
-
-    I2Sdriver = OutputMgr.GetI2sDriver ();
 
     c_OutputGS8208::Begin ();
 
@@ -112,7 +110,7 @@ void c_OutputGS8208I2S::Begin ()
     OutputI2SConfig.IdleLevelIsHigh           = true; // idle is low
     OutputI2SConfig.IsEnabled                  = false; // do not output data
 
-    I2Sdriver->RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
+    g_OutputI2S.RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
 
     // DEBUG_V (String ("    DataBit: 0x") + String (DataBit, HEX));
     // DEBUG_V (String ("DataBitMask: 0x") + String (DataBitMask, HEX));
@@ -144,7 +142,7 @@ void c_OutputGS8208I2S::CalculateFrameBitSlices ()
     // uint32_t IdleLenNS = (MinFrameLenNS > FrameDurationInNS) ? MinFrameLenNS - FrameDurationInNS : 2 *NanoSecondsInAMicroSecond; 
     // DEBUG_V (String ("                   IdleLenNS: ") + String (IdleLenNS));
     
-    FrameResetSliceCount = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (InterFrameGapInMicroSec * NanoSecondsInAMicroSecond);
+    FrameResetSliceCount = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (InterFrameGapInMicroSec * NanoSecondsInAMicroSecond);
     FrameResetSliceCount = (FrameResetSliceCount + (sizeof(c_OutputI2S::I2SDataAsUint_t) - 1)) & ~(sizeof(c_OutputI2S::I2SDataAsUint_t) - 1); // round up to the nearest multiple of the data type size
     // DEBUG_V (String ("        FrameResetSliceCount: ") + String (FrameResetSliceCount));
 
@@ -162,7 +160,7 @@ bool c_OutputGS8208I2S::SetConfig (ArduinoJson::JsonObject& jsonConfig)
     bool response = c_OutputGS8208::SetConfig (jsonConfig);
 
     // update the output GPIO
-    I2Sdriver->SetGpio (OutputPortDefinition.PortId, OutputPortDefinition.gpios.data);
+    g_OutputI2S.SetGpio (OutputPortDefinition.PortId, OutputPortDefinition.gpios.data);
 
     if (OutputBufferSize)
     {
@@ -450,7 +448,7 @@ void c_OutputGS8208I2S::PauseOutput (bool State)
         OutputGS8208I2S_FSM_State = OutputGS8208I2S_FSM_States::_OutputGS8208I2S_FSM_State_Idle;
     }
     c_OutputGS8208::PauseOutput (State);
-    I2Sdriver->EnableOutput (OutputPortDefinition.PortId, !State);
+    g_OutputI2S.EnableOutput (OutputPortDefinition.PortId, !State);
 
     // DEBUG_END;
 } // PauseOutput

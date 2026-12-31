@@ -466,4 +466,5 @@ uint32_t c_OutputI2S::GetNumTimeSlicesForTargetTimeNS (uint32_t TargetTimeInNano
     return Result;
 }
 
+c_OutputI2S g_OutputI2S;
 #endif // defined (SUPPORT_I2S)

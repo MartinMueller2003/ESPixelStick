@@ -61,8 +61,6 @@ private:
     c_OutputI2S::I2SDataAsUint_t OneBit;
     c_OutputI2S::I2SDataAsUint_t ZeroBit;
 
-    c_OutputI2S     *I2Sdriver;
-
     uint32_t        FrameResetSliceCount;
     uint32_t        FrameResetRemainingSliceCount;
 

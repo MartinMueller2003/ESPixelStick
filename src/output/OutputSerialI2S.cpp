@@ -84,7 +84,7 @@ c_OutputSerialI2S::~c_OutputSerialI2S ()
     // DEBUG_START;
     if (HasBeenInitialized)
     {
-        I2Sdriver->RemoveSlotDevice (OutputPortDefinition.PortId);
+        g_OutputI2S.RemoveSlotDevice (OutputPortDefinition.PortId);
     }
 
     // DEBUG_END;
@@ -96,8 +96,6 @@ c_OutputSerialI2S::~c_OutputSerialI2S ()
 void c_OutputSerialI2S::Begin ()
 {
     // DEBUG_START;
-
-    I2Sdriver = OutputMgr.GetI2sDriver ();
 
     c_OutputSerial::Begin ();
 
@@ -116,7 +114,7 @@ void c_OutputSerialI2S::Begin ()
     OutputI2SConfig.IdleLevelIsHigh           = true; // idle is low
     OutputI2SConfig.IsEnabled                  = false; // do not output data
 
-    I2Sdriver->RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
+    g_OutputI2S.RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
 
     // DEBUG_V (String ("    DataBit: 0x") + String (DataBit, HEX));
     // DEBUG_V (String ("DataBitMask: 0x") + String (DataBitMask, HEX));
@@ -136,9 +134,9 @@ void c_OutputSerialI2S::CalculateFrameBitSlices ()
     // DEBUG_V (String (" CurrentBaudrate: ") + String (CurrentBaudrate));
     // DEBUG_V (String ("       BitTimeNS: ") + String (BitTimeNS));
 
-    BreakSliceCount = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (DMX_BREAK_US * NanoSecondsInAMicroSecond);
-    MabSliceCount   = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (DMX_MAB_US * NanoSecondsInAMicroSecond);
-    BitSliceCount   = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (BitTimeNS);
+    BreakSliceCount = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (DMX_BREAK_US * NanoSecondsInAMicroSecond);
+    MabSliceCount   = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (DMX_MAB_US * NanoSecondsInAMicroSecond);
+    BitSliceCount   = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (BitTimeNS);
     NumSlicesPerByte = 11 * BitSliceCount;
 
     // DEBUG_V (String (" BreakSliceCount: ") + String (BreakSliceCount));
@@ -159,8 +157,8 @@ bool c_OutputSerialI2S::SetConfig (ArduinoJson::JsonObject& jsonConfig)
     // DEBUG_V (String ("DataPin: ") + String (DataPin));
 
     // update the output GPIO
-    I2Sdriver->SetGpio (OutputPortDefinition.PortId, OutputPortDefinition.gpios.data);
-    I2Sdriver->EnableOutput (OutputPortDefinition.PortId, true);
+    g_OutputI2S.SetGpio (OutputPortDefinition.PortId, OutputPortDefinition.gpios.data);
+    g_OutputI2S.EnableOutput (OutputPortDefinition.PortId, true);
 
     // DEBUG_END;
     return response;

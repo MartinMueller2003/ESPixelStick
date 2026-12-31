@@ -48,9 +48,6 @@ private:
     #else // ARDUINO_ARCH_ESP32
     #define OM_MAX_NUM_CHANNELS  (3000 * 3)
     #endif // !def ARDUINO_ARCH_ESP32
-#ifdef SUPPORT_I2S
-    c_OutputI2S OutputI2S;
-#endif // def SUPPORT_I2S
 
 public:
     c_OutputMgr ();
@@ -81,11 +78,8 @@ public:
     void      RelayUpdate       (uint8_t RelayId, String & NewValue, String & Response);
     void      ClearStatistics   (void);
     uint8_t   GetNumPorts       () {return NumOutputPorts;}
-	#ifdef SUPPORT_I2S
-	c_OutputI2S * GetI2sDriver  () {return &OutputI2S;}
-	#endif // def SUPPORT_I2S
 
-// do NOT insert into the middle of this list. Always add new types to the end of the list
+    // do NOT insert into the middle of this list. Always add new types to the end of the list
     enum e_OutputProtocolType
     {
         OutputProtocol_Disabled = 0,

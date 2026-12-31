@@ -70,8 +70,6 @@ private:
 
     uint32_t StartupSliceDelay;
 
-    c_OutputI2S     *I2Sdriver;
-
     uint32_t        DataPattern;
     uint32_t        DataPatternMask;
 

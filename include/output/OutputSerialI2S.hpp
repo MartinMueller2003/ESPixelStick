@@ -50,8 +50,6 @@ private:
     void CalculateFrameBitSlices ();
     bool ISR_SetUpNextDataToSend ();
 
-    c_OutputI2S     *I2Sdriver;
-
     uint32_t        DataPattern;
     uint32_t        DataPatternMask;
 

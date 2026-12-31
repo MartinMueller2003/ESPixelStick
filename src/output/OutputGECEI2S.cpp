@@ -66,7 +66,6 @@ c_OutputGECEI2S::c_OutputGECEI2S (OM_OutputPortDefinition_t & OutputPortDefiniti
 {
     // DEBUG_START;
 
-    I2Sdriver = OutputMgr.GetI2sDriver ();
     NeedToEnumeratePixels = true;
     StartupSliceDelay = 1024 * 2000;
 
@@ -83,10 +82,7 @@ c_OutputGECEI2S::~c_OutputGECEI2S ()
 {
     // DEBUG_START;
 
-    if (I2Sdriver) 
-    {
-        I2Sdriver->RemoveSlotDevice (OutputPortDefinition.PortId);
-    }
+    g_OutputI2S.RemoveSlotDevice (OutputPortDefinition.PortId);
 
     // DEBUG_END;
 } // ~c_OutputGECEI2S
@@ -113,7 +109,7 @@ void c_OutputGECEI2S::Begin ()
     OutputI2SConfig.IdleLevelIsHigh           = false; // idle is low
     OutputI2SConfig.IsEnabled                  = false; // do not output data
 
-    I2Sdriver->RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
+    g_OutputI2S.RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
 
     // DEBUG_V (String ("    DataBit: 0x") + String (DataBit, HEX) );
     // DEBUG_V (String ("DataBitMask: 0x") + String (DataBitMask, HEX) );
@@ -131,18 +127,18 @@ void c_OutputGECEI2S::CalculateFrameBitSlices ()
 {
     // DEBUG_START;
 
-    StartBit.first.DataBitDataValueCount = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (40 * NanoSecondsInAMicroSecond) - 1;
-    StartBit.second.DataBitDataValueCount = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (10 * NanoSecondsInAMicroSecond) - 1;
+    StartBit.first.DataBitDataValueCount = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (40 * NanoSecondsInAMicroSecond) - 1;
+    StartBit.second.DataBitDataValueCount = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (10 * NanoSecondsInAMicroSecond) - 1;
     StartBit.first.CurrentCount = 0;
     StartBit.second.CurrentCount = 0;
 
-    ZeroBit.first.DataBitDataValueCount = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (10 * NanoSecondsInAMicroSecond) - 1;
-    ZeroBit.second.DataBitDataValueCount = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (20 * NanoSecondsInAMicroSecond) - 1;
+    ZeroBit.first.DataBitDataValueCount = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (10 * NanoSecondsInAMicroSecond) - 1;
+    ZeroBit.second.DataBitDataValueCount = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (20 * NanoSecondsInAMicroSecond) - 1;
     ZeroBit.first.CurrentCount = 0;
     ZeroBit.second.CurrentCount = 0;
 
-    OneBit.first.DataBitDataValueCount = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (20 * NanoSecondsInAMicroSecond) - 1;
-    OneBit.second.DataBitDataValueCount = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (10 * NanoSecondsInAMicroSecond) - 1;
+    OneBit.first.DataBitDataValueCount = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (20 * NanoSecondsInAMicroSecond) - 1;
+    OneBit.second.DataBitDataValueCount = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (10 * NanoSecondsInAMicroSecond) - 1;
     OneBit.first.CurrentCount = 0;
     OneBit.second.CurrentCount = 0;
 
@@ -157,7 +153,7 @@ bool c_OutputGECEI2S::SetConfig (ArduinoJson::JsonObject& jsonConfig)
 
     bool response = c_OutputGECE::SetConfig (jsonConfig);
 
-    I2Sdriver->SetGpio (OutputPortDefinition.PortId, OutputPortDefinition.gpios.data);
+    g_OutputI2S.SetGpio (OutputPortDefinition.PortId, OutputPortDefinition.gpios.data);
     // DEBUG_V (String ("DataPin: ") + String (gpio_num_t (OutputPortDefinition.gpios.data) ) );
 
     // DEBUG_END;
@@ -193,7 +189,7 @@ void c_OutputGECEI2S::SetOutputBufferSize (uint32_t NumChannelsAvailable)
 void c_OutputGECEI2S::GetStatus (ArduinoJson::JsonObject& jsonStatus) 
 {
     c_OutputGECE::GetStatus (jsonStatus);
-    I2Sdriver->GetStatus (jsonStatus);
+    g_OutputI2S.GetStatus (jsonStatus);
 
     #ifdef GECE_I2S_DEBUG_COUNTERS
     JsonObject JsonCounters = jsonStatus["OutputGECEI2S"].to<JsonObject> ();
@@ -472,7 +468,7 @@ void c_OutputGECEI2S::PauseOutput (bool State)
     c_OutputGECE::PauseOutput (State);
     // DEBUG_V (String ("I2Sdriver: 0x") + String (uint32_t (I2Sdriver) , HEX) );
 
-    I2Sdriver->EnableOutput (OutputPortDefinition.PortId, !State);
+    g_OutputI2S.EnableOutput (OutputPortDefinition.PortId, !State);
 
     // DEBUG_END;
 } // PauseOutput

@@ -85,7 +85,7 @@ c_OutputTLS3001I2S::~c_OutputTLS3001I2S ()
     // DEBUG_START;
     if (HasBeenInitialized)
     {
-        I2Sdriver->RemoveSlotDevice (OutputPortDefinition.PortId);
+        g_OutputI2S.RemoveSlotDevice (OutputPortDefinition.PortId);
     }
 
     // DEBUG_END;
@@ -97,8 +97,6 @@ c_OutputTLS3001I2S::~c_OutputTLS3001I2S ()
 void c_OutputTLS3001I2S::Begin ()
 {
     // DEBUG_START;
-
-    I2Sdriver = OutputMgr.GetI2sDriver ();
 
     c_OutputTLS3001::Begin ();
 
@@ -120,7 +118,7 @@ void c_OutputTLS3001I2S::Begin ()
     OutputI2SConfig.IdleLevelIsHigh           = true; // idle is low
     OutputI2SConfig.IsEnabled                  = false; // do not output data
 
-    I2Sdriver->RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
+    g_OutputI2S.RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
 
     // DEBUG_V (String ("    DataBit: 0x") + String (DataBit, HEX));
     // DEBUG_V (String ("DataBitMask: 0x") + String (DataBitMask, HEX));
@@ -152,7 +150,7 @@ bool c_OutputTLS3001I2S::SetConfig (ArduinoJson::JsonObject& jsonConfig)
 
     // DEBUG_V ();    
 
-    I2Sdriver->RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
+    g_OutputI2S.RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
 
     // DEBUG_V (String ("    DataBit: 0x") + String (DataBit, HEX));
     // DEBUG_V (String ("DataBitMask: 0x") + String (DataBitMask, HEX));
@@ -221,14 +219,14 @@ void c_OutputTLS3001I2S::CalculateFrameBitSlices ()
     // DEBUG_V (String ("             delayUs: ") + String (delayUs));
     // DEBUG_V (String ("              delyNS: ") + String (delyNS));
 
-    NumSyncIdleBits = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (delyNS);
+    NumSyncIdleBits = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (delyNS);
     // DEBUG_V (String ("     NumSyncIdleBits: ") + String (NumSyncIdleBits));
     NumSyncIdleBits = (NumSyncIdleBits + (sizeof (c_OutputI2S::I2SDataAsUint_t) - 1)) / sizeof (c_OutputI2S::I2SDataAsUint_t); // round up to the nearest multiple of the data type size
     // DEBUG_V (String ("     NumSyncIdleBits: ") + String (NumSyncIdleBits));
 
     // DEBUG_V ("SendDataIfg");
     // post frame reset wait time is fixed at 1ms, so we need to calculate the number of slices needed for the post reset time
-    uint32_t FrameResetSliceCount = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (1 * NanoSecondsInAMilliSecond);
+    uint32_t FrameResetSliceCount = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (1 * NanoSecondsInAMilliSecond);
     FrameResetBitCount = (FrameResetSliceCount + (sizeof (c_OutputI2S::I2SDataAsUint_t) - 1)) / (sizeof (c_OutputI2S::I2SDataAsUint_t)); // round up to the nearest multiple of the data type size
     // DEBUG_V (String ("  FrameResetBitCount: ") + String (FrameResetBitCount));
 
@@ -367,7 +365,7 @@ void c_OutputTLS3001I2S::PauseOutput (bool State)
     {
         fsm_I2S_state_SendDataIdle_imp.Init ();
     }
-    I2Sdriver->EnableOutput (OutputPortDefinition.PortId, !State);
+    g_OutputI2S.EnableOutput (OutputPortDefinition.PortId, !State);
 
     // DEBUG_END;
 } // PauseOutput

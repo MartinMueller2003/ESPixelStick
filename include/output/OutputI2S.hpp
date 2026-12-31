@@ -137,4 +137,6 @@ public:
 
 }; // c_OutputI2S
 
+extern c_OutputI2S g_OutputI2S;
+
 #endif // def #ifdef SUPPORT_I2S

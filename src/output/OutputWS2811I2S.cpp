@@ -84,7 +84,7 @@ c_OutputWS2811I2S::~c_OutputWS2811I2S ()
     // DEBUG_START;
     if (HasBeenInitialized)
     {
-        I2Sdriver->RemoveSlotDevice (OutputPortDefinition.PortId);
+        g_OutputI2S.RemoveSlotDevice (OutputPortDefinition.PortId);
     }
 
     // DEBUG_END;
@@ -94,8 +94,6 @@ c_OutputWS2811I2S::~c_OutputWS2811I2S ()
 void c_OutputWS2811I2S::Begin ()
 {
     // DEBUG_START;
-
-    I2Sdriver = OutputMgr.GetI2sDriver ();
 
     c_OutputWS2811::Begin ();
 
@@ -115,7 +113,7 @@ void c_OutputWS2811I2S::Begin ()
     OutputI2SConfig.IdleLevelIsHigh              = true; // idle is low
     OutputI2SConfig.IsEnabled                    = false; // do not output data
 
-    I2Sdriver->RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
+    g_OutputI2S.RegisterSlotDevice (OutputI2SConfig, DataBit, DataBitMask);
 
     // DEBUG_V (String ("    DataBit: 0x") + String (DataBit, HEX));
     // DEBUG_V (String ("DataBitMask: 0x") + String (DataBitMask, HEX));
@@ -131,7 +129,7 @@ void c_OutputWS2811I2S::CalculateFrameBitSlices ()
 {
     // DEBUG_START;
 
-    FrameResetSliceCount = I2Sdriver->GetNumTimeSlicesForTargetTimeNS (InterFrameGapInMicroSec * NanoSecondsInAMicroSecond);
+    FrameResetSliceCount = g_OutputI2S.GetNumTimeSlicesForTargetTimeNS (InterFrameGapInMicroSec * NanoSecondsInAMicroSecond);
     FrameResetSliceCount = (FrameResetSliceCount + (sizeof (c_OutputI2S::I2SDataAsUint_t) - 1)) & ~ (sizeof (c_OutputI2S::I2SDataAsUint_t) - 1); // round up to the nearest multiple of the data type size
     // DEBUG_V (String ("        FrameResetSliceCount: ") + String (FrameResetSliceCount));
 
@@ -149,7 +147,7 @@ bool c_OutputWS2811I2S::SetConfig (ArduinoJson::JsonObject& jsonConfig)
     bool response = c_OutputWS2811::SetConfig (jsonConfig);
 
     // update the output GPIO
-    I2Sdriver->SetGpio (OutputPortDefinition.PortId, OutputPortDefinition.gpios.data);
+    g_OutputI2S.SetGpio (OutputPortDefinition.PortId, OutputPortDefinition.gpios.data);
 
     if (OutputBufferSize)
     {
@@ -429,7 +427,7 @@ void c_OutputWS2811I2S::PauseOutput (bool State)
     // DEBUG_START;
 
     c_OutputWS2811::PauseOutput (State);
-    I2Sdriver->EnableOutput (OutputPortDefinition.PortId, !State);
+    g_OutputI2S.EnableOutput (OutputPortDefinition.PortId, !State);
 
     // DEBUG_V (String ("PortId: ") + String (OutputPortDefinition.PortId));
     // DEBUG_V (String (" New State: ") + String (State));

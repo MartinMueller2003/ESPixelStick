@@ -360,7 +360,7 @@ void c_OutputMgr::Begin ()
     // DEBUG_V (String ("Current CPU ID: ") + String (xPortGetCoreID ()));
 
     #ifdef SUPPORT_I2S
-    OutputI2S.Begin ();
+    g_OutputI2S.Begin ();
     #endif // def SUPPORT_I2S
 
     // IsBooting = false;
@@ -643,7 +643,7 @@ void c_OutputMgr::GetStatus (JsonObject & jsonStatus)
     // DEBUG_START;
 
     #if defined (SUPPORT_I2S)
-    OutputI2S.GetStatus (jsonStatus);
+    g_OutputI2S.GetStatus (jsonStatus);
     #endif // defined (SUPPORT_I2S)
 
     JsonArray OutputStatus = jsonStatus[ (char*)CN_output].to<JsonArray> ();
