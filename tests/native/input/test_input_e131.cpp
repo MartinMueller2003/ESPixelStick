@@ -1,4 +1,4 @@
-#include <unity.h>
+#include "input_file_test.hpp"
 
 #include <cstdint>
 
@@ -119,6 +119,9 @@ void testFirstUniverseMapping()
     TEST_ASSERT_EQUAL_UINT32(100, map.bytesToCopy);
     TEST_ASSERT_EQUAL_UINT32(0, map.sourceOffset);
 }
+
+void test_InputE131_CompleteFunctionContract();
+void test_InputE131_EveryOperationContract();
 
 int main()
 {

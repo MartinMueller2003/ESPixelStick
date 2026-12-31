@@ -137,6 +137,9 @@ void testEthernetDriverSourceContract()
          "fsm_Eth_state_DeviceInitFailed::Init"}));
 }
 
+void test_EthernetDriver_CompleteFunctionContract();
+void test_EthernetDriver_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();

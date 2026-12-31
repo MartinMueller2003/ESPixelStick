@@ -149,6 +149,9 @@ void testWifiDriverSourceContract()
          "fsm_WiFi_state_Disabled::Init"}));
 }
 
+void test_WiFiDriver_CompleteFunctionContract();
+void test_WiFiDriver_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();

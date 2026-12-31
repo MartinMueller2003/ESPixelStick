@@ -1,4 +1,4 @@
-#include <unity.h>
+#include "input_file_test.hpp"
 
 #include <filesystem>
 #include <fstream>
@@ -261,6 +261,9 @@ void testInputMgrSaveDeleteAndRemoteContract()
     }));
 }
 } // namespace
+
+void test_InputMgr_CompleteFunctionContract();
+void test_InputMgr_EveryOperationContract();
 
 int main()
 {

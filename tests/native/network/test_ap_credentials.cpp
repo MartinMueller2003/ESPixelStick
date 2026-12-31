@@ -121,6 +121,9 @@ void testApCredentialsSourceContract()
          "c_ApCredentials::ResetCurrentCredentials"}));
 }
 
+void test_ApCredentials_CompleteFunctionContract();
+void test_ApCredentials_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();
