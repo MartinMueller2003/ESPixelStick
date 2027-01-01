@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputTM1814Rmt(){const auto h=readOutputProjectFile("include/output/OutputTM1814Rmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputTM1814Rmt.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputTM1814Rmt","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputTM1814Rmt::c_OutputTM1814Rmt","c_OutputTM1814Rmt::~c_OutputTM1814Rmt","c_OutputTM1814Rmt::Begin","c_OutputTM1814Rmt::SetConfig","c_OutputTM1814Rmt::GetConfig"}));}
+void testOutputTM1814Rmt(){const auto h=readOutputProjectFile("include/output/OutputTM1814Rmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputTM1814Rmt.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputTM1814Rmt","Begin","SetConfig","GetStatus","ISR_StartNewDataFrame"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputTM1814Rmt::c_OutputTM1814Rmt","c_OutputTM1814Rmt::~c_OutputTM1814Rmt","c_OutputTM1814Rmt::Begin","c_OutputTM1814Rmt::SetConfig","c_OutputTM1814Rmt::GetStatus"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputTM1814Rmt);return UNITY_END();}
 
 void test_OutputTM1814Rmt_CompleteFunctionContract()
