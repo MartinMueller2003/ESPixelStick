@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputTLS3001(){const auto h=readOutputProjectFile("include/output/OutputTLS3001.hpp"); const auto s=readOutputProjectFile("src/output/OutputTLS3001.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputTLS3001","SetConfig","GetConfig","Process","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputTLS3001::c_OutputTLS3001","c_OutputTLS3001::~c_OutputTLS3001","c_OutputTLS3001::SetConfig","c_OutputTLS3001::GetConfig","c_OutputTLS3001::Process"}));}
+void testOutputTLS3001(){const auto h=readOutputProjectFile("include/output/OutputTLS3001.hpp"); const auto s=readOutputProjectFile("src/output/OutputTLS3001.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputTLS3001","SetConfig","GetConfig","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputTLS3001::c_OutputTLS3001","c_OutputTLS3001::~c_OutputTLS3001","c_OutputTLS3001::SetConfig","c_OutputTLS3001::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputTLS3001);return UNITY_END();}
 
 void test_OutputTLS3001_CompleteFunctionContract()

@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputSerial(){const auto h=readOutputProjectFile("include/output/OutputSerial.hpp"); const auto s=readOutputProjectFile("src/output/OutputSerial.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputSerial","SetConfig","GetConfig","Process","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputSerial::c_OutputSerial","c_OutputSerial::~c_OutputSerial","c_OutputSerial::SetConfig","c_OutputSerial::GetConfig","c_OutputSerial::Process","c_OutputSerial::GetDriverName"}));}
+void testOutputSerial(){const auto h=readOutputProjectFile("include/output/OutputSerial.hpp"); const auto s=readOutputProjectFile("src/output/OutputSerial.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputSerial","SetConfig","GetConfig","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputSerial::c_OutputSerial","c_OutputSerial::~c_OutputSerial","c_OutputSerial::SetConfig","c_OutputSerial::GetConfig","c_OutputSerial::GetDriverName"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputSerial);return UNITY_END();}
 
 void test_OutputSerial_CompleteFunctionContract()

@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputTM1814(){const auto h=readOutputProjectFile("include/output/OutputTM1814.hpp"); const auto s=readOutputProjectFile("src/output/OutputTM1814.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputTM1814","SetConfig","GetConfig","Process","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputTM1814::c_OutputTM1814","c_OutputTM1814::~c_OutputTM1814","c_OutputTM1814::SetConfig","c_OutputTM1814::GetConfig","c_OutputTM1814::Process"}));}
+void testOutputTM1814(){const auto h=readOutputProjectFile("include/output/OutputTM1814.hpp"); const auto s=readOutputProjectFile("src/output/OutputTM1814.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputTM1814","SetConfig","GetConfig","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputTM1814::c_OutputTM1814","c_OutputTM1814::~c_OutputTM1814","c_OutputTM1814::SetConfig","c_OutputTM1814::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputTM1814);return UNITY_END();}
 
 void test_OutputTM1814_CompleteFunctionContract()

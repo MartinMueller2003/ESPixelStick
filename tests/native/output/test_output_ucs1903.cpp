@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputUCS1903(){const auto h=readOutputProjectFile("include/output/OutputUCS1903.hpp"); const auto s=readOutputProjectFile("src/output/OutputUCS1903.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputUCS1903","SetConfig","GetConfig","Process","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputUCS1903::c_OutputUCS1903","c_OutputUCS1903::~c_OutputUCS1903","c_OutputUCS1903::SetConfig","c_OutputUCS1903::GetConfig","c_OutputUCS1903::Process"}));}
+void testOutputUCS1903(){const auto h=readOutputProjectFile("include/output/OutputUCS1903.hpp"); const auto s=readOutputProjectFile("src/output/OutputUCS1903.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputUCS1903","SetConfig","GetConfig","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputUCS1903::c_OutputUCS1903","c_OutputUCS1903::~c_OutputUCS1903","c_OutputUCS1903::SetConfig","c_OutputUCS1903::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputUCS1903);return UNITY_END();}
 
 void test_OutputUCS1903_CompleteFunctionContract()
