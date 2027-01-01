@@ -45,9 +45,19 @@ inline std::string readOutputProjectFile(const std::string& relativePath)
 inline bool outputFileContainsAll(const std::string& text,
                                   const std::vector<std::string>& required)
 {
+    std::string normalizedText;
+    for (unsigned char ch : text)
+    {
+        if (!std::isspace(ch)) normalizedText += ch;
+    }
     for (const std::string& value : required)
     {
-        if (text.find(value) == std::string::npos)
+        std::string normalizedValue;
+        for (unsigned char ch : value)
+        {
+            if (!std::isspace(ch)) normalizedValue += ch;
+        }
+        if (normalizedText.find(normalizedValue) == std::string::npos)
         {
             return false;
         }

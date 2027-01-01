@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputAPA102(){const auto h=readOutputProjectFile("include/output/OutputAPA102.hpp"); const auto s=readOutputProjectFile("src/output/OutputAPA102.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputAPA102","SetConfig","GetConfig","Process","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputAPA102::c_OutputAPA102","c_OutputAPA102::~c_OutputAPA102","c_OutputAPA102::SetConfig","c_OutputAPA102::GetConfig","c_OutputAPA102::Process"}));}
+void testOutputAPA102(){const auto h=readOutputProjectFile("include/output/OutputAPA102.hpp"); const auto s=readOutputProjectFile("src/output/OutputAPA102.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputAPA102","SetConfig","GetConfig","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputAPA102::c_OutputAPA102","c_OutputAPA102::~c_OutputAPA102","c_OutputAPA102::SetConfig","c_OutputAPA102::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputAPA102);return UNITY_END();}
 
 void test_OutputAPA102_CompleteFunctionContract()

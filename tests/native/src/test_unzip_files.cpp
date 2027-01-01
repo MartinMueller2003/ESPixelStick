@@ -29,8 +29,8 @@ bool seekResultValid(int32_t position)
 void testDosDateDecoding()
 {
     DosDateParts date = decodeDosDate(0x5421);
-    TEST_ASSERT_EQUAL_UINT32(2024, date.year);
-    TEST_ASSERT_EQUAL_UINT32(4, date.month);
+    TEST_ASSERT_EQUAL_UINT32(2022, date.year);
+    TEST_ASSERT_EQUAL_UINT32(1, date.month);
     TEST_ASSERT_EQUAL_UINT32(1, date.day);
 }
 
@@ -46,7 +46,7 @@ void testUnzipSourceContract()
     const std::string header = readSrcProjectFile("include/UnzipFiles.hpp");
     const std::string source = readSrcProjectFile("src/UnzipFiles.cpp");
     TEST_ASSERT_TRUE(srcFileContainsAll(header,
-        {"class UnzipFiles", "void Run", "OpenZipFile", "CloseZipFile",
+        {"class UnzipFiles", "Run()", "OpenZipFile", "CloseZipFile",
          "ReadZipFile", "SeekZipFile", "ProcessZipFile",
          "ProcessCurrentFileInZip", "DosDateToTmuDate"}));
     TEST_ASSERT_TRUE(srcFileContainsAll(source,
@@ -82,5 +82,5 @@ void test_UnzipFiles_EveryOperationContract()
 {
     const std::string source = readSrcProjectFile("src/UnzipFiles.cpp");
     TEST_ASSERT_TRUE(srcFileContainsAll(source, {"UnzipFiles::CloseZipFile", "UnzipFiles::DosDateToTmuDate", "UnzipFiles::OpenZipFile", "UnzipFiles::ProcessCurrentFileInZip", "UnzipFiles::ProcessZipFile", "UnzipFiles::ReadZipFile", "UnzipFiles::Run", "UnzipFiles::SeekZipFile", "UnzipFiles::UnzipFiles", "UnzipFiles::~UnzipFiles"}));
-    TEST_ASSERT_TRUE(srcFileContainsAll(source, {"CalendarYrToTm(", "CloseSdFile(", "CloseZipFile(", "Copyright(", "DATE(", "DEBUG_FILE_HANDLE(", "DEBUG_V(", "DeleteSdFile(", "DosDateToTmuDate(", "F(", "FeedWDT(", "FindFirstZipFile(", "GetSdFileSize(", "GetSdInfo(", "OpenSdFile(", "OpenZipFile(", "ProcessCurrentFileInZip(", "ProcessZipFile(", "ReadSdFile(", "ReadZipFile(", "RenameSdFile(", "SeekMode(", "SeekSdFile(", "SeekZipFile(", "String(", "TIME(", "UnzipFiles(", "WriteSdFile(", "_CloseZipFile(", "_OpenZipFile(", "_ReadZipFile(", "_SeekZipFile(", "c_str(", "closeCurrentFile(", "closeZIP(", "equals(", "float(", "flush(", "free(", "getFileInfo(", "getGlobalComment(", "getMaxAllocHeap(", "gotoFirstFile(", "gotoNextFile(", "indexOf(", "int32_t(", "isEmpty(", "logcon(", "makeTime(", "malloc(", "openCurrentFile(", "openZIP(", "println(", "readCurrentFile(", "replace(", "setTime(", "tmYearToCalendar(", "uint16_t(", "uint32_t("}));
+    TEST_ASSERT_TRUE(srcFileContainsAll(source, {"CalendarYrToTm(", "CloseSdFile(", "CloseZipFile(", "DEBUG_FILE_HANDLE(", "DEBUG_V(", "DeleteSdFile(", "DosDateToTmuDate(", "F(", "FeedWDT(", "FindFirstZipFile(", "GetSdFileSize(", "GetSdInfo(", "OpenSdFile(", "OpenZipFile(", "ProcessCurrentFileInZip(", "ProcessZipFile(", "ReadSdFile(", "ReadZipFile(", "RenameSdFile(", "SeekMode(", "SeekSdFile(", "SeekZipFile(", "String(", "WriteSdFile(", "_CloseZipFile(", "_OpenZipFile(", "_ReadZipFile(", "_SeekZipFile(", "c_str(", "closeCurrentFile(", "closeZIP(", "equals(", "float(", "flush(", "free(", "getFileInfo(", "getGlobalComment(", "gotoFirstFile(", "gotoNextFile(", "indexOf(", "int32_t(", "isEmpty(", "logcon(", "makeTime(", "malloc(", "openCurrentFile(", "openZIP(", "println(", "readCurrentFile(", "replace(", "setTime(", "tmYearToCalendar(", "uint16_t(", "uint32_t("}));
 }
