@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputGECERmt(){const auto h=readOutputProjectFile("include/output/OutputGECERmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputGECERmt.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGECERmt","Begin","SetConfig","GetConfig"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGECERmt::c_OutputGECERmt","c_OutputGECERmt::~c_OutputGECERmt","c_OutputGECERmt::Begin","c_OutputGECERmt::SetConfig","c_OutputGECERmt::GetConfig"}));}
+void testOutputGECERmt(){const auto h=readOutputProjectFile("include/output/OutputGECERmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputGECERmt.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGECERmt","Begin","SetConfig","Poll"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGECERmt::c_OutputGECERmt","c_OutputGECERmt::~c_OutputGECERmt","c_OutputGECERmt::Begin","c_OutputGECERmt::SetConfig","c_OutputGECERmt::Poll"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputGECERmt);return UNITY_END();}
 
 void test_OutputGECERmt_CompleteFunctionContract()

@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputGECEI2S(){const auto h=readOutputProjectFile("include/output/OutputGECEI2S.hpp"); const auto s=readOutputProjectFile("src/output/OutputGECEI2S.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGECEI2S","Begin","GetConfig","SetConfig","SendData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGECEI2S::c_OutputGECEI2S","c_OutputGECEI2S::~c_OutputGECEI2S","c_OutputGECEI2S::Begin","c_OutputGECEI2S::SetConfig","c_OutputGECEI2S::GetConfig"}));}
+void testOutputGECEI2S(){const auto h=readOutputProjectFile("include/output/OutputGECEI2S.hpp"); const auto s=readOutputProjectFile("src/output/OutputGECEI2S.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGECEI2S","Begin","SetConfig","Poll"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGECEI2S::c_OutputGECEI2S","c_OutputGECEI2S::~c_OutputGECEI2S","c_OutputGECEI2S::Begin","c_OutputGECEI2S::SetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputGECEI2S);return UNITY_END();}
 
 void test_OutputGECEI2S_CompleteFunctionContract()

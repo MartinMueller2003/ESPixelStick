@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputGrinchSpi(){const auto h=readOutputProjectFile("include/output/OutputGrinchSpi.hpp"); const auto s=readOutputProjectFile("src/output/OutputGrinchSpi.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGrinchSpi","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGrinchSpi::c_OutputGrinchSpi","c_OutputGrinchSpi::~c_OutputGrinchSpi","c_OutputGrinchSpi::Begin","c_OutputGrinchSpi::SetConfig","c_OutputGrinchSpi::GetConfig"}));}
+void testOutputGrinchSpi(){const auto h=readOutputProjectFile("include/output/OutputGrinchSpi.hpp"); const auto s=readOutputProjectFile("src/output/OutputGrinchSpi.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGrinchSpi","Begin","SetConfig","GetConfig","Poll"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGrinchSpi::c_OutputGrinchSpi","c_OutputGrinchSpi::~c_OutputGrinchSpi","c_OutputGrinchSpi::Begin","c_OutputGrinchSpi::SetConfig","c_OutputGrinchSpi::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputGrinchSpi);return UNITY_END();}
 
 void test_OutputGrinchSpi_CompleteFunctionContract()

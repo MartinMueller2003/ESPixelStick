@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputGECEUart(){const auto h=readOutputProjectFile("include/output/OutputGECEUart.hpp"); const auto s=readOutputProjectFile("src/output/OutputGECEUart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGECEUart","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGECEUart::c_OutputGECEUart","c_OutputGECEUart::~c_OutputGECEUart","c_OutputGECEUart::Begin","c_OutputGECEUart::SetConfig","c_OutputGECEUart::GetConfig"}));}
+void testOutputGECEUart(){const auto h=readOutputProjectFile("include/output/OutputGECEUart.hpp"); const auto s=readOutputProjectFile("src/output/OutputGECEUart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGECEUart","Begin","SetConfig","GetConfig","Poll"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGECEUart::c_OutputGECEUart","c_OutputGECEUart::~c_OutputGECEUart","c_OutputGECEUart::Begin","c_OutputGECEUart::SetConfig","c_OutputGECEUart::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputGECEUart);return UNITY_END();}
 
 void test_OutputGECEUart_CompleteFunctionContract()

@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputGS8208Uart(){const auto h=readOutputProjectFile("include/output/OutputGS8208Uart.hpp"); const auto s=readOutputProjectFile("src/output/OutputGS8208Uart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGS8208Uart","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGS8208Uart::c_OutputGS8208Uart","c_OutputGS8208Uart::~c_OutputGS8208Uart","c_OutputGS8208Uart::Begin","c_OutputGS8208Uart::SetConfig","c_OutputGS8208Uart::GetConfig"}));}
+void testOutputGS8208Uart(){const auto h=readOutputProjectFile("include/output/OutputGS8208Uart.hpp"); const auto s=readOutputProjectFile("src/output/OutputGS8208Uart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGS8208Uart","Begin","SetConfig","GetConfig","Poll"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGS8208Uart::c_OutputGS8208Uart","c_OutputGS8208Uart::~c_OutputGS8208Uart","c_OutputGS8208Uart::Begin","c_OutputGS8208Uart::SetConfig","c_OutputGS8208Uart::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputGS8208Uart);return UNITY_END();}
 
 void test_OutputGS8208Uart_CompleteFunctionContract()

@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputGS8208Rmt(){const auto h=readOutputProjectFile("include/output/OutputGS8208Rmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputGS8208Rmt.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGS8208Rmt","Begin","SetConfig","GetConfig"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGS8208Rmt::c_OutputGS8208Rmt","c_OutputGS8208Rmt::~c_OutputGS8208Rmt","c_OutputGS8208Rmt::Begin","c_OutputGS8208Rmt::SetConfig","c_OutputGS8208Rmt::GetConfig"}));}
+void testOutputGS8208Rmt(){const auto h=readOutputProjectFile("include/output/OutputGS8208Rmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputGS8208Rmt.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGS8208Rmt","Begin","SetConfig","Poll"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGS8208Rmt::c_OutputGS8208Rmt","c_OutputGS8208Rmt::~c_OutputGS8208Rmt","c_OutputGS8208Rmt::Begin","c_OutputGS8208Rmt::SetConfig","c_OutputGS8208Rmt::Poll"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputGS8208Rmt);return UNITY_END();}
 
 void test_OutputGS8208Rmt_CompleteFunctionContract()

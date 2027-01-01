@@ -6,14 +6,14 @@ void testOutputI2S()
     const auto s = readOutputProjectFile("src/output/OutputI2S.cpp");
 
     TEST_ASSERT_TRUE(outputFileContainsAll(h, {
-        "class c_OutputI2S", "Begin", "Poll", "SetConfig", "GetConfig",
-        "WriteData", "struct TransmitBuffer_t",
+        "class c_OutputI2S", "Begin", "RegisterSlotDevice", "GetStatus",
+        "EnableOutput", "struct TransmitBuffer_t",
         "ISR_Handler         (TransmitBuffer_t *"
     }));
     TEST_ASSERT_TRUE(outputFileContainsAll(s, {
         "c_OutputI2S::c_OutputI2S", "c_OutputI2S::~c_OutputI2S",
-        "c_OutputI2S::Begin", "c_OutputI2S::Poll",
-        "c_OutputI2S::SetConfig", "c_OutputI2S::GetConfig"
+        "c_OutputI2S::Begin", "c_OutputI2S::RegisterSlotDevice",
+        "c_OutputI2S::EnableOutput", "c_OutputI2S::GetStatus"
     }));
 }
 

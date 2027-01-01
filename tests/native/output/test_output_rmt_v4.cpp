@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputRmtV4(){const auto h=readOutputProjectFile("include/output/OutputRmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputRmtV4.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputRmt","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputRmt::c_OutputRmt","c_OutputRmt::~c_OutputRmt","c_OutputRmt::Begin","c_OutputRmt::SetConfig","c_OutputRmt::GetConfig"}));}
+void testOutputRmtV4(){const auto h=readOutputProjectFile("include/output/OutputRmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputRmtV4.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputRmt","Begin","GetStatus","PauseOutput","StartNewFrame"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputRmt::c_OutputRmt","c_OutputRmt::~c_OutputRmt","c_OutputRmt::Begin","c_OutputRmt::GetStatus","c_OutputRmt::PauseOutput"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputRmtV4);return UNITY_END();}
 
 void test_OutputRmtV4_CompleteFunctionContract()
