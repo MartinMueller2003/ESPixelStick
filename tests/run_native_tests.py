@@ -1,13 +1,20 @@
-﻿"""Run each standalone Unity test without changing the existing directory layout."""
+﻿"""Run Python and native Unity tests, including standalone C++ suites."""
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST_ROOT = ROOT / "tests" / "native"
-PIO = Path(sys.executable).parent / "pio.exe"
-if not PIO.exists():
-    PIO = Path.home() / ".platformio" / "penv" / "Scripts" / "pio.exe"
+PIO = shutil.which("pio")
+if not PIO:
+    candidates = (
+        Path(sys.executable).parent / "pio.exe",
+        Path(sys.executable).parent / "pio",
+        Path.home() / ".platformio" / "penv" / "Scripts" / "pio.exe",
+        Path.home() / ".platformio" / "penv" / "bin" / "pio",
+    )
+    PIO = next((str(path) for path in candidates if path.exists()), None)
 
 def main():
     sources = sorted(
