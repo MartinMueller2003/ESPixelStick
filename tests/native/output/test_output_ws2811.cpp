@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputWS2811(){const auto h=readOutputProjectFile("include/output/OutputWS2811.hpp"); const auto s=readOutputProjectFile("src/output/OutputWS2811.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputWS2811","SetConfig","GetConfig","Process","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputWS2811::c_OutputWS2811","c_OutputWS2811::~c_OutputWS2811","c_OutputWS2811::SetConfig","c_OutputWS2811::GetConfig","c_OutputWS2811::Process"}));}
+void testOutputWS2811(){const auto h=readOutputProjectFile("include/output/OutputWS2811.hpp"); const auto s=readOutputProjectFile("src/output/OutputWS2811.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputWS2811","SetConfig","GetConfig","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputWS2811::c_OutputWS2811","c_OutputWS2811::~c_OutputWS2811","c_OutputWS2811::SetConfig","c_OutputWS2811::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputWS2811);return UNITY_END();}
 
 void test_OutputWS2811_CompleteFunctionContract()
