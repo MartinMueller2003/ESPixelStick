@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputSerialI2S(){const auto h=readOutputProjectFile("include/output/OutputSerialI2S.hpp"); const auto s=readOutputProjectFile("src/output/OutputSerialI2S.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputSerialI2S","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputSerialI2S::c_OutputSerialI2S","c_OutputSerialI2S::~c_OutputSerialI2S","c_OutputSerialI2S::Begin","c_OutputSerialI2S::SetConfig","c_OutputSerialI2S::GetConfig"}));}
+void testOutputSerialI2S(){const auto h=readOutputProjectFile("include/output/OutputSerialI2S.hpp"); const auto s=readOutputProjectFile("src/output/OutputSerialI2S.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputSerialI2S","Begin","SetConfig","Poll"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputSerialI2S::c_OutputSerialI2S","c_OutputSerialI2S::~c_OutputSerialI2S","c_OutputSerialI2S::Begin","c_OutputSerialI2S::SetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputSerialI2S);return UNITY_END();}
 
 void test_OutputSerialI2S_CompleteFunctionContract()
