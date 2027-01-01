@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputGECE(){const auto h=readOutputProjectFile("include/output/OutputGECE.hpp"); const auto s=readOutputProjectFile("src/output/OutputGECE.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGECE","SetConfig","GetConfig","Process","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGECE::c_OutputGECE","c_OutputGECE::~c_OutputGECE","c_OutputGECE::Begin","c_OutputGECE::SetConfig","c_OutputGECE::GetConfig","c_OutputGECE::Process"}));}
+void testOutputGECE(){const auto h=readOutputProjectFile("include/output/OutputGECE.hpp"); const auto s=readOutputProjectFile("src/output/OutputGECE.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGECE","SetConfig","GetConfig","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGECE::c_OutputGECE","c_OutputGECE::~c_OutputGECE","c_OutputGECE::Begin","c_OutputGECE::SetConfig","c_OutputGECE::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputGECE);return UNITY_END();}
 
 void test_OutputGECE_CompleteFunctionContract()

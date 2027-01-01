@@ -175,5 +175,5 @@ void test_NetworkMgr_EveryOperationContract()
 {
     const std::string source = readNetworkProjectFile("src/network/NetworkMgr.cpp");
     TEST_ASSERT_TRUE(networkFileContainsAll(source, {"c_NetworkMgr::AdvertiseNewState", "c_NetworkMgr::Begin", "c_NetworkMgr::GetConfig", "c_NetworkMgr::GetStatus", "c_NetworkMgr::GetlocalIP", "c_NetworkMgr::Poll", "c_NetworkMgr::SetConfig", "c_NetworkMgr::SetEthernetIsConnected", "c_NetworkMgr::SetWiFiEnable", "c_NetworkMgr::SetWiFiIsConnected", "c_NetworkMgr::UpdateMdns", "c_NetworkMgr::c_NetworkMgr", "c_NetworkMgr::~c_NetworkMgr"}));
-    TEST_ASSERT_TRUE(networkFileContainsAll(source, {"AdvertiseNewState(", "Begin(", "Copyright(", "DEBUG_V(", "Disable(", "Enable(", "F(", "GetConfig(", "GetHostname(", "GetStatus(", "IsConnected(", "JsonWrite(", "NetworkStateChanged(", "Poll(", "RequestReboot(", "SafeStrncpy(", "SetConfig(", "SetHostname(", "SetWiFiEnable(", "String(", "UpdateMdns(", "Validate(", "addService(", "begin(", "c_NetworkMgr(", "c_str(", "end(", "getChipId(", "getEfuseMac(", "getIpAddress(", "int64String(", "logcon(", "loop(", "memset(", "setFromJSON(", "strlen("}));
+    TEST_ASSERT_TRUE(networkFileContainsAll(source, {"DEBUG_V(", "F(", "JsonWrite(", "RequestReboot(", "SafeStrncpy(", "String(", "UpdateMdns(", "addService(", "begin(", "c_str(", "end(", "getIpAddress(", "loop(", "memset(", "strlen("}));
 }

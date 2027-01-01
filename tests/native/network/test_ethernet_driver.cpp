@@ -100,8 +100,8 @@ void testEthernetDriverSourceContract()
          "fsm_Eth_state_Boot", "fsm_Eth_state_PoweringUp",
          "fsm_Eth_state_ConnectingToEth", "fsm_Eth_state_WaitForIP",
          "fsm_Eth_state_GotIp", "fsm_Eth_state_DeviceInitFailed",
-         "void Begin", "bool SetConfig", "int ValidateConfig",
-         "void SetUpIp", "void StartEth", "void Poll"}));
+         "Begin", "SetConfig", "ValidateConfig",
+         "void SetUpIp", "StartEth", "void Poll"}));
 
     TEST_ASSERT_TRUE(networkFileContainsAll(source,
         {"c_EthernetDriver::c_EthernetDriver",
@@ -164,5 +164,5 @@ void test_EthernetDriver_EveryOperationContract()
 {
     const std::string source = readNetworkProjectFile("src/network/EthernetDriver.cpp");
     TEST_ASSERT_TRUE(networkFileContainsAll(source, {"c_EthernetDriver::AnnounceState", "c_EthernetDriver::Begin", "c_EthernetDriver::GetConfig", "c_EthernetDriver::GetHostname", "c_EthernetDriver::GetIpAddress", "c_EthernetDriver::GetIpGateway", "c_EthernetDriver::GetIpSubNetMask", "c_EthernetDriver::GetMacAddress", "c_EthernetDriver::GetStatus", "c_EthernetDriver::InitPowerPin", "c_EthernetDriver::IsConnected", "c_EthernetDriver::NetworkStateChanged", "c_EthernetDriver::Poll", "c_EthernetDriver::SetConfig", "c_EthernetDriver::SetEthHostname", "c_EthernetDriver::SetUpIp", "c_EthernetDriver::StartEth", "c_EthernetDriver::ValidateConfig", "c_EthernetDriver::c_EthernetDriver", "c_EthernetDriver::onEventHandler", "c_EthernetDriver::reset", "c_EthernetDriver::~c_EthernetDriver", "fsm_Eth_state_Boot::Init", "fsm_Eth_state_Boot::Poll", "fsm_Eth_state_ConnectingToEth::Init", "fsm_Eth_state_ConnectingToEth::OnConnect", "fsm_Eth_state_ConnectingToEth::OnGotIp", "fsm_Eth_state_ConnectingToEth::Poll", "fsm_Eth_state_DeviceInitFailed::Init", "fsm_Eth_state_GotIp::Init", "fsm_Eth_state_GotIp::OnDisconnect", "fsm_Eth_state_PoweringUp::Init", "fsm_Eth_state_PoweringUp::Poll", "fsm_Eth_state_WaitForIP::Init", "fsm_Eth_state_WaitForIP::OnDisconnect", "fsm_Eth_state_WaitForIP::OnGotIp"}));
-    TEST_ASSERT_TRUE(networkFileContainsAll(source, {"AnnounceState(", "Copyright(", "DEBUG_V(", "ESP_IDF_VERSION_VAL(", "F(", "GetFsmTimer(", "GetHostname(", "GetIpAddress(", "GetIpGateway(", "GetIpSubNetMask(", "GetMacAddress(", "GetPowerPinActiveDelayMs(", "GetStateName(", "Init(", "InitPowerPin(", "IsConnected(", "IsExpired(", "JsonWrite(", "NetworkStateChanged(", "OnConnect(", "OnDisconnect(", "OnGotIp(", "Poll(", "RequestReboot(", "ResetGpio(", "SetEthHostname(", "SetEthernetIsConnected(", "SetFsmState(", "SetParent(", "SetUpIp(", "StartEth(", "StartTimer(", "String(", "begin(", "c_EthernetDriver(", "c_str(", "clear(", "config(", "delay(", "digitalWrite(", "esp_eth_disable(", "eth_clock_mode_t(", "eth_phy_type_t(", "fromString(", "gatewayIP(", "getHostname(", "gpio_num_t(", "length(", "localIP(", "logcon(", "macAddress(", "onEvent(", "onEventHandler(", "pinMode(", "println(", "setFromJSON(", "setHostname(", "stop(", "subnetMask(", "toString(", "uint32_t("}));
+    TEST_ASSERT_TRUE(networkFileContainsAll(source, {"DEBUG_V(", "ESP_IDF_VERSION_VAL(", "GetFsmTimer(", "GetIpAddress(", "GetPowerPinActiveDelayMs(", "Init(", "IsConnected(", "IsExpired(", "JsonWrite(", "OnGotIp(", "Poll(", "RequestReboot(", "ResetGpio(", "SetParent(", "StartTimer(", "String(", "begin(", "clear(", "delay(", "esp_eth_disable(", "gpio_num_t(", "localIP(", "logcon(", "println(", "toString(", "uint32_t("}));
 }

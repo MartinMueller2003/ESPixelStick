@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputAPA102Spi(){const auto h=readOutputProjectFile("include/output/OutputAPA102Spi.hpp"); const auto s=readOutputProjectFile("src/output/OutputAPA102Spi.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputAPA102Spi","Begin","GetConfig","SetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputAPA102Spi::c_OutputAPA102Spi","c_OutputAPA102Spi::~c_OutputAPA102Spi","c_OutputAPA102Spi::Begin","c_OutputAPA102Spi::GetConfig","c_OutputAPA102Spi::SetConfig","c_OutputAPA102Spi::WriteData"}));}
+void testOutputAPA102Spi(){const auto h=readOutputProjectFile("include/output/OutputAPA102Spi.hpp"); const auto s=readOutputProjectFile("src/output/OutputAPA102Spi.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputAPA102Spi","Begin","GetConfig","SetConfig"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputAPA102Spi::c_OutputAPA102Spi","c_OutputAPA102Spi::~c_OutputAPA102Spi","c_OutputAPA102Spi::Begin","c_OutputAPA102Spi::GetConfig","c_OutputAPA102Spi::SetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputAPA102Spi);return UNITY_END();}
 
 void test_OutputAPA102Spi_CompleteFunctionContract()

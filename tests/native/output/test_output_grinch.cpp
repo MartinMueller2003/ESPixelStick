@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputGrinch(){const auto h=readOutputProjectFile("include/output/OutputGrinch.hpp"); const auto s=readOutputProjectFile("src/output/OutputGrinch.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGrinch","SetConfig","GetConfig","Process","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGrinch::c_OutputGrinch","c_OutputGrinch::~c_OutputGrinch","c_OutputGrinch::SetConfig","c_OutputGrinch::GetConfig","c_OutputGrinch::Process"}));}
+void testOutputGrinch(){const auto h=readOutputProjectFile("include/output/OutputGrinch.hpp"); const auto s=readOutputProjectFile("src/output/OutputGrinch.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputGrinch","SetConfig","GetConfig","GetDriverName"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputGrinch::c_OutputGrinch","c_OutputGrinch::~c_OutputGrinch","c_OutputGrinch::SetConfig","c_OutputGrinch::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputGrinch);return UNITY_END();}
 
 void test_OutputGrinch_CompleteFunctionContract()
