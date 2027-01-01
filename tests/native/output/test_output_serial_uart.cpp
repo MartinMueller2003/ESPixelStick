@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputSerialUart(){const auto h=readOutputProjectFile("include/output/OutputSerialUart.hpp"); const auto s=readOutputProjectFile("src/output/OutputSerialUart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputSerialUart","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputSerialUart::c_OutputSerialUart","c_OutputSerialUart::~c_OutputSerialUart","c_OutputSerialUart::Begin","c_OutputSerialUart::SetConfig","c_OutputSerialUart::GetConfig"}));}
+void testOutputSerialUart(){const auto h=readOutputProjectFile("include/output/OutputSerialUart.hpp"); const auto s=readOutputProjectFile("src/output/OutputSerialUart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputSerialUart","Begin","SetConfig","GetConfig","Poll"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputSerialUart::c_OutputSerialUart","c_OutputSerialUart::~c_OutputSerialUart","c_OutputSerialUart::Begin","c_OutputSerialUart::SetConfig","c_OutputSerialUart::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputSerialUart);return UNITY_END();}
 
 void test_OutputSerialUart_CompleteFunctionContract()

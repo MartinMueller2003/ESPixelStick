@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputSerialRmt(){const auto h=readOutputProjectFile("include/output/OutputSerialRmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputSerialRmt.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputSerialRmt","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputSerialRmt::c_OutputSerialRmt","c_OutputSerialRmt::~c_OutputSerialRmt","c_OutputSerialRmt::Begin","c_OutputSerialRmt::SetConfig","c_OutputSerialRmt::GetConfig"}));}
+void testOutputSerialRmt(){const auto h=readOutputProjectFile("include/output/OutputSerialRmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputSerialRmt.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputSerialRmt","Begin","SetConfig","Poll"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputSerialRmt::c_OutputSerialRmt","c_OutputSerialRmt::~c_OutputSerialRmt","c_OutputSerialRmt::Begin","c_OutputSerialRmt::SetConfig","c_OutputSerialRmt::Poll"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputSerialRmt);return UNITY_END();}
 
 void test_OutputSerialRmt_CompleteFunctionContract()

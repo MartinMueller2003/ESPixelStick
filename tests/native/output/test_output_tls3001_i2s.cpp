@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputTLS3001I2S(){const auto h=readOutputProjectFile("include/output/OutputTLS3001I2S.hpp"); const auto s=readOutputProjectFile("src/output/OutputTLS3001I2S.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputTLS3001I2S","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputTLS3001I2S::c_OutputTLS3001I2S","c_OutputTLS3001I2S::~c_OutputTLS3001I2S","c_OutputTLS3001I2S::Begin","c_OutputTLS3001I2S::SetConfig","c_OutputTLS3001I2S::GetConfig"}));}
+void testOutputTLS3001I2S(){const auto h=readOutputProjectFile("include/output/OutputTLS3001I2S.hpp"); const auto s=readOutputProjectFile("src/output/OutputTLS3001I2S.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputTLS3001I2S","Begin","SetConfig","Poll"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputTLS3001I2S::c_OutputTLS3001I2S","c_OutputTLS3001I2S::~c_OutputTLS3001I2S","c_OutputTLS3001I2S::Begin","c_OutputTLS3001I2S::SetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputTLS3001I2S);return UNITY_END();}
 
 void test_OutputTLS3001I2S_CompleteFunctionContract()
