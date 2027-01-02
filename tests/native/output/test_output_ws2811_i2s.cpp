@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputWS2811I2S(){const auto h=readOutputProjectFile("include/output/OutputWS2811I2S.hpp"); const auto s=readOutputProjectFile("src/output/OutputWS2811I2S.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputWS2811I2S","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputWS2811I2S::c_OutputWS2811I2S","c_OutputWS2811I2S::~c_OutputWS2811I2S","c_OutputWS2811I2S::Begin","c_OutputWS2811I2S::SetConfig","c_OutputWS2811I2S::GetConfig"}));}
+void testOutputWS2811I2S(){const auto h=readOutputProjectFile("include/output/OutputWS2811I2S.hpp"); const auto s=readOutputProjectFile("src/output/OutputWS2811I2S.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputWS2811I2S","Begin","SetConfig","GetStatus","PauseOutput"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputWS2811I2S::c_OutputWS2811I2S","c_OutputWS2811I2S::~c_OutputWS2811I2S","c_OutputWS2811I2S::Begin","c_OutputWS2811I2S::SetConfig","c_OutputWS2811I2S::GetStatus"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputWS2811I2S);return UNITY_END();}
 
 void test_OutputWS2811I2S_CompleteFunctionContract()

@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputWS2801Spi(){const auto h=readOutputProjectFile("include/output/OutputWS2801Spi.hpp"); const auto s=readOutputProjectFile("src/output/OutputWS2801Spi.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputWS2801Spi","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputWS2801Spi::c_OutputWS2801Spi","c_OutputWS2801Spi::~c_OutputWS2801Spi","c_OutputWS2801Spi::Begin","c_OutputWS2801Spi::SetConfig","c_OutputWS2801Spi::GetConfig"}));}
+void testOutputWS2801Spi(){const auto h=readOutputProjectFile("include/output/OutputWS2801Spi.hpp"); const auto s=readOutputProjectFile("src/output/OutputWS2801Spi.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputWS2801Spi","Begin","SetConfig","GetConfig","Poll"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputWS2801Spi::c_OutputWS2801Spi","c_OutputWS2801Spi::~c_OutputWS2801Spi","c_OutputWS2801Spi::Begin","c_OutputWS2801Spi::SetConfig","c_OutputWS2801Spi::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputWS2801Spi);return UNITY_END();}
 
 void test_OutputWS2801Spi_CompleteFunctionContract()

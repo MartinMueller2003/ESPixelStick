@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputUCS8903Uart(){const auto h=readOutputProjectFile("include/output/OutputUCS8903Uart.hpp"); const auto s=readOutputProjectFile("src/output/OutputUCS8903Uart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputUCS8903Uart","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputUCS8903Uart::c_OutputUCS8903Uart","c_OutputUCS8903Uart::~c_OutputUCS8903Uart","c_OutputUCS8903Uart::Begin","c_OutputUCS8903Uart::SetConfig","c_OutputUCS8903Uart::GetConfig"}));}
+void testOutputUCS8903Uart(){const auto h=readOutputProjectFile("include/output/OutputUCS8903Uart.hpp"); const auto s=readOutputProjectFile("src/output/OutputUCS8903Uart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputUCS8903Uart","Begin","SetConfig","GetConfig","GetStatus"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputUCS8903Uart::c_OutputUCS8903Uart","c_OutputUCS8903Uart::~c_OutputUCS8903Uart","c_OutputUCS8903Uart::Begin","c_OutputUCS8903Uart::SetConfig","c_OutputUCS8903Uart::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputUCS8903Uart);return UNITY_END();}
 
 void test_OutputUCS8903Uart_CompleteFunctionContract()

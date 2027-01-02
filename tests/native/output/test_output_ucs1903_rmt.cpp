@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputUCS1903Rmt(){const auto h=readOutputProjectFile("include/output/OutputUCS1903Rmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputUCS1903Rmt.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputUCS1903Rmt","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputUCS1903Rmt::c_OutputUCS1903Rmt","c_OutputUCS1903Rmt::~c_OutputUCS1903Rmt","c_OutputUCS1903Rmt::Begin","c_OutputUCS1903Rmt::SetConfig","c_OutputUCS1903Rmt::GetConfig"}));}
+void testOutputUCS1903Rmt(){const auto h=readOutputProjectFile("include/output/OutputUCS1903Rmt.hpp"); const auto s=readOutputProjectFile("src/output/OutputUCS1903Rmt.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputUCS1903Rmt","Begin","SetConfig","GetStatus","StartNewDataFrame"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputUCS1903Rmt::c_OutputUCS1903Rmt","c_OutputUCS1903Rmt::~c_OutputUCS1903Rmt","c_OutputUCS1903Rmt::Begin","c_OutputUCS1903Rmt::SetConfig","c_OutputUCS1903Rmt::GetStatus"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputUCS1903Rmt);return UNITY_END();}
 
 void test_OutputUCS1903Rmt_CompleteFunctionContract()
