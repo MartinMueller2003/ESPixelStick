@@ -51,6 +51,47 @@ void testPixelColorOrders()
     TEST_ASSERT_FALSE(parseColorOrder("invalid", layout));
 }
 
+void testPixelFiveChannelColorOrders()
+{
+    const std::string source = readOutputProjectFile("src/output/OutputPixel.cpp");
+    const struct {
+        const char* order;
+        uint8_t offsets[5];
+    } cases[] = {
+        {"rbgcc", {0, 2, 1, 3, 4}},
+        {"gbrcc", {2, 0, 1, 3, 4}},
+        {"brgcc", {1, 2, 0, 3, 4}},
+        {"ccrgb", {2, 3, 4, 0, 1}},
+        {"ccrbg", {2, 4, 3, 0, 1}},
+        {"ccgbr", {4, 2, 3, 0, 1}},
+        {"ccgrb", {3, 2, 4, 0, 1}},
+        {"ccbrg", {3, 4, 2, 0, 1}},
+        {"ccbgr", {4, 3, 2, 0, 1}}
+    };
+
+    for (const auto& entry : cases)
+    {
+        const std::string marker = "F (\"" + std::string(entry.order) + "\")";
+        const auto start = source.find(marker);
+        TEST_ASSERT_TRUE_MESSAGE(start != std::string::npos, entry.order);
+        const auto end = source.find('}', start);
+        TEST_ASSERT_TRUE(end != std::string::npos);
+        const std::string branch = source.substr(start, end - start);
+        const char* channels[] = {"r", "g", "b", "w1", "w2"};
+        for (size_t i = 0; i < 5; ++i)
+        {
+            const std::string assignment = "ColorOffsets.offset." +
+                std::string(channels[i]) + " = " +
+                std::to_string(entry.offsets[i]) + ";";
+            TEST_ASSERT_TRUE_MESSAGE(
+                branch.find(assignment) != std::string::npos, entry.order);
+        }
+        TEST_ASSERT_TRUE_MESSAGE(
+            branch.find("NumIntensityBytesPerPixel = 5;") != std::string::npos,
+            entry.order);
+    }
+}
+
 void testPixelGammaAndBrightness()
 {
     TEST_ASSERT_EQUAL_UINT8(0, gammaValue(0, 100, 1.0f));
@@ -104,6 +145,7 @@ int main()
 {
     UNITY_BEGIN();
     RUN_TEST(testPixelColorOrders);
+    RUN_TEST(testPixelFiveChannelColorOrders);
     RUN_TEST(testPixelGammaAndBrightness);
     RUN_TEST(testPixelBufferGroupAndZigzag);
     RUN_TEST(testOutputPixelSourceContract);
