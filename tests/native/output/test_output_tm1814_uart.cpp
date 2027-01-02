@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputTM1814Uart(){const auto h=readOutputProjectFile("include/output/OutputTM1814Uart.hpp"); const auto s=readOutputProjectFile("src/output/OutputTM1814Uart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputTM1814Uart","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputTM1814Uart::c_OutputTM1814Uart","c_OutputTM1814Uart::~c_OutputTM1814Uart","c_OutputTM1814Uart::Begin","c_OutputTM1814Uart::SetConfig","c_OutputTM1814Uart::GetConfig"}));}
+void testOutputTM1814Uart(){const auto h=readOutputProjectFile("include/output/OutputTM1814Uart.hpp"); const auto s=readOutputProjectFile("src/output/OutputTM1814Uart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputTM1814Uart","Begin","SetConfig","GetConfig","GetStatus"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputTM1814Uart::c_OutputTM1814Uart","c_OutputTM1814Uart::~c_OutputTM1814Uart","c_OutputTM1814Uart::Begin","c_OutputTM1814Uart::SetConfig","c_OutputTM1814Uart::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputTM1814Uart);return UNITY_END();}
 
 void test_OutputTM1814Uart_CompleteFunctionContract()
