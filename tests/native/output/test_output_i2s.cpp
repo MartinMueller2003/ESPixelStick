@@ -85,6 +85,48 @@ void testOutputI2SS3DmaStartup()
     }));
 }
 
+void testOutputI2SS3DmaCallback()
+{
+    const auto s = readOutputProjectFile(
+        ".pio/libdeps/esp32s3_foo/esp_i2s_parallel/src/i2s_parallel_S3_LCD_GDMA.cpp");
+
+    const auto start = s.find("static bool IRAM_ATTR OnTransferEof");
+    const auto end = s.find("} // OnTransferEof", start);
+    TEST_ASSERT_TRUE(start != std::string::npos);
+    TEST_ASSERT_TRUE(end != std::string::npos && end > start);
+
+    const auto callback = s.substr(start, end - start);
+    TEST_ASSERT_TRUE(outputFileContainsAll(callback, {
+        "eventData == nullptr || eventData->tx_eof_desc_addr == 0",
+        "reinterpret_cast<dma_descriptor_t *> (eventData->tx_eof_desc_addr)",
+        "TxConfig.irq_hndlr != nullptr",
+        "descriptor->dw0.owner == DMA_DESCRIPTOR_BUFFER_OWNER_CPU",
+        "TxConfig.irq_hndlr (TxConfig.arg1, descriptor->buffer)",
+        "descriptor->dw0.owner = DMA_DESCRIPTOR_BUFFER_OWNER_DMA",
+        "return false;"
+    }));
+
+    const auto invoke = callback.find("TxConfig.irq_hndlr (");
+    const auto release = callback.find("descriptor->dw0.owner = DMA_DESCRIPTOR_BUFFER_OWNER_DMA");
+    TEST_ASSERT_TRUE(invoke < release);
+}
+
+void testOutputI2SS3DmaDescriptorSetup()
+{
+    const auto s = readOutputProjectFile(
+        ".pio/libdeps/esp32s3_foo/esp_i2s_parallel/src/i2s_parallel_S3_LCD_GDMA.cpp");
+
+    TEST_ASSERT_TRUE(outputFileContainsAll(s, {
+        "entry.dw0.size = conf.IndividualBufferSize",
+        "entry.dw0.length = conf.IndividualBufferSize",
+        "entry.dw0.suc_eof = 1",
+        "entry.dw0.owner = DMA_DESCRIPTOR_BUFFER_OWNER_DMA",
+        "entry.buffer = conf.DataBufferArray + i * conf.IndividualBufferSize",
+        "entry.next = &TransmitDmaEntries[ (i + 1) % I2S_NumSendBuffers]",
+        "strategy.owner_check = true",
+        "strategy.auto_update_desc = true"
+    }));
+}
 int main()
 {
     UNITY_BEGIN();
@@ -93,5 +135,7 @@ int main()
     RUN_TEST(testOutputI2SInterruptBufferHandling);
     RUN_TEST(testOutputI2SGpioMappingForS3);
     RUN_TEST(testOutputI2SS3DmaStartup);
+    RUN_TEST(testOutputI2SS3DmaCallback);
+    RUN_TEST(testOutputI2SS3DmaDescriptorSetup);
     return UNITY_END();
 }

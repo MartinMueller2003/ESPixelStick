@@ -51,6 +51,56 @@ class NetworkMgrUnitCoverageTests(unittest.TestCase):
         self.assertIn("eth_phy_type_t::ETH_PHY_TLK110", gpio_header)
         self.assertIn("EMAC_CLK_EXT_IN", gpio_header)
 
+    def test_platform_tls3001_configuration(self):
+        platforms = ROOT / "include" / "platforms"
+        expected = {
+            "GPIO_Defs_ESP32_ESP3DEUXQuattro_DMX.hpp": True,
+            "GPIO_Defs_ESP8266_ESP01S.hpp": False,
+            "GPIO_Defs_ESP8266_ESPS_V3.hpp": False,
+            "GPIO_Defs_ESP8266_Generic.hpp": False,
+        }
+        for filename, enabled in expected.items():
+            with self.subTest(platform=filename):
+                text = (platforms / filename).read_text(encoding="utf-8")
+                active = bool(re.search(
+                    r"^\s*#\s*define\s+SUPPORT_OutputProtocol_TLS3001\b",
+                    text,
+                    re.MULTILINE,
+                ))
+                self.assertEqual(active, enabled)
+
+    def test_devkitc_i2s_port_mappings(self):
+        header = (
+            ROOT / "include" / "platforms" / "GPIO_Defs_ESP32S3_DevkitC.hpp"
+        ).read_text(encoding="utf-8")
+        match = re.search(
+            r"^#ifdef SUPPORT_I2S\s*\n(.*?)^#else\s*\n(.*?)^#endif",
+            header,
+            re.MULTILINE | re.DOTALL,
+        )
+        self.assertIsNotNone(match)
+        enabled, disabled = match.groups()
+
+        def ports(text):
+            return {
+                (int(port), kind, tuple(map(int, re.findall(r"GPIO_NUM_(\d+)", pins))))
+                for port, kind, pins in re.findall(
+                    r"OM_PortId_t\((\d+)\),\s*OM_PortType_t::(OM_\w+),\s*\{([^}]+)\}",
+                    text,
+                )
+            }
+
+        expected = {
+            (port, kind, (gpio,))
+            for port, gpio in ((4, 0), (5, 15), (6, 16), (7, 8))
+            for kind in ("OM_SERIAL", "OM_RELAY")
+        }
+        self.assertEqual(
+            ports(enabled),
+            expected | {(8, "OM_I2C", (17, 18))},
+        )
+        self.assertEqual(ports(disabled), {(4, "OM_I2C", (17, 18))})
+
     def test_every_network_source_has_one_test_file(self):
         sources = sorted(SOURCE_DIR.glob("*.cpp"))
         self.assertEqual(set(SOURCE_TEST_MAP), {source.name for source in sources})
