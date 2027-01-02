@@ -82,6 +82,9 @@ void testFileMgrSourceContract()
          "c_FileMgr::NetworkStateChanged", "c_FileMgr::ServePendingFseqListRebuild"}));
 }
 
+void test_FileMgr_CompleteFunctionContract();
+void test_FileMgr_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();

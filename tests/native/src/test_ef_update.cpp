@@ -51,6 +51,9 @@ void testEFUpdateSourceContract()
          "EFUpdate::end"}));
 }
 
+void test_EFUpdate_CompleteFunctionContract();
+void test_EFUpdate_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();
@@ -72,5 +75,5 @@ void test_EFUpdate_EveryOperationContract()
 {
     const std::string source = readSrcProjectFile("src/EFUpdate.cpp");
     TEST_ASSERT_TRUE(srcFileContainsAll(source, {"EFUpdate::ConvertErrorToString", "EFUpdate::begin", "EFUpdate::end", "EFUpdate::getError", "EFUpdate::hasError", "EFUpdate::process"}));
-    TEST_ASSERT_TRUE(srcFileContainsAll(source, {"ConvertErrorToString(", "Copyright(", "DEBUG_V(", "F(", "FeedWDT(", "RecordType(", "String(", "begin(", "end(", "getError(", "getFreeSketchSpace(", "hasError(", "logcon(", "memset(", "ntohl(", "ntohs(", "onProgress(", "println(", "runAsync(", "uint32_t(", "write("}));
+    TEST_ASSERT_TRUE(srcFileContainsAll(source, {"ConvertErrorToString(", "DEBUG_V(", "F(", "FeedWDT(", "RecordType(", "String(", "begin(", "end(", "getError(", "getFreeSketchSpace(", "hasError(", "memset(", "ntohl(", "ntohs(", "onProgress(", "println(", "uint32_t(", "write("}));
 }

@@ -18,6 +18,8 @@ void testConstNameHeaderContract()
          "CN_ESPixelStick", "CN_ESP32", "CN_ESP8266"}));
 }
 
+void test_ConstNames_EveryOperationContract();
+
 int main()
 {
     UNITY_BEGIN();
@@ -30,5 +32,5 @@ int main()
 void test_ConstNames_EveryOperationContract()
 {
     const std::string source = readSrcProjectFile("src/ConstNames.cpp");
-    TEST_ASSERT_TRUE(srcFileContainsAll(source, {"Copyright("}));
+    TEST_ASSERT_TRUE(srcFileContainsAll(source, {"Copyright (c)"}));
 }

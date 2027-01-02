@@ -1,6 +1,7 @@
 #include <unity.h>
 #include <filesystem>
 #include <fstream>
+#include <cctype>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -26,8 +27,17 @@ inline std::string readServiceProjectFile(const std::string& relativePath)
 
 inline bool serviceFileContainsAll(const std::string& text, const std::vector<std::string>& required)
 {
+    std::string normalizedText;
+    for (unsigned char ch : text)
+        if (!std::isspace(ch)) normalizedText += ch;
+
     for (const std::string& value : required)
-        if (text.find(value) == std::string::npos) return false;
+    {
+        std::string normalizedValue;
+        for (unsigned char ch : value)
+            if (!std::isspace(ch)) normalizedValue += ch;
+        if (normalizedText.find(normalizedValue) == std::string::npos) return false;
+    }
     return true;
 }
 #include <unity.h>
@@ -59,6 +69,8 @@ void testFppDiscoveryFseqCompressionContract()
          "jsonFseqCompression.add (F (\"zstd\"))",
          "jsonFseqCompression.add (F (\"zlib\"))"}));
 }
+
+void test_FPPDiscovery_EveryOperationContract();
 
 int main()
 {

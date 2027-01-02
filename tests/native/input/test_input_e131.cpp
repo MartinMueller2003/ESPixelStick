@@ -120,6 +120,18 @@ void testFirstUniverseMapping()
     TEST_ASSERT_EQUAL_UINT32(0, map.sourceOffset);
 }
 
+void testE131PacketBoundsGuards()
+{
+    const auto source = readInputProjectFile("src/input/InputE131.cpp");
+
+    TEST_ASSERT_TRUE(inputFileContainsAll(source, {
+        "propertyCount < 1 || propertyCount > 513",
+        "SourceDataOffset >= NumBytesOfE131Data",
+        "NumBytesOfE131Data -= SourceDataOffset",
+        "min (CurrentUniverse.BytesToCopy, NumBytesOfE131Data)"
+    }));
+}
+
 void test_InputE131_CompleteFunctionContract();
 void test_InputE131_EveryOperationContract();
 
@@ -131,6 +143,7 @@ int main()
     RUN_TEST(testFirstUniverseOffsetValidation);
     RUN_TEST(testLastUniverseCalculation);
     RUN_TEST(testFirstUniverseMapping);
+    RUN_TEST(testE131PacketBoundsGuards);
     RUN_TEST(test_InputE131_CompleteFunctionContract);
     RUN_TEST(test_InputE131_EveryOperationContract);
     return UNITY_END();

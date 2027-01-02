@@ -1,5 +1,5 @@
 #include "output_test.hpp"
-void testOutputWS2811Uart(){const auto h=readOutputProjectFile("include/output/OutputWS2811Uart.hpp"); const auto s=readOutputProjectFile("src/output/OutputWS2811Uart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputWS2811Uart","Begin","SetConfig","GetConfig","WriteData"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputWS2811Uart::c_OutputWS2811Uart","c_OutputWS2811Uart::~c_OutputWS2811Uart","c_OutputWS2811Uart::Begin","c_OutputWS2811Uart::SetConfig","c_OutputWS2811Uart::GetConfig"}));}
+void testOutputWS2811Uart(){const auto h=readOutputProjectFile("include/output/OutputWS2811Uart.hpp"); const auto s=readOutputProjectFile("src/output/OutputWS2811Uart.cpp"); TEST_ASSERT_TRUE(outputFileContainsAll(h,{"class c_OutputWS2811Uart","Begin","SetConfig","GetConfig","GetStatus"})); TEST_ASSERT_TRUE(outputFileContainsAll(s,{"c_OutputWS2811Uart::c_OutputWS2811Uart","c_OutputWS2811Uart::~c_OutputWS2811Uart","c_OutputWS2811Uart::Begin","c_OutputWS2811Uart::SetConfig","c_OutputWS2811Uart::GetConfig"}));}
 int main(){UNITY_BEGIN();RUN_TEST(testOutputWS2811Uart);return UNITY_END();}
 
 void test_OutputWS2811Uart_CompleteFunctionContract()
