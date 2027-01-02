@@ -51,8 +51,8 @@ bool isWorkingName(const std::string& name)
 
 bool isFinishedName(const std::string& name)
 {
-    return name.size() >= 8
-        && name.compare(name.size() - 8, 8, ".unpacked") == 0;
+    return name.size() >= 9
+        && name.compare(name.size() - 9, 9, ".unpacked") == 0;
 }
 } // namespace
 

@@ -22,7 +22,7 @@
 // This utility assumes at least one call to any of its functions within
 // 49 days to avoid counter underflow
 
-#include "ESPixelStick.h"
+#include <stdint.h>
 
 class FastTimer
 {

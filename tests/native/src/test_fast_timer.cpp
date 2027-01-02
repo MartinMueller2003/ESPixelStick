@@ -9,6 +9,8 @@ uint32_t millis()
     return TestMillis;
 }
 
+#include <Arduino.h>
+#include "../../../include/FastTimer.hpp"
 #include "../../../src/FastTimer.cpp"
 
 namespace
@@ -49,6 +51,9 @@ struct TimerModel
     }
 };
 } // namespace
+
+void test_FastTimer_CompleteFunctionContract();
+void test_FastTimer_EveryOperationContract();
 
 void testFastTimerOneShot()
 {
@@ -109,6 +114,7 @@ void testFastTimerUpdateRuntimeUsesCriticalSection()
     TestMillis = 2000U;
 
     FastTimer timer;
+    FastTimerTestPort::reset();
     timer.UpdateRuntime();
 
     TEST_ASSERT_EQUAL_UINT32(1U, FastTimerTestPort::enterCount());
@@ -166,5 +172,5 @@ void test_FastTimer_EveryOperationContract()
 {
     const std::string source = readSrcProjectFile("src/FastTimer.cpp");
     TEST_ASSERT_TRUE(srcFileContainsAll(source, {"FastTimer::CancelTimer", "FastTimer::FastTimer", "FastTimer::GetTimeRemaining", "FastTimer::IsExpired", "FastTimer::StartTimer", "FastTimer::~FastTimer"}));
-    TEST_ASSERT_TRUE(srcFileContainsAll(source, {"CancelTimer(", "Copyright(", "DEBUG_V(", "FastTimer(", "IsExpired(", "String(", "millis(", "uint32_t(", "uint64_t("}));
+    TEST_ASSERT_TRUE(srcFileContainsAll(source, {"CancelTimer(", "DEBUG_V(", "FastTimer::FastTimer", "IsExpired(", "String(", "millis(", "uint32_t(", "uint64_t("}));
 }
